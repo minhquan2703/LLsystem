@@ -11,7 +11,6 @@ import { StorageService } from '@/modules/storage/storage.service';
 import { SpeakingQuestion } from '@/modules/speaking/entities/speaking-question.entity';
 import { SpeakingAttempt, SpeakingFeedback, SpeakingMetrics, SpeakingProsody } from '@/modules/speaking/entities/speaking-attempt.entity';
 import { SubmitSpeakingAttemptDto } from '@/modules/speaking/dto/submit-speaking-attempt.dto';
-import { v4 as uuidv4 } from 'uuid';
 
 //base64 ~14M ký tự ≈ 10MB audio — quá đủ cho 2 phút ghi âm
 const MAX_AUDIO_BASE64_LENGTH = 14_000_000;
@@ -210,8 +209,6 @@ export class SpeakingService {
         //xóa file audio trước (best-effort), rồi xóa record
         await this.storageService.deleteSpeakingAudio(attempt.audioUrl);
         await this.attemptRepo.delete({ id: attemptId, userId });
-
-        //implement mới: xóa record trước, rồi xóa audio, trường hợp catch error ở hàm deleteSpeakingAudio thì tạo 1 record ở table đánh dấu là audio này đã ko còn sử dụng
         return { id: attemptId };
     }
 
@@ -229,13 +226,12 @@ export class SpeakingService {
         }
 
         const normalizedMimeType = dto.mimeType.split(';')[0];
-        const audioBuffer = Buffer.from(dto.audioBase64, 'base64'); //lấy thông tin file bằng cách dùng thư viện buffer
+        const audioBuffer = Buffer.from(dto.audioBase64, 'base64');
 
         const grading = await this.gradeWithGemini(question, dto, normalizedMimeType);
         if (!grading.audioContainsSpeech) {
             throw new BadRequestException(AppErrorCode.SPEAKING_AUDIO_SILENT);
-        }  //kiểm tra xem có im lặng hay không bằng gemini, ko có thuật toán gì ở phần kiểm tra im lặng
-        //tôi nghĩ có thể kiểm tra im lặng bằng thuật toán, sẽ tiết kiệm được token gemini hơn
+        }
         //kiểm tra ngôn ngữ bằng franc — chỉ khi transcript đủ dài để trigram hoạt động tin cậy
         const transcriptWords = grading.transcript.split(/\s+/).filter((word) => word.length > 0);
         if (transcriptWords.length >= MIN_WORDS_FOR_LANG_CHECK) {
@@ -253,15 +249,16 @@ export class SpeakingService {
             strengths: grading.strengths,
             improvements: grading.improvements,
             modelAnswer: grading.modelAnswer,
-        }; //object feedback của gemini
+        };
 
         const bandFluency = this.clampBand(grading.bandFluency);
         const bandLexical = this.clampBand(grading.bandLexical);
         const bandGrammar = this.clampBand(grading.bandGrammar);
         const bandPronunciation = this.clampBand(grading.bandPronunciation);
-        //gọi clampBand để làm tròn điểm
         //overall = trung bình 4 tiêu chí, làm tròn xuống bội 0.5 như IELTS thật
-        const bandOverall = Math.floor(((bandFluency + bandLexical + bandGrammar + bandPronunciation) / 4) * 2) / 2;
+        const bandOverall =
+            Math.floor(((bandFluency + bandLexical + bandGrammar + bandPronunciation) / 4) * 2) / 2;
+
         const attempt = this.attemptRepo.create({
             userId,
             questionId: question.id,
@@ -275,29 +272,22 @@ export class SpeakingService {
             feedback,
             metrics,
             audioUrl: null,
-        }); //tạo 1 record trong postgre
-        //const saved = await this.attemptRepo.save(attempt); 
-        // //save record vừa tạo
-        if (!attempt){
-            throw new BadRequestException("Cơ sở dữ liệu đã bị lỗi, không thể lưu bài")
-        }
+        });
+        const saved = await this.attemptRepo.save(attempt);
+
         const audioUrl = await this.storageService.uploadSpeakingAudio({
             userId,
-            attemptId: attempt.id,
+            attemptId: saved.id,
             buffer: audioBuffer,
             mimeType: normalizedMimeType,
-        }); //tạo record trong storage 
-        //saved.audioUrl = audioUrl;  
-        attempt.audioUrl = audioUrl
-        //await this.attemptRepo.save(saved); //save lại lần nữa vào trong repo postgre => thông tin record được save trước rồi mới tới url
-        // if (!attempt.audioUrl) {
-        //     throw new BadRequestException("Cơ sở dữ liệu lưu trữ âm thanh đã bị lỗi")
-        // } phân tích sai, việc bắt lỗi này là ko cần thiết vì hàm uploadSpeakingAudio đã có. tôi ko xóa, chỉ comment và xem đây như kinh nghiệm, 
-        const saved = await this.attemptRepo.save(attempt);
-        //fire-and-forget: không await để không block response trả về user
-        this.callAndUpdateProsody(saved.id, audioUrl, grading.transcript).catch(() => {}); //dòng này nằm ngoài phạm vi bài tập 1 nên tạm thời bỏ qua
+        });
+        saved.audioUrl = audioUrl;
+        await this.attemptRepo.save(saved);
 
-        return this.attemptRepo.findOne({ where: { id: saved.id } });  //trả cho controller record đã save
+        //fire-and-forget: không await để không block response trả về user
+        this.callAndUpdateProsody(saved.id, audioUrl, grading.transcript).catch(() => {});
+
+        return this.attemptRepo.findOne({ where: { id: saved.id } });
     }
 
     private async gradeWithGemini(
