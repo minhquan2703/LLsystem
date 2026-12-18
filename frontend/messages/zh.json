@@ -19,31 +19,69 @@
         "SPEAKING_STORAGE_FAILED": "无法保存录音，请重试",
         "SPEAKING_AUDIO_SILENT": "录音中未检测到语音，请检查麦克风后重试",
         "SPEAKING_ATTEMPT_NOT_FOUND": "未找到口语记录",
-        "SPEAKING_NOT_ENGLISH": "请用英语作答，系统只评分英语回答"
+        "SPEAKING_NOT_ENGLISH": "请用英语作答，系统只评分英语回答",
+        "LISTENING_LESSON_NOT_FOUND": "未找到该听写课程",
+        "LISTENING_SESSION_NOT_FOUND": "未找到练习会话，请从列表重新打开",
+        "LISTENING_SEGMENT_NOT_FOUND": "课程中未找到该句子",
+        "LISTENING_SESSION_COMPLETED": "该练习已完成",
+        "LISTENING_SESSION_NOT_COMPLETED": "请先完成课程再查看",
+        "LISTENING_SEGMENT_FINISHED": "该句子已批改",
+        "LISTENING_EMPTY_ANSWER": "请先输入你听到的内容",
+        "LISTENING_ANSWER_TOO_LONG": "答案过长（最多 2000 个字符）",
+        "LISTENING_STORAGE_FAILED": "无法加载音频，请稍后重试",
+        "ACCOUNT_LOCKED": "账户已锁定",
+        "WRONG_CURRENT_PASSWORD": "当前密码不正确",
+        "CODE_TOO_MANY_ATTEMPTS": "尝试次数过多，请获取新验证码",
+        "MAIL_SEND_FAILED": "邮件发送失败，请重试",
+        "ADMIN_SELF_ACTION": "不能对自己的账户执行此操作",
+        "FORBIDDEN": "没有权限",
+        "QUESTION_IN_USE": "该题目已有作答，无法删除",
+        "SENSE_IN_USE": "该词义已有学习记录，无法删除",
+        "LEMMA_EXISTS": "该单词已存在",
+        "SENSE_NOT_FOUND": "未找到词义",
+        "JOB_NOT_FOUND": "未找到任务",
+        "TOO_MANY_REQUESTS": "操作过于频繁，请稍候"
     },
     "nav": {
+        "themeDark": "切换到深色模式",
+        "themeLight": "切换到浅色模式",
         "home": "首页",
         "learn": "复习",
         "login": "登录",
         "register": "注册",
         "logout": "退出",
         "dashboard": "管理",
-        "greeting": "你好"
+        "greeting": "你好",
+        "dictation": "听写",
+        "speaking": "口语",
+        "vocab": "词汇",
+        "profile": "档案",
+        "account": "账户"
     },
     "account": {
-        "button": "账户",
-        "title": "账户设置",
-        "name": "显示名称",
-        "name_required": "请输入名称",
-        "learn_lang": "学习语言",
-        "trans_lang": "翻译语言",
-        "lang_zh": "中文",
-        "lang_en": "英文",
-        "lang_vi": "越南文",
+        "title": "账户",
+        "profile": "个人信息",
+        "email": "邮箱",
+        "name": "姓名",
+        "phone": "电话",
+        "address": "地址",
+        "target_band": "雅思目标分数",
+        "exam_date": "计划考试日期",
+        "trans_lang": "释义语言",
+        "lang_vi": "Tiếng Việt",
+        "lang_en": "English",
         "save": "保存",
-        "cancel": "取消",
-        "save_success": "保存成功",
-        "save_error": "保存失败，请重试"
+        "save_success": "已保存",
+        "password": "修改密码",
+        "current_password": "当前密码",
+        "new_password": "新密码",
+        "confirm_password": "确认新密码",
+        "password_mismatch": "两次密码不一致",
+        "password_length": "6 到 72 个字符",
+        "password_done": "密码已修改，请重新登录",
+        "required": "必填",
+        "phone_invalid": "电话号码无效",
+        "joined": "注册于 {date}"
     },
     "home": {
         "hero_title": "系统学习",
@@ -106,7 +144,7 @@
     },
     "speaking": {
         "title": "雅思口语练习",
-        "subtitle": "录制你的回答，即时获得AI评分和反馈",
+        "on_air_label": "录音中",
         "part1": "Part 1 — 面试",
         "part2": "Part 2 — 话题卡",
         "part3": "Part 3 — 讨论",
@@ -121,6 +159,11 @@
         "prep_title": "准备时间",
         "prep_skip": "跳过 — 直接开始",
         "start_recording": "开始录音",
+        "import_audio": "导入音频文件",
+        "import_invalid": "请选择音频文件（mp3、wav、m4a、webm、ogg）",
+        "import_too_large": "文件过大，最大 8 MB",
+        "import_too_long": "文件超过 3 分钟，请选择更短的片段",
+        "import_decode_failed": "无法读取此音频文件",
         "stop_recording": "停止",
         "recording_label": "录音中...",
         "re_record": "重新录音",
@@ -129,7 +172,7 @@
         "no_speech_detected": "未检测到语音，请检查麦克风后重试。",
         "mic_error": "无法访问麦克风，请在浏览器中允许麦克风权限。",
         "submit_failed": "评分失败，请重试",
-        "grading_note": "AI考官正在听你的回答……大约需要15–30秒",
+        "grading_note": "评分中...",
         "result_overall": "总分",
         "result_fluency": "流利度与连贯性",
         "result_lexical": "词汇丰富度",
@@ -148,7 +191,7 @@
         "pronunciation_title": "发音提示",
         "strengths_title": "你的亮点",
         "improvements_title": "下一步改进",
-        "model_answer_title": "范例回答（8分+）",
+        "model_answer_title": "范例回答",
         "try_again": "重做此题",
         "pick_another": "换一道题",
         "delete_confirm": "删除这次记录？",
@@ -179,11 +222,9 @@
         "rhythm_npvi": "节奏 nPVI",
         "rhythm_percent_v": "元音时长占比",
         "rhythm_varco_v": "元音变化度",
-        "rhythm_hint": "nPVI 衡量相邻音节间元音时长的差异。母语英语为重音计时（≈{ref}）；越南语为音节计时（≈45）。数值越高，节奏越接近英语。",
         "rhythm_native_english": "母语英语 ≈ {ref}",
         "rhythm_close": "你的节奏接近母语英语的重音计时",
         "rhythm_syllable": "你的节奏偏向音节计时 — 试着强调实词并弱化弱元音",
-        "pitch_contour_hint": "点击播放，实时观看你的语调逐词起伏变化。",
         "pitch_contour_no_data": "本次没有可用的语调曲线数据。"
     },
     "quiz": {
@@ -275,5 +316,229 @@
         "no_due_title": "暂无待复习单词",
         "no_due_desc": "你还没有添加任何单词，或今天已全部复习完毕。",
         "progress": "{done}/{total} 词"
+    },
+    "listening": {
+        "home": {
+            "title": "听写练习",
+            "resume": "继续未完成的课程",
+            "progress": "{done}/{total} 句",
+            "profileTitle": "你的听力档案",
+            "profileStats": "已完成 {sessions} 课 · 听过 {words} 词 · 正确率 {accuracy}%",
+            "profileEmpty": "数据还不足以找出薄弱点，再多做几课吧。",
+            "filterSection": "按部分筛选",
+            "all": "全部",
+            "section": "Section {n}",
+            "search": "搜索课程...",
+            "empty": "暂无听写课程",
+            "noMatch": "没有匹配的课程",
+            "sentences": "{n} 句",
+            "words": "{n} 词",
+            "completed": "完成 · {accuracy}%",
+            "continue": "继续",
+            "again": "重做",
+            "start": "开始"
+        },
+        "actions": {
+            "retry": "重试",
+            "backToList": "课程列表",
+            "submit": "提交",
+            "submitAgain": "再次提交",
+            "hint": "提示",
+            "reveal": "查看答案",
+            "next": "下一句",
+            "finish": "查看结果",
+            "listenAgain": "再听一遍",
+            "autoAdvance": "答对后自动跳转"
+        },
+        "mode": {
+            "revise": "先修改",
+            "immediate": "直接看答案"
+        },
+        "shortcuts": {
+            "title": "快捷键",
+            "replay": "从头重播",
+            "submit": "提交 / 下一句",
+            "back": "后退 2 秒",
+            "speed": "切换速度",
+            "hint": "提示",
+            "reveal": "查看答案"
+        },
+        "progress": {
+            "aria": "句子进度",
+            "sentence": "第 {n} 句",
+            "count": "第 {current}/{total} 句",
+            "done": "已完成 {done}"
+        },
+        "player": {
+            "aria": "音频播放器",
+            "play": "播放",
+            "pause": "暂停",
+            "seek": "拖动音频",
+            "replays": "已重听 {n} 次",
+            "noReplays": "尚未重听",
+            "back2": "后退 2 秒",
+            "restart": "从头重播",
+            "speed": "播放速度",
+            "blocked": "浏览器阻止了自动播放，请点击播放按钮。",
+            "failed": "无法加载这一句的音频。"
+        },
+        "input": {
+            "placeholder": "输入你听到的内容...",
+            "aria": "输入你听到的句子",
+            "wordCount": "约 {n} 词",
+            "typedCount": "已输入 {n} 词",
+            "attempt": "第 {n} 次",
+            "empty": "请先输入你听到的内容",
+            "hintShown": "提示已显示：每个词的首字母"
+        },
+        "feedback": {
+            "reviseTitle": "还不对，再听一遍",
+            "answer": "答案"
+        },
+        "marks": {
+            "aria": "已标记的答案",
+            "gap": "此处漏了一个词",
+            "near": "接近但拼写错误",
+            "wrong": "这个词不对",
+            "extra": "多余的词"
+        },
+        "diff": {
+            "missing": "你漏了这个词",
+            "extra": "多余的词",
+            "spelling": "拼写错误",
+            "homophone": "同音词：发音对但词不对",
+            "substitution": "听成了别的词"
+        },
+        "verdict": {
+            "perfectFirst": "一次全对！",
+            "perfectFixed": "正确，你改对了！",
+            "revealed": "已查看答案",
+            "close": "接近了",
+            "keepGoing": "这句再多听几遍"
+        },
+        "tag": {
+            "article": {
+                "short": "冠词",
+                "summary": "漏听或弄错冠词：{n} 次"
+            },
+            "function_word": {
+                "short": "功能词",
+                "summary": "漏听或弄错功能词：{n} 次"
+            },
+            "inflection_s": {
+                "short": "-s 结尾",
+                "summary": "-s/-es 结尾错误：{n} 次"
+            },
+            "inflection_ed": {
+                "short": "-ed 结尾",
+                "summary": "-ed 结尾错误：{n} 次"
+            },
+            "number": {
+                "short": "数字",
+                "summary": "数字或日期错误：{n} 次"
+            },
+            "proper_noun": {
+                "short": "专有名词",
+                "summary": "专有名词错误：{n} 次"
+            },
+            "spelled_letters": {
+                "short": "拼读",
+                "summary": "字母拼读出错：{n} 次"
+            }
+        },
+        "acoustic": {
+            "short_word": {
+                "label": "读得很快的词",
+                "hint": "母语者会吞掉短词，请练习听整个短语。",
+                "reason": "这个词读得很快"
+            },
+            "weak_energy": {
+                "label": "轻读、不重读的词",
+                "hint": "非重读词读得很弱，请跟随整句的节奏。",
+                "reason": "这个词读得轻且不重读"
+            },
+            "linked_speech": {
+                "label": "与相邻词连读的词",
+                "hint": "词尾辅音与下一个词的元音相连，听起来像一个词。",
+                "reason": "这个词与下一个词连读"
+            },
+            "final_stop": {
+                "label": "以 t, d, k, p, b, g 结尾的词",
+                "hint": "词尾爆破音常被省略或很轻，请留意词尾。",
+                "reason": "这个词以轻爆破音结尾"
+            }
+        },
+        "summary": {
+            "accuracy": "正确率",
+            "firstTry": "一次答对",
+            "fixed": "修改后答对",
+            "revealed": "查看答案",
+            "replays": "重听次数",
+            "time": "用时",
+            "words": "正确单词",
+            "restart": "重做本课",
+            "otherLessons": "其他课程",
+            "listenFull": "听完整音频",
+            "whyTitle": "为什么会漏听？",
+            "acousticEmpty": "数据不足，暂时无法分析。",
+            "typesTitle": "错误类型",
+            "type": {
+                "missing": "漏词：{n} 次",
+                "substitution": "听成别的词：{n} 次",
+                "spelling": "听对但拼错：{n} 次",
+                "homophone": "同音词混淆：{n} 次"
+            },
+            "mistakesTitle": "你常漏的词",
+            "transcriptTitle": "完整课文",
+            "segmentMeta": "提交 {attempts} 次 · 重听 {replays} 次",
+            "revealedTag": "已看答案"
+        },
+        "insight": {
+            "acoustic": {
+                "short_word": "你漏听了 {missRate}% 读得很快的词。",
+                "weak_energy": "你漏听了 {missRate}% 轻读不重读的词。",
+                "linked_speech": "你漏听了 {missRate}% 连读的词。",
+                "final_stop": "你漏听了 {missRate}% 以爆破音结尾的词。"
+            },
+            "tag": {
+                "article": "冠词占你错误的 {share}%。",
+                "function_word": "功能词占你错误的 {share}%。",
+                "inflection_s": "-s/-es 结尾占你错误的 {share}%。",
+                "inflection_ed": "-ed 结尾占你错误的 {share}%。",
+                "number": "数字和日期占你错误的 {share}%。",
+                "proper_noun": "专有名词占你错误的 {share}%。",
+                "spelled_letters": "字母拼读占你错误的 {share}%。"
+            },
+            "op": {
+                "spelling": "{share}% 的错误是听对但拼错，请复习易错单词拼写。",
+                "homophone": "{share}% 的错误是同音词混淆，请结合上下文。"
+            }
+        },
+        "error": {
+            "generic": "出错了，请重试",
+            "network": "连接中断，请检查网络后重试"
+        },
+        "difficulty": {
+            "gap": "填空",
+            "full": "听写全句"
+        },
+        "gap": {
+            "count": "{n} 个空",
+            "names": "专有名词已给出，无需输入：{names}",
+            "blank": "第 {n} 空",
+            "masked": "该名称会在句中拼读"
+        }
+    },
+    "landing": {
+        "title": "练习雅思听力，了解漏听的原因",
+        "desc": "逐句听写，系统指出你常漏掉的发音现象。",
+        "login": "登录",
+        "register": "注册",
+        "dictation": "听写",
+        "resume": "继续练习",
+        "start": "开始练习",
+        "allLessons": "选择其他课程",
+        "speaking": "口语",
+        "vocab": "词汇"
     }
 }

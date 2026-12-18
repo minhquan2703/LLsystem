@@ -36,7 +36,7 @@ const QuizHistoryTable = ({ attempts }: IProps) => {
         {
             title: translate('history_score'),
             key: 'score',
-            render: (_: unknown, record: IQuizAttempt) => {
+            render: (_: IQuizAttempt, record: IQuizAttempt) => {
                 const percent = Math.round((record.correctCount / record.questionCount) * 100);
                 return `${record.correctCount}/${record.questionCount} (${percent}%)`;
             },

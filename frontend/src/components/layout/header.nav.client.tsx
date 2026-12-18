@@ -5,28 +5,20 @@ import { MenuOutlined } from '@ant-design/icons';
 import Link from 'next/link';
 import { signOut } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import AccountSettings from './account.settings';
 import LocaleSwitcher from './locale.switcher';
+import { ThemeToggle } from '@/library/theme.context';
 import styles from './header.nav.module.css';
 
 interface Props {
     isLoggedIn: boolean;
     userName: string;
     userRole: string;
-    userId: string;
-    initialName: string;
-    initialLearnLang: string;
-    initialTransLang: string;
 }
 
 export default function HeaderNavClient({
     isLoggedIn,
     userName,
     userRole,
-    userId,
-    initialName,
-    initialLearnLang,
-    initialTransLang,
 }: Props) {
     const [drawerOpen, setDrawerOpen] = useState(false);
     const translate = useTranslations('nav');
@@ -36,29 +28,30 @@ export default function HeaderNavClient({
     return (
         <>
             <Space wrap className={styles.desktopNav}>
+                <ThemeToggle />
                 <LocaleSwitcher />
                 {isLoggedIn ? (
                     <>
-                        <span style={{ fontSize: 13, color: '#6b7280' }}>
-                            {translate('greeting')}, {userName}
-                        </span>
                         <Link href="/vocab-practice">
-                            <Button size="small">Vocab</Button>
+                            <Button size="small">{translate('vocab')}</Button>
                         </Link>
                         <Link href="/speaking">
-                            <Button size="small">Speaking</Button>
+                            <Button size="small">{translate('speaking')}</Button>
+                        </Link>
+                        <Link href="/listening">
+                            <Button size="small">{translate('dictation')}</Button>
+                        </Link>
+                        <Link href="/profile">
+                            <Button size="small">{translate('profile')}</Button>
                         </Link>
                         {userRole === 'ADMIN' && (
                             <Link href="/dashboard">
                                 <Button size="small">{translate('dashboard')}</Button>
                             </Link>
                         )}
-                        <AccountSettings
-                            userId={userId}
-                            initialName={initialName}
-                            initialLearnLang={initialLearnLang}
-                            initialTransLang={initialTransLang}
-                        />
+                        <Link href="/account">
+                            <Button size="small">{translate('account')}</Button>
+                        </Link>
                         <Button size="small" onClick={() => signOut({ callbackUrl: '/' })}>
                             {translate('logout')}
                         </Button>
@@ -76,6 +69,7 @@ export default function HeaderNavClient({
             </Space>
 
             <div className={styles.mobileNav}>
+                <ThemeToggle />
                 <Button
                     type="text"
                     icon={<MenuOutlined style={{ fontSize: 20 }} />}
@@ -96,10 +90,16 @@ export default function HeaderNavClient({
                                     {translate('greeting')}, {userName}
                                 </div>
                                 <Link href="/vocab-practice" onClick={closeDrawer}>
-                                    <Button block>Vocab Practice</Button>
+                                    <Button block>{translate('vocab')}</Button>
                                 </Link>
                                 <Link href="/speaking" onClick={closeDrawer}>
-                                    <Button block>Speaking Coach</Button>
+                                    <Button block>{translate('speaking')}</Button>
+                                </Link>
+                                <Link href="/listening" onClick={closeDrawer}>
+                                    <Button block>{translate('dictation')}</Button>
+                                </Link>
+                                <Link href="/profile" onClick={closeDrawer}>
+                                    <Button block>{translate('profile')}</Button>
                                 </Link>
                                 {userRole === 'ADMIN' && (
                                     <Link href="/dashboard" onClick={closeDrawer}>
@@ -108,12 +108,9 @@ export default function HeaderNavClient({
                                 )}
                                 <div className={styles.drawerDivider} />
                                 <LocaleSwitcher />
-                                <AccountSettings
-                                    userId={userId}
-                                    initialName={initialName}
-                                    initialLearnLang={initialLearnLang}
-                                    initialTransLang={initialTransLang}
-                                />
+                                <Link href="/account" onClick={closeDrawer}>
+                                    <Button block>{translate('account')}</Button>
+                                </Link>
                                 <Button block danger onClick={() => signOut({ callbackUrl: '/' })}>
                                     {translate('logout')}
                                 </Button>

@@ -99,7 +99,7 @@ export default function QuizRunner({ questions, direction, timerSeconds, attempt
                     questionCount: activeQuestions.length,
                     optionCount: attemptConfig.optionCount,
                     correctCount: score,
-                    wrongWordIds: [...new Set(wrongQuestions.map((question) => question.wordId))],
+                    wrongWordIds: Array.from(new Set(wrongQuestions.map((question) => question.wordId))),
                 }).catch(() => {});
             }
         } else {

@@ -19,31 +19,77 @@
         "SPEAKING_STORAGE_FAILED": "Không lưu được file ghi âm, vui lòng thử lại",
         "SPEAKING_AUDIO_SILENT": "Không nghe thấy giọng nói trong bản ghi âm. Vui lòng kiểm tra microphone và thử lại",
         "SPEAKING_ATTEMPT_NOT_FOUND": "Không tìm thấy lượt làm speaking",
-        "SPEAKING_NOT_ENGLISH": "Vui lòng trả lời bằng tiếng Anh. Hệ thống chỉ chấm bài tiếng Anh"
+        "SPEAKING_NOT_ENGLISH": "Vui lòng trả lời bằng tiếng Anh. Hệ thống chỉ chấm bài tiếng Anh",
+        "LISTENING_LESSON_NOT_FOUND": "Không tìm thấy bài nghe chép này",
+        "LISTENING_SESSION_NOT_FOUND": "Không tìm thấy phiên luyện. Hãy mở lại bài từ danh sách",
+        "LISTENING_SEGMENT_NOT_FOUND": "Không tìm thấy câu này trong bài",
+        "LISTENING_SESSION_COMPLETED": "Phiên luyện này đã hoàn thành",
+        "LISTENING_SESSION_NOT_COMPLETED": "Bạn cần hoàn thành bài trước khi xem phần này",
+        "LISTENING_SEGMENT_FINISHED": "Câu này đã được chấm xong",
+        "LISTENING_EMPTY_ANSWER": "Hãy gõ những gì bạn nghe được trước khi nộp",
+        "LISTENING_ANSWER_TOO_LONG": "Câu trả lời quá dài (tối đa 2000 ký tự)",
+        "LISTENING_STORAGE_FAILED": "Không tải được audio. Vui lòng thử lại sau",
+        "ACCOUNT_LOCKED": "Tài khoản đã bị khóa",
+        "WRONG_CURRENT_PASSWORD": "Mật khẩu hiện tại không đúng",
+        "CODE_TOO_MANY_ATTEMPTS": "Nhập sai quá nhiều lần, hãy lấy mã mới",
+        "MAIL_SEND_FAILED": "Không gửi được email, vui lòng thử lại",
+        "ADMIN_SELF_ACTION": "Không thể tự thao tác trên tài khoản của mình",
+        "FORBIDDEN": "Bạn không có quyền thực hiện",
+        "QUESTION_IN_USE": "Câu hỏi đã có người làm, không xóa được",
+        "SENSE_IN_USE": "Nghĩa từ đã có người học, không xóa được",
+        "LEMMA_EXISTS": "Từ này đã có",
+        "SENSE_NOT_FOUND": "Không tìm thấy nghĩa từ",
+        "JOB_NOT_FOUND": "Không tìm thấy tác vụ",
+        "TOO_MANY_REQUESTS": "Bạn thao tác quá nhanh, hãy đợi một phút"
     },
     "nav": {
+        "themeDark": "Chuyển sang giao diện tối",
+        "themeLight": "Chuyển sang giao diện sáng",
         "home": "Trang chủ",
         "learn": "Ôn tập",
         "login": "Đăng nhập",
         "register": "Đăng ký",
         "logout": "Đăng xuất",
         "dashboard": "Quản lý",
-        "greeting": "Xin chào"
+        "greeting": "Xin chào",
+        "dictation": "Nghe chép",
+        "speaking": "Luyện nói",
+        "vocab": "Từ vựng",
+        "profile": "Hồ sơ",
+        "account": "Tài khoản"
     },
     "account": {
-        "button": "Tài khoản",
-        "title": "Quản lý tài khoản",
-        "name": "Tên hiển thị",
-        "name_required": "Vui lòng nhập tên",
-        "learn_lang": "Ngôn ngữ học",
-        "trans_lang": "Ngôn ngữ dịch",
-        "lang_zh": "Tiếng Trung",
-        "lang_en": "Tiếng Anh",
+        "devices": "Thiết bị đang đăng nhập",
+        "this_device": "Máy này",
+        "sign_out_device": "Đăng xuất",
+        "sign_out_others": "Đăng xuất các máy khác",
+        "unknown_device": "Thiết bị khác",
+        "app_device": "Ứng dụng di động",
+        "title": "Tài khoản",
+        "profile": "Thông tin cá nhân",
+        "email": "Email",
+        "name": "Họ và tên",
+        "phone": "Số điện thoại",
+        "address": "Địa chỉ",
+        "target_band": "Mục tiêu band IELTS",
+        "exam_date": "Ngày thi dự kiến",
+        "trans_lang": "Ngôn ngữ nghĩa từ",
         "lang_vi": "Tiếng Việt",
+        "lang_en": "English",
         "save": "Lưu",
-        "cancel": "Hủy",
-        "save_success": "Đã lưu thành công",
-        "save_error": "Lưu thất bại, thử lại sau"
+        "save_success": "Đã lưu",
+        "password": "Đổi mật khẩu",
+        "current_password": "Mật khẩu hiện tại",
+        "new_password": "Mật khẩu mới",
+        "confirm_password": "Nhập lại mật khẩu mới",
+        "password_mismatch": "Mật khẩu nhập lại không khớp",
+        "password_length": "Từ 6 đến 72 ký tự",
+        "password_done": "Đã đổi mật khẩu, hãy đăng nhập lại",
+        "required": "Không được để trống",
+        "phone_invalid": "Số điện thoại không hợp lệ",
+        "joined": "Tham gia ngày {date}",
+        "current_band": "Trình độ hiện tại (band)",
+        "reminder": "Nhắc học qua email mỗi tối"
     },
     "home": {
         "hero_title": "Học Tiếng Trung",
@@ -106,7 +152,7 @@
     },
     "speaking": {
         "title": "Luyện nói IELTS",
-        "subtitle": "Ghi âm câu trả lời và nhận phản hồi tức thì từ AI kèm điểm band",
+        "on_air_label": "ĐANG GHI",
         "part1": "Part 1 — Phỏng vấn",
         "part2": "Part 2 — Cue card",
         "part3": "Part 3 — Thảo luận",
@@ -121,6 +167,11 @@
         "prep_title": "Thời gian chuẩn bị",
         "prep_skip": "Bỏ qua — nói luôn",
         "start_recording": "Bắt đầu ghi âm",
+        "import_audio": "Nhập file âm thanh",
+        "import_invalid": "Vui lòng chọn file âm thanh (mp3, wav, m4a, webm, ogg)",
+        "import_too_large": "File quá lớn, tối đa 8 MB",
+        "import_too_long": "File dài quá 3 phút, hãy chọn đoạn ngắn hơn",
+        "import_decode_failed": "Không đọc được file âm thanh này",
         "stop_recording": "Dừng",
         "recording_label": "Đang ghi âm...",
         "re_record": "Ghi âm lại",
@@ -129,7 +180,7 @@
         "no_speech_detected": "Không nghe thấy giọng nói. Vui lòng kiểm tra microphone và thử lại.",
         "mic_error": "Không truy cập được micro. Hãy cho phép quyền micro trong trình duyệt.",
         "submit_failed": "Không chấm được bài, vui lòng thử lại",
-        "grading_note": "Giám khảo AI đang nghe câu trả lời của bạn... mất khoảng 15–30 giây",
+        "grading_note": "Đang chấm bài...",
         "result_overall": "Band tổng",
         "result_fluency": "Độ trôi chảy & Mạch lạc",
         "result_lexical": "Vốn từ vựng",
@@ -148,7 +199,7 @@
         "pronunciation_title": "Lưu ý phát âm",
         "strengths_title": "Điểm bạn làm tốt",
         "improvements_title": "Cần cải thiện",
-        "model_answer_title": "Câu trả lời mẫu (band 8+)",
+        "model_answer_title": "Câu trả lời mẫu",
         "try_again": "Làm lại câu này",
         "pick_another": "Chọn câu hỏi khác",
         "delete_confirm": "Xóa lượt làm này?",
@@ -179,11 +230,9 @@
         "rhythm_npvi": "Nhịp điệu nPVI",
         "rhythm_percent_v": "Tỉ lệ thời gian nguyên âm",
         "rhythm_varco_v": "Biến động nguyên âm",
-        "rhythm_hint": "nPVI đo mức chênh lệch độ dài nguyên âm giữa các âm tiết. Tiếng Anh bản ngữ theo trọng âm (≈{ref}); tiếng Việt theo âm tiết (≈45). Cao hơn nghĩa là nhịp điệu giống tiếng Anh hơn.",
         "rhythm_native_english": "Tiếng Anh bản ngữ ≈ {ref}",
         "rhythm_close": "Nhịp điệu của bạn gần với kiểu trọng âm của tiếng Anh bản ngữ",
         "rhythm_syllable": "Nhịp điệu của bạn nghiêng về kiểu âm tiết — hãy nhấn trọng âm vào từ nội dung và giảm nhẹ nguyên âm yếu",
-        "pitch_contour_hint": "Bấm play để xem cao độ giọng nói của bạn lên xuống theo thời gian thực, từng từ một.",
         "pitch_contour_no_data": "Không có dữ liệu đường ngữ điệu cho lần làm này."
     },
     "quiz": {
@@ -275,5 +324,275 @@
         "no_due_title": "Không có từ nào cần ôn",
         "no_due_desc": "Bạn chưa thêm từ nào vào danh sách học hoặc hôm nay đã ôn xong.",
         "progress": "{done}/{total} từ"
+    },
+    "listening": {
+        "home": {
+            "title": "Nghe chép chính tả",
+            "resume": "Tiếp tục bài đang làm",
+            "progress": "{done}/{total} câu",
+            "profileTitle": "Hồ sơ nghe của bạn",
+            "profileStats": "{sessions} bài đã xong · {words} từ đã nghe · đúng {accuracy}%",
+            "profileEmpty": "Chưa đủ dữ liệu để chỉ ra điểm yếu. Làm thêm vài bài nữa nhé.",
+            "filterSection": "Lọc theo phần",
+            "all": "Tất cả",
+            "section": "Section {n}",
+            "search": "Tìm bài...",
+            "empty": "Chưa có bài nghe chép nào",
+            "noMatch": "Không có bài phù hợp",
+            "sentences": "{n} câu",
+            "words": "{n} từ",
+            "completed": "Xong · {accuracy}%",
+            "continue": "Làm tiếp",
+            "again": "Làm lại",
+            "start": "Bắt đầu"
+        },
+        "actions": {
+            "retry": "Thử lại",
+            "backToList": "Danh sách bài",
+            "submit": "Nộp",
+            "submitAgain": "Nộp lại",
+            "hint": "Gợi ý",
+            "reveal": "Xem đáp án",
+            "next": "Câu tiếp",
+            "finish": "Xem kết quả",
+            "listenAgain": "Nghe lại",
+            "autoAdvance": "Tự chuyển câu khi đúng"
+        },
+        "mode": {
+            "revise": "Sửa trước",
+            "immediate": "Xem đáp án ngay"
+        },
+        "shortcuts": {
+            "title": "Phím tắt",
+            "replay": "Nghe lại từ đầu",
+            "submit": "Nộp / câu tiếp",
+            "back": "Lùi 2 giây",
+            "speed": "Đổi tốc độ",
+            "hint": "Gợi ý",
+            "reveal": "Xem đáp án"
+        },
+        "progress": {
+            "aria": "Tiến độ các câu",
+            "sentence": "Câu {n}",
+            "count": "Câu {current}/{total}",
+            "done": "Đã xong {done}"
+        },
+        "player": {
+            "aria": "Trình phát audio",
+            "play": "Phát",
+            "pause": "Tạm dừng",
+            "seek": "Tua audio",
+            "replays": "Đã nghe lại {n} lần",
+            "noReplays": "Chưa nghe lại lần nào",
+            "back2": "Lùi 2 giây",
+            "restart": "Nghe lại từ đầu",
+            "speed": "Tốc độ phát",
+            "blocked": "Trình duyệt chặn tự phát. Nhấn nút phát để nghe.",
+            "failed": "Không tải được audio của câu này."
+        },
+        "input": {
+            "placeholder": "Gõ những gì bạn nghe được...",
+            "aria": "Ô gõ câu bạn nghe được",
+            "wordCount": "Khoảng {n} từ",
+            "typedCount": "Đã gõ {n} từ",
+            "attempt": "Lần {n}",
+            "empty": "Hãy gõ những gì bạn nghe được trước khi nộp",
+            "hintShown": "Gợi ý đang hiển thị: chữ cái đầu của từng từ"
+        },
+        "feedback": {
+            "reviseTitle": "Chưa đúng, nghe lại",
+            "answer": "Đáp án"
+        },
+        "marks": {
+            "aria": "Bài gõ của bạn đã được đánh dấu",
+            "gap": "Ở đây còn thiếu một từ",
+            "near": "Gần đúng nhưng sai chính tả",
+            "wrong": "Từ này chưa đúng",
+            "extra": "Từ thừa"
+        },
+        "diff": {
+            "missing": "Bạn bỏ sót từ này",
+            "extra": "Từ thừa",
+            "spelling": "Sai chính tả",
+            "homophone": "Từ đồng âm, nghe đúng nhưng viết sai từ",
+            "substitution": "Nghe nhầm thành từ khác"
+        },
+        "verdict": {
+            "perfectFirst": "Chính xác ngay lần đầu!",
+            "perfectFixed": "Đúng rồi, bạn đã sửa được!",
+            "revealed": "Đã xem đáp án",
+            "close": "Gần đúng",
+            "keepGoing": "Nghe lại câu này vài lần nữa"
+        },
+        "tag": {
+            "article": {
+                "short": "mạo từ",
+                "summary": "Sót hoặc nhầm mạo từ: {n} lần"
+            },
+            "function_word": {
+                "short": "từ chức năng",
+                "summary": "Sót hoặc nhầm từ chức năng: {n} lần"
+            },
+            "inflection_s": {
+                "short": "đuôi -s",
+                "summary": "Sai đuôi -s/-es: {n} lần"
+            },
+            "inflection_ed": {
+                "short": "đuôi -ed",
+                "summary": "Sai đuôi -ed: {n} lần"
+            },
+            "number": {
+                "short": "số",
+                "summary": "Sai số hoặc ngày tháng: {n} lần"
+            },
+            "proper_noun": {
+                "short": "tên riêng",
+                "summary": "Sai tên riêng: {n} lần"
+            },
+            "spelled_letters": {
+                "short": "đánh vần",
+                "summary": "Sai khi nghe đánh vần từng chữ cái: {n} lần"
+            }
+        },
+        "acoustic": {
+            "short_word": {
+                "label": "Từ đọc rất nhanh",
+                "hint": "Người bản xứ nuốt các từ ngắn. Hãy luyện nghe cả cụm thay vì từng từ.",
+                "reason": "Từ này được đọc rất nhanh"
+            },
+            "weak_energy": {
+                "label": "Từ đọc nhỏ, không nhấn",
+                "hint": "Từ không nhấn thường bị đọc yếu đi. Hãy nghe nhịp của cả câu.",
+                "reason": "Từ này được đọc nhỏ, không nhấn"
+            },
+            "linked_speech": {
+                "label": "Từ bị nối âm với từ bên cạnh",
+                "hint": "Âm cuối nối với nguyên âm của từ sau nên nghe như một từ dài.",
+                "reason": "Từ này được nối âm với từ kề nó"
+            },
+            "final_stop": {
+                "label": "Từ kết thúc bằng âm t, d, k, p, b, g",
+                "hint": "Âm cuối thường bị nuốt hoặc đọc rất nhẹ. Hãy chú ý đuôi từ.",
+                "reason": "Từ này kết thúc bằng phụ âm bật hơi nhẹ"
+            }
+        },
+        "summary": {
+            "accuracy": "chính xác",
+            "firstTry": "Đúng ngay lần đầu",
+            "fixed": "Đúng sau khi sửa",
+            "revealed": "Xem đáp án",
+            "replays": "Lần nghe lại",
+            "time": "Thời gian",
+            "words": "Từ đúng",
+            "restart": "Làm lại bài này",
+            "otherLessons": "Bài khác",
+            "listenFull": "Nghe cả bài",
+            "whyTitle": "Vì sao bạn nghe sót?",
+            "acousticEmpty": "Chưa đủ dữ liệu để phân tích.",
+            "typesTitle": "Các loại lỗi",
+            "type": {
+                "missing": "Sót từ: {n} lần",
+                "substitution": "Nghe nhầm thành từ khác: {n} lần",
+                "spelling": "Nghe đúng nhưng sai chính tả: {n} lần",
+                "homophone": "Nhầm từ đồng âm: {n} lần"
+            },
+            "mistakesTitle": "Những từ bạn hay sót",
+            "transcriptTitle": "Toàn bộ bài",
+            "segmentMeta": "{attempts} lần nộp · nghe lại {replays} lần",
+            "revealedTag": "đã xem đáp án"
+        },
+        "insight": {
+            "acoustic": {
+                "short_word": "Bạn sót {missRate}% các từ đọc rất nhanh.",
+                "weak_energy": "Bạn sót {missRate}% các từ đọc nhỏ, không nhấn.",
+                "linked_speech": "Bạn sót {missRate}% các từ bị nối âm.",
+                "final_stop": "Bạn sót {missRate}% các từ kết thúc bằng âm bật."
+            },
+            "tag": {
+                "article": "Mạo từ chiếm {share}% số lỗi của bạn.",
+                "function_word": "Từ chức năng chiếm {share}% số lỗi của bạn.",
+                "inflection_s": "Đuôi -s/-es chiếm {share}% số lỗi của bạn.",
+                "inflection_ed": "Đuôi -ed chiếm {share}% số lỗi của bạn.",
+                "number": "Số và ngày tháng chiếm {share}% số lỗi của bạn.",
+                "proper_noun": "Tên riêng chiếm {share}% số lỗi của bạn.",
+                "spelled_letters": "Phần đánh vần chiếm {share}% số lỗi của bạn."
+            },
+            "op": {
+                "spelling": "{share}% lỗi là nghe đúng nhưng viết sai chính tả. Hãy ôn chính tả các từ hay sai.",
+                "homophone": "{share}% lỗi là nhầm từ đồng âm. Chú ý ngữ cảnh của câu."
+            }
+        },
+        "error": {
+            "generic": "Có lỗi xảy ra. Vui lòng thử lại",
+            "network": "Mất kết nối. Kiểm tra mạng rồi thử lại"
+        },
+        "difficulty": {
+            "gap": "Điền từ",
+            "full": "Chép cả câu"
+        },
+        "gap": {
+            "count": "{n} chỗ trống",
+            "names": "Tên riêng cho sẵn, không cần gõ: {names}",
+            "blank": "Chỗ trống {n}",
+            "masked": "Tên này được đánh vần ngay trong câu"
+        }
+    },
+    "landing": {
+        "title": "Luyện nghe IELTS và biết vì sao bạn nghe sót",
+        "desc": "Nghe từng câu, điền lại những gì nghe được. Hệ thống chỉ ra kiểu âm bạn hay bỏ lỡ để luyện đúng chỗ.",
+        "login": "Đăng nhập",
+        "register": "Đăng ký",
+        "dictation": "Nghe chép chính tả",
+        "resume": "Luyện tiếp",
+        "start": "Bắt đầu luyện",
+        "allLessons": "Chọn bài khác",
+        "speaking": "Luyện nói",
+        "vocab": "Từ vựng"
+    },
+    "study": {
+        "greeting": "Xin chào",
+        "streak": "Chuỗi {n} ngày",
+        "week": "7 ngày gần đây",
+        "load_failed": "Chưa tải được lộ trình. Tải lại trang để thử lại.",
+        "pick_level": "Trình độ hiện tại của bạn?",
+        "stage": {
+            "foundation": "Nền tảng · band dưới 5.0",
+            "intermediate": "Trung cấp · band 5.0 – 6.0",
+            "advanced": "Nâng cao · band 6.5 trở lên"
+        },
+        "stageDesc": {
+            "foundation": "Từ cơ bản, nghe Section 1–2, nói Part 1",
+            "intermediate": "Từ học thuật phổ biến, nghe Section 2–3, nói Part 2",
+            "advanced": "Từ C1, nghe Section 3–4, nói Part 3"
+        },
+        "change_level": "Đổi trình độ",
+        "target": "Mục tiêu {band}",
+        "days_left": "Còn {n} ngày thi",
+        "all_done": "Xong kế hoạch hôm nay.",
+        "start": "Bắt đầu",
+        "review": "Ôn từ",
+        "new_words": "Từ mới",
+        "listening": "Nghe chép một bài",
+        "speaking": "Luyện nói Part {part}",
+        "words_left": "Còn {n} từ",
+        "nothing_due": "Không có từ đến hạn",
+        "new_done": "Đã học {n} từ",
+        "no_lesson": "Chưa có bài nghe",
+        "uk": "Anh",
+        "us": "Mỹ",
+        "synonyms": "Đồng nghĩa",
+        "cambridge": "Xem thêm trên Cambridge ↗",
+        "forgot": "Chưa nhớ",
+        "hard": "Hơi khó",
+        "remembered": "Nhớ rồi",
+        "reveal": "Xem nghĩa",
+        "grade": "Chấm",
+        "repeat": "Đọc lại",
+        "example": "Đọc ví dụ",
+        "back_plan": "Lộ trình hôm nay",
+        "cards_done": "Xong {n} từ",
+        "forgot_count": "{n} từ chưa nhớ sẽ sớm quay lại",
+        "no_new": "Đã đủ từ mới hôm nay",
+        "save_failed": "Chưa lưu được, hãy thử lại"
     }
 }

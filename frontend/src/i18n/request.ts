@@ -1,8 +1,8 @@
 import { getRequestConfig } from 'next-intl/server';
 import { cookies } from 'next/headers';
 
-export type Locale = 'vi' | 'en' | 'zh';
-export const LOCALES: Locale[] = ['vi', 'en', 'zh'];
+export type Locale = 'vi' | 'en';
+export const LOCALES: Locale[] = ['vi', 'en'];
 export const DEFAULT_LOCALE: Locale = 'vi';
 export const LOCALE_COOKIE = 'NEXT_LOCALE';
 

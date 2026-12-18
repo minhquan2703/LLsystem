@@ -8,10 +8,9 @@ import { useRouter } from 'next/navigation';
 const LOCALE_LABELS: Record<Locale, string> = {
     vi: 'VI',
     en: 'EN',
-    zh: '中',
 }
 
-const ALL_LOCALES: Locale[] = ['vi', 'en', 'zh'];
+const ALL_LOCALES: Locale[] = ['vi', 'en'];
 
 export default function LocaleSwitcher() {
     const currentLocale = useLocale() as Locale;

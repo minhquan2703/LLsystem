@@ -1,72 +1,44 @@
 'use client'
 import { AdminContext } from '@/library/admin.context';
+import { ThemeToggle } from '@/library/theme.context';
 import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
-import { Button, Layout } from 'antd';
+import { Button, Flex, Layout, Typography } from 'antd';
+import type { Session } from 'next-auth';
+import { signOut } from 'next-auth/react';
+import Link from 'next/link';
 import { useContext } from 'react';
-import { DownOutlined, SmileOutlined } from '@ant-design/icons';
-import type { MenuProps } from 'antd';
-import { Dropdown, Space } from 'antd';
-import { useSession } from "next-auth/react"
-import { signOut } from "next-auth/react"
 
-const AdminHeader = (props: any) => {
-    // const { data: session, status } = useSession();
-    const { session } = props;
-
+const AdminHeader = ({ session }: { session: Session | null }) => {
     const { Header } = Layout;
     const { collapseMenu, setCollapseMenu } = useContext(AdminContext)!;
 
-    const items: MenuProps['items'] = [
-        {
-            key: '1',
-            label: (
-                <span>
-                    Settings
-                </span>
-            ),
-        },
-
-        {
-            key: '4',
-            danger: true,
-            label: <span onClick={() => signOut()}>Đăng xuất</span>,
-        },
-    ];
-
     return (
-        <>
-            <Header
-                style={{
-                    padding: 0,
-                    display: "flex",
-                    background: "#f5f5f5",
-                    justifyContent: "space-between",
-                    alignItems: "center"
-                }} >
-
-                <Button
-                    type="text"
-                    icon={collapseMenu ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-                    onClick={() => setCollapseMenu(!collapseMenu)}
-                    style={{
-                        fontSize: '16px',
-                        width: 64,
-                        height: 64,
-                    }}
-                />
-                <Dropdown menu={{ items }} >
-                    <a onClick={(e) => e.preventDefault()}
-                        style={{ color: "unset", lineHeight: "0 !important", marginRight: 20 }}
-                    >
-                        <Space>
-                            Welcome {session?.user?.email ?? ""}
-                            <DownOutlined />
-                        </Space>
-                    </a>
-                </Dropdown>
-            </Header>
-        </>
-    )
+        <Header
+            style={{
+                padding: '0 16px 0 0',
+                display: 'flex',
+                background: 'var(--surface-soft)',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+            }}
+        >
+            <Button
+                type="text"
+                aria-label="Ẩn hiện menu"
+                icon={collapseMenu ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                onClick={() => setCollapseMenu(!collapseMenu)}
+                style={{ fontSize: 16, width: 64, height: 64 }}
+            />
+            <Flex align="center" gap={8} style={{ minWidth: 0 }}>
+                <Typography.Text ellipsis type="secondary">{session?.user?.email}</Typography.Text>
+                <ThemeToggle />
+                <Link href="/">
+                    <Button size="small">Trang học</Button>
+                </Link>
+                <Button size="small" onClick={() => signOut({ callbackUrl: '/' })}>Đăng xuất</Button>
+            </Flex>
+        </Header>
+    );
 }
 
 export default AdminHeader;

@@ -3,7 +3,7 @@ import { convert } from 'pinyin-pro';
 export function formatPinyin(raw: string | null | undefined): string {
     if (!raw) return '';
     try {
-        return convert(raw, { format: 'num', separator: ' ' });
+        return convert(raw, { format: 'num' as never, separator: ' ' });
     } catch {
         return raw;
     }

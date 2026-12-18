@@ -3,62 +3,38 @@ import Layout from 'antd/es/layout'
 import Menu from 'antd/es/menu'
 import {
     AppstoreOutlined,
-    FileTextOutlined,
-    TagsOutlined,
+    AudioOutlined,
+    CustomerServiceOutlined,
+    ReadOutlined,
+    SyncOutlined,
     TeamOutlined,
-    TranslationOutlined,
 } from '@ant-design/icons'
 import { useContext } from 'react'
+import { usePathname } from 'next/navigation'
 import { AdminContext } from '@/library/admin.context'
-import type { MenuProps } from 'antd'
 import Link from 'next/link'
 
-type MenuItem = Required<MenuProps>['items'][number]
+const PAGES = [
+    { href: '/dashboard', label: 'Tổng quan', icon: <AppstoreOutlined /> },
+    { href: '/dashboard/user', label: 'Người dùng', icon: <TeamOutlined /> },
+    { href: '/dashboard/speaking', label: 'Câu hỏi nói', icon: <AudioOutlined /> },
+    { href: '/dashboard/vocabulary', label: 'Từ vựng', icon: <ReadOutlined /> },
+    { href: '/dashboard/listening', label: 'Bài nghe', icon: <CustomerServiceOutlined /> },
+    { href: '/dashboard/jobs', label: 'Hàng đợi', icon: <SyncOutlined /> },
+]
 
 const AdminSideBar = () => {
     const { Sider } = Layout
     const { collapseMenu, setCollapseMenu } = useContext(AdminContext)!
-
-    const items: MenuItem[] = [
-        {
-            key: 'grp',
-            label: 'LLsystem',
-            type: 'group',
-            children: [
-                {
-                    key: 'dashboard',
-                    label: <Link href="/dashboard">Dashboard</Link>,
-                    icon: <AppstoreOutlined />,
-                },
-                {
-                    key: 'users',
-                    label: <Link href="/dashboard/user">Người dùng</Link>,
-                    icon: <TeamOutlined />,
-                },
-                {
-                    key: 'words',
-                    label: <Link href="/dashboard/product">Từ vựng</Link>,
-                    icon: <TranslationOutlined />,
-                },
-                {
-                    key: 'topics',
-                    label: <Link href="/dashboard/topic">Chủ đề</Link>,
-                    icon: <TagsOutlined />,
-                },
-                {
-                    key: 'examples',
-                    label: <Link href="/dashboard/example">Câu ví dụ</Link>,
-                    icon: <FileTextOutlined />,
-                },
-            ],
-        },
-    ]
+    const pathname = usePathname()
 
     return (
         <Sider
             collapsed={collapseMenu}
             breakpoint="md"
             collapsedWidth={0}
+            trigger={null}
+            style={{ overflow: 'hidden' }}
             onBreakpoint={(broken) => {
                 if (broken) {
                     setCollapseMenu(true);
@@ -67,9 +43,10 @@ const AdminSideBar = () => {
         >
             <Menu
                 mode="inline"
-                defaultSelectedKeys={['dashboard']}
-                items={items}
-                style={{ height: '100vh' }}
+                theme="dark"
+                selectedKeys={[pathname]}
+                items={PAGES.map((page) => ({ key: page.href, icon: page.icon, label: <Link href={page.href}>{page.label}</Link> }))}
+                style={{ height: '100%', minHeight: '100vh' }}
             />
         </Sider>
     )

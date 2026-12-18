@@ -19,31 +19,77 @@
         "SPEAKING_STORAGE_FAILED": "Could not save your recording, please try again",
         "SPEAKING_AUDIO_SILENT": "No speech detected in your recording. Please check your microphone and try again",
         "SPEAKING_ATTEMPT_NOT_FOUND": "Speaking attempt not found",
-        "SPEAKING_NOT_ENGLISH": "Please answer in English. Only English responses are graded"
+        "SPEAKING_NOT_ENGLISH": "Please answer in English. Only English responses are graded",
+        "LISTENING_LESSON_NOT_FOUND": "This dictation lesson was not found",
+        "LISTENING_SESSION_NOT_FOUND": "Practice session not found. Reopen the lesson from the list",
+        "LISTENING_SEGMENT_NOT_FOUND": "This sentence was not found in the lesson",
+        "LISTENING_SESSION_COMPLETED": "This practice session is already completed",
+        "LISTENING_SESSION_NOT_COMPLETED": "Finish the lesson before viewing this",
+        "LISTENING_SEGMENT_FINISHED": "This sentence has already been graded",
+        "LISTENING_EMPTY_ANSWER": "Type what you heard before submitting",
+        "LISTENING_ANSWER_TOO_LONG": "Answer is too long (max 2000 characters)",
+        "LISTENING_STORAGE_FAILED": "Could not load the audio. Please try again later",
+        "ACCOUNT_LOCKED": "This account is locked",
+        "WRONG_CURRENT_PASSWORD": "Current password is incorrect",
+        "CODE_TOO_MANY_ATTEMPTS": "Too many attempts, request a new code",
+        "MAIL_SEND_FAILED": "Could not send the email, please try again",
+        "ADMIN_SELF_ACTION": "You cannot do this to your own account",
+        "FORBIDDEN": "You do not have permission",
+        "QUESTION_IN_USE": "This question already has answers",
+        "SENSE_IN_USE": "This sense is already being studied",
+        "LEMMA_EXISTS": "This word already exists",
+        "SENSE_NOT_FOUND": "Sense not found",
+        "JOB_NOT_FOUND": "Job not found",
+        "TOO_MANY_REQUESTS": "Too many requests, wait a minute"
     },
     "nav": {
+        "themeDark": "Switch to dark theme",
+        "themeLight": "Switch to light theme",
         "home": "Home",
         "learn": "Review",
         "login": "Log in",
         "register": "Sign up",
         "logout": "Log out",
         "dashboard": "Dashboard",
-        "greeting": "Hello"
+        "greeting": "Hello",
+        "dictation": "Dictation",
+        "speaking": "Speaking",
+        "vocab": "Vocabulary",
+        "profile": "Profile",
+        "account": "Account"
     },
     "account": {
-        "button": "Account",
-        "title": "Account Settings",
-        "name": "Display name",
-        "name_required": "Please enter your name",
-        "learn_lang": "Learning language",
-        "trans_lang": "Translation language",
-        "lang_zh": "Chinese",
+        "devices": "Signed-in devices",
+        "this_device": "This device",
+        "sign_out_device": "Sign out",
+        "sign_out_others": "Sign out other devices",
+        "unknown_device": "Other device",
+        "app_device": "Mobile app",
+        "title": "Account",
+        "profile": "Personal details",
+        "email": "Email",
+        "name": "Full name",
+        "phone": "Phone",
+        "address": "Address",
+        "target_band": "Target IELTS band",
+        "exam_date": "Planned exam date",
+        "trans_lang": "Definition language",
+        "lang_vi": "Tiếng Việt",
         "lang_en": "English",
-        "lang_vi": "Vietnamese",
         "save": "Save",
-        "cancel": "Cancel",
-        "save_success": "Saved successfully",
-        "save_error": "Failed to save, please try again"
+        "save_success": "Saved",
+        "password": "Change password",
+        "current_password": "Current password",
+        "new_password": "New password",
+        "confirm_password": "Confirm new password",
+        "password_mismatch": "Passwords do not match",
+        "password_length": "6 to 72 characters",
+        "password_done": "Password changed, please log in again",
+        "required": "Required",
+        "phone_invalid": "Invalid phone number",
+        "joined": "Joined {date}",
+        "current_band": "Current band",
+        "reminder": "Daily study reminder email"
     },
     "home": {
         "hero_title": "Learn Chinese",
@@ -106,7 +152,7 @@
     },
     "speaking": {
         "title": "IELTS Speaking Practice",
-        "subtitle": "Record your answer and get instant AI feedback with band scores",
+        "on_air_label": "ON AIR",
         "part1": "Part 1 — Interview",
         "part2": "Part 2 — Cue card",
         "part3": "Part 3 — Discussion",
@@ -121,6 +167,11 @@
         "prep_title": "Preparation time",
         "prep_skip": "Skip — start speaking",
         "start_recording": "Start recording",
+        "import_audio": "Import audio file",
+        "import_invalid": "Please choose an audio file (mp3, wav, m4a, webm, ogg)",
+        "import_too_large": "File too large, 8 MB maximum",
+        "import_too_long": "File is longer than 3 minutes, please choose a shorter clip",
+        "import_decode_failed": "Could not read this audio file",
         "stop_recording": "Stop",
         "recording_label": "Recording...",
         "re_record": "Record again",
@@ -129,7 +180,7 @@
         "no_speech_detected": "No speech detected. Please check your microphone and try again.",
         "mic_error": "Could not access the microphone. Please allow microphone permission in your browser.",
         "submit_failed": "Could not grade your answer, please try again",
-        "grading_note": "The AI examiner is listening to your answer... this takes about 15–30 seconds",
+        "grading_note": "Grading...",
         "result_overall": "Overall band",
         "result_fluency": "Fluency & Coherence",
         "result_lexical": "Lexical Resource",
@@ -148,7 +199,7 @@
         "pronunciation_title": "Pronunciation notes",
         "strengths_title": "What you did well",
         "improvements_title": "Focus on next",
-        "model_answer_title": "Model answer (band 8+)",
+        "model_answer_title": "Model answer",
         "try_again": "Try this question again",
         "pick_another": "Choose another question",
         "delete_confirm": "Delete this attempt?",
@@ -179,11 +230,9 @@
         "rhythm_npvi": "Rhythm nPVI",
         "rhythm_percent_v": "Vowel time %",
         "rhythm_varco_v": "Vowel variability",
-        "rhythm_hint": "nPVI measures how much vowel length varies between syllables. Native English is stress-timed (≈{ref}); Vietnamese is syllable-timed (≈45). Higher means more English-like rhythm.",
         "rhythm_native_english": "Native English ≈ {ref}",
         "rhythm_close": "Your rhythm is close to native English stress-timing",
         "rhythm_syllable": "Your rhythm leans syllable-timed — try stressing content words and reducing weak vowels",
-        "pitch_contour_hint": "Press play and watch your pitch rise and fall in real time, word by word.",
         "pitch_contour_no_data": "Pitch contour unavailable for this attempt."
     },
     "quiz": {
@@ -275,5 +324,275 @@
         "no_due_title": "Nothing to review",
         "no_due_desc": "You haven't added any words to your list yet, or you've already reviewed everything today.",
         "progress": "{done}/{total} words"
+    },
+    "listening": {
+        "home": {
+            "title": "Dictation",
+            "resume": "Continue your lesson",
+            "progress": "{done}/{total} sentences",
+            "profileTitle": "Your listening profile",
+            "profileStats": "{sessions} lessons done · {words} words heard · {accuracy}% correct",
+            "profileEmpty": "Not enough data yet to spot weak points. Do a few more lessons.",
+            "filterSection": "Filter by section",
+            "all": "All",
+            "section": "Section {n}",
+            "search": "Search lessons...",
+            "empty": "No dictation lessons yet",
+            "noMatch": "No lessons match",
+            "sentences": "{n} sentences",
+            "words": "{n} words",
+            "completed": "Done · {accuracy}%",
+            "continue": "Continue",
+            "again": "Redo",
+            "start": "Start"
+        },
+        "actions": {
+            "retry": "Retry",
+            "backToList": "All lessons",
+            "submit": "Submit",
+            "submitAgain": "Submit again",
+            "hint": "Hint",
+            "reveal": "Show answer",
+            "next": "Next sentence",
+            "finish": "See results",
+            "listenAgain": "Listen again",
+            "autoAdvance": "Auto-advance when correct"
+        },
+        "mode": {
+            "revise": "Fix first",
+            "immediate": "Show answer"
+        },
+        "shortcuts": {
+            "title": "Shortcuts",
+            "replay": "Replay from start",
+            "submit": "Submit / next",
+            "back": "Back 2 seconds",
+            "speed": "Change speed",
+            "hint": "Hint",
+            "reveal": "Show answer"
+        },
+        "progress": {
+            "aria": "Sentence progress",
+            "sentence": "Sentence {n}",
+            "count": "Sentence {current}/{total}",
+            "done": "{done} finished"
+        },
+        "player": {
+            "aria": "Audio player",
+            "play": "Play",
+            "pause": "Pause",
+            "seek": "Seek audio",
+            "replays": "Replayed {n} times",
+            "noReplays": "No replays yet",
+            "back2": "Back 2 seconds",
+            "restart": "Replay from start",
+            "speed": "Playback speed",
+            "blocked": "Your browser blocked autoplay. Press play to listen.",
+            "failed": "Could not load this sentence's audio."
+        },
+        "input": {
+            "placeholder": "Type what you hear...",
+            "aria": "Type the sentence you heard",
+            "wordCount": "About {n} words",
+            "typedCount": "{n} words typed",
+            "attempt": "Attempt {n}",
+            "empty": "Type what you heard before submitting",
+            "hintShown": "The hint is already showing: first letter of each word"
+        },
+        "feedback": {
+            "reviseTitle": "Not quite, listen again",
+            "answer": "Answer"
+        },
+        "marks": {
+            "aria": "Your answer with feedback marks",
+            "gap": "A word is missing here",
+            "near": "Close, but misspelled",
+            "wrong": "This word is not right",
+            "extra": "Extra word"
+        },
+        "diff": {
+            "missing": "You missed this word",
+            "extra": "Extra word",
+            "spelling": "Misspelled",
+            "homophone": "Homophone: right sound, wrong word",
+            "substitution": "Misheard as a different word"
+        },
+        "verdict": {
+            "perfectFirst": "Perfect on the first try!",
+            "perfectFixed": "Correct, you fixed it!",
+            "revealed": "Answer revealed",
+            "close": "Close",
+            "keepGoing": "Listen to this one a few more times"
+        },
+        "tag": {
+            "article": {
+                "short": "article",
+                "summary": "Missed or confused articles: {n} times"
+            },
+            "function_word": {
+                "short": "function word",
+                "summary": "Missed or confused function words: {n} times"
+            },
+            "inflection_s": {
+                "short": "-s ending",
+                "summary": "Wrong -s/-es endings: {n} times"
+            },
+            "inflection_ed": {
+                "short": "-ed ending",
+                "summary": "Wrong -ed endings: {n} times"
+            },
+            "number": {
+                "short": "number",
+                "summary": "Wrong numbers or dates: {n} times"
+            },
+            "proper_noun": {
+                "short": "proper noun",
+                "summary": "Wrong proper nouns: {n} times"
+            },
+            "spelled_letters": {
+                "short": "spelling out",
+                "summary": "Mistakes when letters were spelled out: {n} times"
+            }
+        },
+        "acoustic": {
+            "short_word": {
+                "label": "Very fast words",
+                "hint": "Native speakers swallow short words. Train on whole phrases, not single words.",
+                "reason": "This word is spoken very fast"
+            },
+            "weak_energy": {
+                "label": "Quiet, unstressed words",
+                "hint": "Unstressed words are spoken weakly. Follow the rhythm of the whole sentence.",
+                "reason": "This word is quiet and unstressed"
+            },
+            "linked_speech": {
+                "label": "Words linked to their neighbour",
+                "hint": "A final consonant joins the next vowel, so two words sound like one.",
+                "reason": "This word is linked to the next one"
+            },
+            "final_stop": {
+                "label": "Words ending in t, d, k, p, b, g",
+                "hint": "Final stops are often dropped or very light. Listen for word endings.",
+                "reason": "This word ends in a light stop consonant"
+            }
+        },
+        "summary": {
+            "accuracy": "accuracy",
+            "firstTry": "Right first time",
+            "fixed": "Fixed after retry",
+            "revealed": "Answers shown",
+            "replays": "Replays",
+            "time": "Time",
+            "words": "Correct words",
+            "restart": "Redo this lesson",
+            "otherLessons": "Other lessons",
+            "listenFull": "Listen to the whole lesson",
+            "whyTitle": "Why did you miss words?",
+            "acousticEmpty": "Not enough data to analyse yet.",
+            "typesTitle": "Types of mistakes",
+            "type": {
+                "missing": "Missed words: {n}",
+                "substitution": "Misheard as another word: {n}",
+                "spelling": "Heard right but misspelled: {n}",
+                "homophone": "Homophone mix-ups: {n}"
+            },
+            "mistakesTitle": "Words you often miss",
+            "transcriptTitle": "Full lesson",
+            "segmentMeta": "{attempts} submissions · {replays} replays",
+            "revealedTag": "answer shown"
+        },
+        "insight": {
+            "acoustic": {
+                "short_word": "You miss {missRate}% of very fast words.",
+                "weak_energy": "You miss {missRate}% of quiet, unstressed words.",
+                "linked_speech": "You miss {missRate}% of linked words.",
+                "final_stop": "You miss {missRate}% of words ending in a stop."
+            },
+            "tag": {
+                "article": "Articles make up {share}% of your mistakes.",
+                "function_word": "Function words make up {share}% of your mistakes.",
+                "inflection_s": "-s/-es endings make up {share}% of your mistakes.",
+                "inflection_ed": "-ed endings make up {share}% of your mistakes.",
+                "number": "Numbers and dates make up {share}% of your mistakes.",
+                "proper_noun": "Proper nouns make up {share}% of your mistakes.",
+                "spelled_letters": "Spelled-out letters make up {share}% of your mistakes."
+            },
+            "op": {
+                "spelling": "{share}% of mistakes are heard right but misspelled. Review spelling of tricky words.",
+                "homophone": "{share}% of mistakes are homophone mix-ups. Use sentence context."
+            }
+        },
+        "error": {
+            "generic": "Something went wrong. Please try again",
+            "network": "Connection lost. Check your network and retry"
+        },
+        "difficulty": {
+            "gap": "Fill the gaps",
+            "full": "Whole sentence"
+        },
+        "gap": {
+            "count": "{n} gaps",
+            "names": "Names given, no need to type: {names}",
+            "blank": "Gap {n}",
+            "masked": "This name is spelled out in the sentence"
+        }
+    },
+    "landing": {
+        "title": "Practise IELTS listening and learn why you miss words",
+        "desc": "Listen sentence by sentence and fill in what you hear. See which sound patterns you miss and practise those.",
+        "login": "Sign in",
+        "register": "Sign up",
+        "dictation": "Dictation",
+        "resume": "Continue",
+        "start": "Start practising",
+        "allLessons": "Choose another lesson",
+        "speaking": "Speaking",
+        "vocab": "Vocabulary"
+    },
+    "study": {
+        "greeting": "Hello",
+        "streak": "{n}-day streak",
+        "week": "Last 7 days",
+        "load_failed": "Could not load your plan. Reload to try again.",
+        "pick_level": "What is your level now?",
+        "stage": {
+            "foundation": "Foundation · below band 5.0",
+            "intermediate": "Intermediate · band 5.0 – 6.0",
+            "advanced": "Advanced · band 6.5 and up"
+        },
+        "stageDesc": {
+            "foundation": "Core words, listening Sections 1–2, speaking Part 1",
+            "intermediate": "Common academic words, Sections 2–3, Part 2",
+            "advanced": "C1 words, Sections 3–4, Part 3"
+        },
+        "change_level": "Change level",
+        "target": "Target {band}",
+        "days_left": "{n} days to the exam",
+        "all_done": "Today's plan is done.",
+        "start": "Start",
+        "review": "Review words",
+        "new_words": "New words",
+        "listening": "One dictation lesson",
+        "speaking": "Speaking Part {part}",
+        "words_left": "{n} words left",
+        "nothing_due": "No words due",
+        "new_done": "{n} words learned",
+        "no_lesson": "No lesson yet",
+        "uk": "British",
+        "us": "American",
+        "synonyms": "Synonyms",
+        "cambridge": "Open in Cambridge ↗",
+        "forgot": "Forgot",
+        "hard": "Hard",
+        "remembered": "Got it",
+        "reveal": "Show meaning",
+        "grade": "Grade",
+        "repeat": "Repeat",
+        "example": "Read example",
+        "back_plan": "Today's plan",
+        "cards_done": "{n} words done",
+        "forgot_count": "{n} forgotten words will come back soon",
+        "no_new": "Enough new words for today",
+        "save_failed": "Not saved, please try again"
     }
 }

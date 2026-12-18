@@ -18,13 +18,13 @@
 
 .drawerGreeting {
     font-size: 14px;
-    color: #374151;
+    color: var(--text-soft);
     font-weight: 500;
     padding: 4px 0;
 }
 
 .drawerDivider {
     height: 1px;
-    background: #f0f0f0;
+    background: var(--border);
     margin: 4px 0;
 }
