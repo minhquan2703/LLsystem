@@ -1,0 +1,75 @@
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+}
+
+.title {
+    margin-bottom: 4px !important;
+}
+
+.card {
+    margin-bottom: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.barHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.barMeta {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.fewTag {
+    margin-left: 6px;
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.action {
+    margin-top: 6px;
+}
+
+.senseList {
+    display: flex;
+    flex-direction: column;
+}
+
+.senseRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.senseRow:last-child {
+    border-bottom: none;
+}
+
+.gloss {
+    font-size: 13px;
+}
+
+@media (max-width: 720px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
