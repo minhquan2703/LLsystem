@@ -45,8 +45,8 @@ export default function VoiceOrb({ stream }: Props) {
         context2d?.scale(dpr, dpr);
 
         let smoothedRms = 0;
-        //hue khởi điểm ở dải xanh dương — dịch dần sang tím/hồng khi giọng cao hơn
-        let smoothedHue = 210;
+        //hue khởi điểm ở đỏ cam ON AIR — chỉ dịch trong dải ấm (đỏ→cam), không chạm sang tím/hồng
+        let smoothedHue = 12;
         let animationFrameId: number;
 
         const draw = () => {
@@ -76,7 +76,8 @@ export default function VoiceOrb({ stream }: Props) {
             }
             const centroid = magnitudeSum > 0 ? weightedSum / magnitudeSum : 0;
             const centroidNorm = Math.min(1, Math.max(0, centroid / (frequencyData.length * 0.35)));
-            const targetHue = 205 + centroidNorm * 140;
+            //dải ấm cố định: đỏ sẫm (6) ở cao độ thấp → cam (32) ở cao độ cao, không bao giờ lệch sang lạnh
+            const targetHue = 6 + centroidNorm * 26;
             smoothedHue = lerp(smoothedHue, targetHue, HUE_SMOOTHING);
 
             const width = canvas.clientWidth || size;
@@ -88,7 +89,7 @@ export default function VoiceOrb({ stream }: Props) {
             const orbRadius = baseRadius * (1 + boost * 0.55);
 
             //trail mờ dần thay vì clearRect cứng — tạo cảm giác chuyển động mượt
-            context2d.fillStyle = 'rgba(8, 11, 22, 0.32)';
+            context2d.fillStyle = 'rgba(18, 12, 7, 0.32)';
             context2d.fillRect(0, 0, width, height);
 
             //vòng equalizer tròn quanh lõi — mỗi thanh phản ứng theo 1 dải tần số

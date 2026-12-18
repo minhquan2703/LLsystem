@@ -1,12 +1,13 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { Alert, Button, Card, message, Space, Spin, Tag } from 'antd';
-import { ArrowLeftOutlined, AudioOutlined, BorderOutlined, RedoOutlined, SendOutlined } from '@ant-design/icons';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { Button, message, Space, Spin } from 'antd';
+import { ArrowLeftOutlined, AudioOutlined, BorderOutlined, RedoOutlined, SendOutlined, UploadOutlined } from '@ant-design/icons';
 import { useTranslations } from 'next-intl';
 import { handleSubmitSpeakingAttemptAction } from '@/utils/actions';
 import { analyzePauses, blobToBase64 } from './speaking.audio';
 import SpeakingResult from './speaking.result';
 import VoiceOrb from './speaking.voice-orb';
+import AudioPlayer from './speaking.audio-player';
 import styles from './page.module.css';
 
 type RecorderPhase = 'ready' | 'prep' | 'recording' | 'recorded' | 'submitting' | 'result';
@@ -24,6 +25,32 @@ const KNOWN_ERROR_CODES = [
 
 
 const MIN_SPEECH_RATIO = 0.05;
+const MAX_IMPORT_BYTES = 8 * 1024 * 1024;
+const MAX_IMPORT_SECONDS = 180;
+const IMPORT_EXTENSION_MIME: Record<string, string> = {
+    mp3: 'audio/mpeg',
+    wav: 'audio/wav',
+    m4a: 'audio/mp4',
+    mp4: 'audio/mp4',
+    webm: 'audio/webm',
+    ogg: 'audio/ogg',
+};
+const IMPORT_MIME_ALIASES: Record<string, string> = {
+    'audio/x-wav': 'audio/wav',
+    'audio/wave': 'audio/wav',
+    'audio/mp3': 'audio/mpeg',
+    'audio/x-m4a': 'audio/mp4',
+    'audio/m4a': 'audio/mp4',
+};
+
+function resolveImportMimeType(file: File): string | null {
+    const declared = (file.type || '').split(';')[0].toLowerCase();
+    if (declared.startsWith('audio/')) {
+        return IMPORT_MIME_ALIASES[declared] ?? declared;
+    }
+    const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
+    return IMPORT_EXTENSION_MIME[extension] ?? null;
+}
 
 function formatSeconds(totalSeconds: number): string {
     const minutes = Math.floor(totalSeconds / 60);
@@ -51,6 +78,7 @@ export default function SpeakingRecorder({ question, onBack }: Props) {
     const recordStartRef = useRef(0);
     const finalElapsedRef = useRef(0);
     const audioUrlRef = useRef<string | null>(null);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
 
     const translate = useTranslations('speaking');
     const translateErrors = useTranslations('errors');
@@ -150,6 +178,43 @@ export default function SpeakingRecorder({ question, onBack }: Props) {
         }
     };
 
+    //nhập file âm thanh có sẵn thay cho ghi âm trực tiếp, đi cùng luồng "recorded" -> nộp bài
+    const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) {
+            return;
+        }
+        const mimeType = resolveImportMimeType(file);
+        if (!mimeType) {
+            message.error(translate('import_invalid'));
+            return;
+        }
+        if (file.size > MAX_IMPORT_BYTES) {
+            message.error(translate('import_too_large'));
+            return;
+        }
+        const blob = new Blob([file], { type: mimeType });
+        try {
+            const analysis = await analyzePauses(blob);
+            if (analysis.durationSeconds > MAX_IMPORT_SECONDS) {
+                message.error(translate('import_too_long'));
+                return;
+            }
+            if (audioUrlRef.current) {
+                URL.revokeObjectURL(audioUrlRef.current);
+            }
+            const url = URL.createObjectURL(blob);
+            audioUrlRef.current = url;
+            finalElapsedRef.current = analysis.durationSeconds;
+            setAudioBlob(blob);
+            setAudioUrl(url);
+            setPhase('recorded');
+        } catch {
+            message.error(translate('import_decode_failed'));
+        }
+    };
+
     const resetToReady = () => {
         if (audioUrlRef.current) {
             URL.revokeObjectURL(audioUrlRef.current);
@@ -230,11 +295,10 @@ export default function SpeakingRecorder({ question, onBack }: Props) {
                 {translate('back')}
             </Button>
 
-            <Card style={{ marginBottom: 16 }}>
-                <Space style={{ marginBottom: 8 }} wrap>
-                    <Tag color="blue">Part {question.part}</Tag>
-                    <Tag>{question.topic}</Tag>
-                </Space>
+            <div className={styles.questionHead}>
+                <div className={styles.questionMeta}>
+                    Part {question.part} · {question.topic}
+                </div>
                 <h2 className={styles.questionText}>{question.questionText}</h2>
                 {question.cueCardPoints && question.cueCardPoints.length > 0 && (
                     <div className={styles.cueCard}>
@@ -247,7 +311,15 @@ export default function SpeakingRecorder({ question, onBack }: Props) {
                     </div>
                 )}
                 <p className={styles.hint}>{translate(`hint_part${question.part}`)}</p>
-            </Card>
+            </div>
+
+            <input
+                ref={fileInputRef}
+                type="file"
+                accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg"
+                style={{ display: 'none' }}
+                onChange={handleImportFile}
+            />
 
             {phase === 'ready' && (
                 <Space wrap>
@@ -265,39 +337,46 @@ export default function SpeakingRecorder({ question, onBack }: Props) {
                             {translate('start_recording')}
                         </Button>
                     )}
+                    <Button size="large" icon={<UploadOutlined />} onClick={() => fileInputRef.current?.click()}>
+                        {translate('import_audio')}
+                    </Button>
                 </Space>
             )}
 
             {phase === 'prep' && (
-                <Card className={styles.centerCard}>
+                <div className={styles.prepPanel}>
                     <div className={styles.prepLabel}>{translate('prep_title')}</div>
                     <div className={styles.prepCountdown}>{formatSeconds(Math.max(0, prepSecondsLeft))}</div>
                     <Button type="primary" icon={<AudioOutlined />} onClick={startRecording}>
                         {translate('prep_skip')}
                     </Button>
-                </Card>
+                </div>
             )}
 
             {phase === 'recording' && (
-                <Card className={styles.centerCard}>
+                <div className={styles.theatre}>
+                    <div className={styles.onAirBadge}>
+                        <span className={styles.onAirDot} />
+                        {translate('on_air_label')}
+                    </div>
                     <VoiceOrb stream={liveStream} />
-                    <div className={styles.recordingRow}>
+                    <div className={styles.theatreRecordingRow}>
                         <span className={styles.recordDot} />
                         <span>{translate('recording_label')}</span>
                     </div>
-                    <div className={styles.timerText}>
+                    <div className={styles.theatreTimer}>
                         {formatSeconds(elapsedSeconds)} / {formatSeconds(maxRecordSeconds)}
                     </div>
                     <Button danger type="primary" size="large" icon={<BorderOutlined />} onClick={stopRecording}>
                         {translate('stop_recording')}
                     </Button>
-                </Card>
+                </div>
             )}
 
             {phase === 'recorded' && audioUrl && (
-                <Card className={styles.centerCard}>
-                    <audio controls src={audioUrl} className={styles.audioPlayer} />
-                    <Space wrap style={{ marginTop: 16 }}>
+                <div>
+                    <AudioPlayer src={audioUrl} />
+                    <Space wrap style={{ marginTop: 20 }}>
                         <Button icon={<RedoOutlined />} onClick={resetToReady}>
                             {translate('re_record')}
                         </Button>
@@ -305,19 +384,16 @@ export default function SpeakingRecorder({ question, onBack }: Props) {
                             {translate('submit')}
                         </Button>
                     </Space>
-                </Card>
+                </div>
             )}
 
             {phase === 'submitting' && (
-                <Card className={styles.centerCard}>
+                <div className={styles.prepPanel}>
                     <Spin size="large" />
-                    <Alert
-                        type="info"
-                        showIcon={false}
-                        message={translate('grading_note')}
-                        style={{ marginTop: 16 }}
-                    />
-                </Card>
+                    <p className={styles.hint} style={{ marginTop: 20 }}>
+                        {translate('grading_note')}
+                    </p>
+                </div>
             )}
 
             {phase === 'result' && attempt && (

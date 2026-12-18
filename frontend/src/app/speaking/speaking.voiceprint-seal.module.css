@@ -1,0 +1,30 @@
+.seal {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.ring {
+    fill: none;
+    stroke: var(--rule, #ddd6c9);
+    stroke-width: 1;
+}
+
+.trace {
+    fill: none;
+    stroke: var(--accent, #d92b12);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+}
+
+.bandText {
+    font-family: var(--font-mono, monospace);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--ink, #14110d);
+}

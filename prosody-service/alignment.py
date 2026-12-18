@@ -20,6 +20,13 @@ def _ensure_espeak_library():
         if Path(candidate).exists():
             os.environ["PHONEMIZER_ESPEAK_LIBRARY"] = candidate
             return
+    try:
+        import espeakng_loader
+
+        os.environ["PHONEMIZER_ESPEAK_LIBRARY"] = espeakng_loader.get_library_path()
+        os.environ.setdefault("ESPEAK_DATA_PATH", espeakng_loader.get_data_path())
+    except ImportError:
+        pass
 
 #model wav2vec2 fine-tune trên espeak IPA phoneme — inference CPU, không train
 MODEL_NAME = "facebook/wav2vec2-lv-60-espeak-cv-ft"
@@ -34,6 +41,7 @@ _model = None
 def load_model():
     global _processor, _model
     if _model is None:
+        _ensure_espeak_library()
         _processor = Wav2Vec2Processor.from_pretrained(MODEL_NAME)
         _model = Wav2Vec2ForCTC.from_pretrained(MODEL_NAME)
         _model.eval()

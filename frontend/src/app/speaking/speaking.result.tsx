@@ -1,23 +1,25 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Button, Card, Col, Collapse, List, Row, Space, Spin, Statistic, Tag, Typography } from 'antd';
-import { RedoOutlined, UnorderedListOutlined, CheckCircleOutlined, RiseOutlined, SoundOutlined } from '@ant-design/icons';
+import { Button, Collapse, Spin, Typography } from 'antd';
+import { RedoOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { useTranslations } from 'next-intl';
 import { handleGetSpeakingAttemptAction } from '@/utils/actions';
 import PitchContourCard from './speaking.pitch-contour';
+import AudioPlayer from './speaking.audio-player';
+import VoiceprintSeal from './speaking.voiceprint-seal';
 import styles from './page.module.css';
 
 export function bandColor(band: number): string {
     if (band >= 7) {
-        return '#16a34a';
+        return '#1a7f3c';
     }
     if (band >= 6) {
-        return '#1677ff';
+        return '#14110d';
     }
     if (band >= 5) {
-        return '#d97706';
+        return '#b06a00';
     }
-    return '#dc2626';
+    return '#d92b12';
 }
 
 //thang so sánh nPVI: 35 (rất syllable-timed) → 80 (rất stress-timed), gói mốc VN 45 và EN 65 vào giữa
@@ -31,37 +33,22 @@ function rhythmScalePosition(value: number): number {
     return Math.min(100, Math.max(0, percent));
 }
 
-function RhythmCard({ rhythm }: { rhythm: ISpeakingProsodyRhythm }) {
+function RhythmSection({ rhythm }: { rhythm: ISpeakingProsodyRhythm }) {
     const translate = useTranslations('speaking');
     const nPVI = rhythm.nPVI as number;
     const nativeRef = rhythm.nativeRefNPVI;
     const isNativeLike = nPVI >= RHYTHM_NATIVE_THRESHOLD;
 
     return (
-        <Card title={translate('rhythm_title')} size="small" style={{ marginTop: 12 }}>
-            <Row gutter={[12, 12]}>
-                <Col xs={24} md={8}>
-                    <Statistic
-                        title={translate('rhythm_npvi')}
-                        value={nPVI}
-                        precision={1}
-                        valueStyle={{ fontSize: 32, fontWeight: 700, color: isNativeLike ? '#16a34a' : '#d97706' }}
-                    />
-                    <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                        {translate('rhythm_native_english', { ref: nativeRef })}
-                    </Typography.Text>
-                </Col>
-                {rhythm.percentV != null && (
-                    <Col xs={12} md={8}>
-                        <Statistic title={translate('rhythm_percent_v')} value={rhythm.percentV} precision={1} suffix="%" />
-                    </Col>
-                )}
-                {rhythm.varcoV != null && (
-                    <Col xs={12} md={8}>
-                        <Statistic title={translate('rhythm_varco_v')} value={rhythm.varcoV} precision={1} />
-                    </Col>
-                )}
-            </Row>
+        <section className={styles.section}>
+            <p className={styles.sectionLabel}>{translate('rhythm_title')}</p>
+
+            <div className={styles.rhythmHeadline}>
+                <span className={styles.rhythmValue} style={{ color: isNativeLike ? '#1a7f3c' : '#b06a00' }}>
+                    {nPVI.toFixed(1)}
+                </span>
+                <span className={styles.metricLabel}>{translate('rhythm_npvi')}</span>
+            </div>
 
             <div className={styles.rhythmScale}>
                 <div className={styles.rhythmTrack}>
@@ -70,18 +57,30 @@ function RhythmCard({ rhythm }: { rhythm: ISpeakingProsodyRhythm }) {
                     <span className={styles.rhythmMarkUser} style={{ left: `${rhythmScalePosition(nPVI)}%` }} />
                 </div>
                 <div className={styles.rhythmScaleLabels}>
-                    <span>VN ≈ 45</span>
-                    <span>EN ≈ {nativeRef}</span>
+                    <span>VN 45</span>
+                    <span>EN {nativeRef}</span>
                 </div>
             </div>
 
-            <Typography.Paragraph type={isNativeLike ? 'success' : 'warning'} style={{ marginTop: 12, marginBottom: 4 }}>
+            <div className={styles.metricStrip} style={{ marginTop: 'var(--s-mid)' }}>
+                {rhythm.percentV != null && (
+                    <div className={styles.metric}>
+                        <span className={styles.metricValue}>{rhythm.percentV.toFixed(1)}%</span>
+                        <span className={styles.metricLabel}>{translate('rhythm_percent_v')}</span>
+                    </div>
+                )}
+                {rhythm.varcoV != null && (
+                    <div className={styles.metric}>
+                        <span className={styles.metricValue}>{rhythm.varcoV.toFixed(1)}</span>
+                        <span className={styles.metricLabel}>{translate('rhythm_varco_v')}</span>
+                    </div>
+                )}
+            </div>
+
+            <p style={{ marginTop: 'var(--s-mid)', marginBottom: 0 }}>
                 {isNativeLike ? translate('rhythm_close') : translate('rhythm_syllable')}
-            </Typography.Paragraph>
-            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                {translate('rhythm_hint', { ref: nativeRef })}
-            </Typography.Text>
-        </Card>
+            </p>
+        </section>
     );
 }
 
@@ -126,222 +125,210 @@ export default function SpeakingResult({ attempt, onRetry, onBack }: Props) {
         { title: translate('result_pronunciation'), value: attempt.bandPronunciation },
     ];
 
+    const metricItems = [
+        { label: translate('metric_wpm'), value: String(metrics.wordsPerMinute), suffix: null },
+        { label: translate('metric_words'), value: String(metrics.wordCount), suffix: null },
+        {
+            label: translate('metric_pauses'),
+            value: String(metrics.pauseCount),
+            suffix: translate('metric_pause_seconds', { seconds: metrics.totalPauseSeconds }),
+        },
+        { label: translate('metric_long_pauses'), value: String(metrics.longPauseCount), suffix: null },
+        { label: translate('metric_fillers'), value: String(metrics.fillerWordCount), suffix: null },
+    ];
+
     return (
         <div>
-            <Row gutter={[12, 12]}>
-                <Col xs={24} md={8}>
-                    <Card className={styles.overallCard}>
-                        <Statistic
-                            title={translate('result_overall')}
-                            value={attempt.bandOverall}
-                            precision={1}
-                            valueStyle={{ fontSize: 44, fontWeight: 700, color: bandColor(attempt.bandOverall) }}
-                        />
-                    </Card>
-                </Col>
+            <div className={styles.verdict}>
+                <div>
+                    <p className={styles.sectionLabel}>{translate('result_overall')}</p>
+                    <div className={styles.verdictNumber} style={{ color: bandColor(attempt.bandOverall) }}>
+                        {attempt.bandOverall.toFixed(1)}
+                    </div>
+                </div>
+                <VoiceprintSeal
+                    contour={intonation?.pitchContour}
+                    durationSeconds={liveAttempt.durationSeconds}
+                    bandOverall={attempt.bandOverall}
+                    size={96}
+                />
+            </div>
+
+            <div className={styles.criteriaRow}>
                 {criteria.map((criterion) => (
-                    <Col xs={12} md={4} key={criterion.title}>
-                        <Card>
-                            <Statistic
-                                title={criterion.title}
-                                value={criterion.value}
-                                precision={1}
-                                valueStyle={{ fontSize: 24, color: bandColor(criterion.value) }}
-                            />
-                        </Card>
-                    </Col>
+                    <div className={styles.criterion} key={criterion.title}>
+                        <span className={styles.criterionLabel}>{criterion.title}</span>
+                        <span className={styles.criterionValue} style={{ color: bandColor(criterion.value) }}>
+                            {criterion.value.toFixed(1)}
+                        </span>
+                    </div>
                 ))}
-            </Row>
+            </div>
 
-            <Card title={translate('metrics_title')} size="small" style={{ marginTop: 12 }}>
-                <Row gutter={[12, 12]}>
-                    <Col xs={12} md={5}>
-                        <Statistic title={translate('metric_wpm')} value={metrics.wordsPerMinute} />
-                    </Col>
-                    <Col xs={12} md={5}>
-                        <Statistic title={translate('metric_words')} value={metrics.wordCount} />
-                    </Col>
-                    <Col xs={12} md={5}>
-                        <Statistic
-                            title={translate('metric_pauses')}
-                            value={metrics.pauseCount}
-                            suffix={<span className={styles.metricSuffix}>{translate('metric_pause_seconds', { seconds: metrics.totalPauseSeconds })}</span>}
-                        />
-                    </Col>
-                    <Col xs={12} md={4}>
-                        <Statistic title={translate('metric_long_pauses')} value={metrics.longPauseCount} />
-                    </Col>
-                    <Col xs={12} md={5}>
-                        <Statistic title={translate('metric_fillers')} value={metrics.fillerWordCount} />
-                    </Col>
-                </Row>
-            </Card>
+            <section className={styles.section}>
+                <p className={styles.sectionLabel}>{translate('metrics_title')}</p>
+                <div className={styles.metricStrip}>
+                    {metricItems.map((item) => (
+                        <div className={styles.metric} key={item.label}>
+                            <span className={styles.metricValue}>
+                                {item.value}
+                                {item.suffix && <span className={styles.metricSuffix}>{item.suffix}</span>}
+                            </span>
+                            <span className={styles.metricLabel}>{item.label}</span>
+                        </div>
+                    ))}
+                </div>
+            </section>
 
-            <Card title={translate('transcript_title')} size="small" style={{ marginTop: 12 }}>
-                {attempt.audioUrl && (
-                    <audio controls src={attempt.audioUrl} className={styles.audioPlayer} style={{ marginBottom: 12 }} />
-                )}
+            <section className={styles.section}>
+                <p className={styles.sectionLabel}>{translate('transcript_title')}</p>
+                {attempt.audioUrl && <AudioPlayer src={attempt.audioUrl} />}
                 <p className={styles.transcript}>{attempt.transcript}</p>
-            </Card>
+            </section>
 
             {feedback.corrections.length > 0 && (
-                <Card title={translate('corrections_title')} size="small" style={{ marginTop: 12 }}>
-                    <List
-                        dataSource={feedback.corrections}
-                        renderItem={(correction) => (
-                            <List.Item>
-                                <div>
-                                    <del className={styles.correctionQuote}>{correction.quote}</del>
-                                    {' → '}
-                                    <strong>{correction.suggestion}</strong>
-                                    <div className={styles.correctionIssue}>{correction.issue}</div>
-                                </div>
-                            </List.Item>
-                        )}
-                    />
-                </Card>
+                <section className={styles.section}>
+                    <p className={styles.sectionLabel}>{translate('corrections_title')}</p>
+                    {feedback.corrections.map((correction, index) => (
+                        <div className={styles.correctionItem} key={index}>
+                            <div>
+                                <del className={styles.correctionQuote}>{correction.quote}</del>
+                                {' → '}
+                                <span className={styles.correctionSuggestion}>{correction.suggestion}</span>
+                            </div>
+                            <div className={styles.correctionIssue}>{correction.issue}</div>
+                        </div>
+                    ))}
+                </section>
             )}
 
             {feedback.vocabularySuggestions.length > 0 && (
-                <Card title={translate('vocab_title')} size="small" style={{ marginTop: 12 }}>
-                    <Space direction="vertical">
-                        {feedback.vocabularySuggestions.map((suggestion, index) => (
-                            <div key={index}>
-                                <Tag>{suggestion.original}</Tag>
-                                {' → '}
-                                <Tag color="green">{suggestion.better}</Tag>
-                            </div>
-                        ))}
-                    </Space>
-                </Card>
+                <section className={styles.section}>
+                    <p className={styles.sectionLabel}>{translate('vocab_title')}</p>
+                    {feedback.vocabularySuggestions.map((suggestion, index) => (
+                        <div className={styles.vocabRow} key={index}>
+                            <span className={styles.correctionQuote}>{suggestion.original}</span>
+                            {' → '}
+                            <span className={styles.vocabBetter}>{suggestion.better}</span>
+                        </div>
+                    ))}
+                </section>
             )}
 
             {feedback.pronunciationNotes.length > 0 && (
-                <Card title={translate('pronunciation_title')} size="small" style={{ marginTop: 12 }}>
-                    <List
-                        dataSource={feedback.pronunciationNotes}
-                        renderItem={(note) => <List.Item>{note}</List.Item>}
-                    />
-                </Card>
+                <section className={styles.section}>
+                    <p className={styles.sectionLabel}>{translate('pronunciation_title')}</p>
+                    <ul className={styles.noteList}>
+                        {feedback.pronunciationNotes.map((note, index) => (
+                            <li key={index}>{note}</li>
+                        ))}
+                    </ul>
+                </section>
             )}
 
-            <Row gutter={[12, 12]} style={{ marginTop: 12 }}>
-                <Col xs={24} md={12}>
-                    <Card
-                        title={<span><CheckCircleOutlined style={{ color: '#16a34a', marginRight: 8 }} />{translate('strengths_title')}</span>}
-                        size="small"
-                    >
-                        <List
-                            dataSource={feedback.strengths}
-                            renderItem={(strength) => <List.Item>{strength}</List.Item>}
-                        />
-                    </Card>
-                </Col>
-                <Col xs={24} md={12}>
-                    <Card
-                        title={<span><RiseOutlined style={{ color: '#d97706', marginRight: 8 }} />{translate('improvements_title')}</span>}
-                        size="small"
-                    >
-                        <List
-                            dataSource={feedback.improvements}
-                            renderItem={(improvement) => <List.Item>{improvement}</List.Item>}
-                        />
-                    </Card>
-                </Col>
-            </Row>
+            <section className={styles.section}>
+                <div className={styles.twoCol}>
+                    <div>
+                        <p className={styles.sectionLabel}>{translate('strengths_title')}</p>
+                        <ul className={styles.noteList}>
+                            {feedback.strengths.map((strength, index) => (
+                                <li key={index}>{strength}</li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div className={styles.colRight}>
+                        <p className={styles.sectionLabel}>{translate('improvements_title')}</p>
+                        <ul className={styles.noteList}>
+                            {feedback.improvements.map((improvement, index) => (
+                                <li key={index}>{improvement}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
             {feedback.modelAnswer && (
-                <Collapse
-                    style={{ marginTop: 12 }}
-                    items={[{
-                        key: 'model-answer',
-                        label: translate('model_answer_title'),
-                        children: <p className={styles.modelAnswer}>{feedback.modelAnswer}</p>,
-                    }]}
-                />
+                <section className={styles.section}>
+                    <Collapse
+                        ghost
+                        items={[{
+                            key: 'model-answer',
+                            label: <span className={styles.sectionLabel} style={{ margin: 0 }}>{translate('model_answer_title')}</span>,
+                            children: <p className={styles.modelAnswer}>{feedback.modelAnswer}</p>,
+                        }]}
+                    />
+                </section>
             )}
 
-            <Card
-                title={<span><SoundOutlined style={{ marginRight: 8 }} />{translate('prosody_title')}</span>}
-                size="small"
-                style={{ marginTop: 12 }}
-            >
+            <section className={styles.section}>
+                <p className={styles.sectionLabel}>{translate('prosody_title')}</p>
+
                 {(liveAttempt.prosodyStatus === 'pending' || liveAttempt.prosodyStatus === 'processing') && (
-                    <Space>
+                    <span>
                         <Spin size="small" />
-                        <Typography.Text type="secondary">{translate('prosody_analyzing')}</Typography.Text>
-                    </Space>
+                        <Typography.Text type="secondary" style={{ marginLeft: 10 }}>
+                            {translate('prosody_analyzing')}
+                        </Typography.Text>
+                    </span>
                 )}
-                {liveAttempt.prosodyStatus === 'failed' && (
+
+                {(liveAttempt.prosodyStatus === 'failed' || (liveAttempt.prosodyStatus === 'done' && !intonation)) && (
                     <Typography.Text type="secondary">{translate('prosody_failed')}</Typography.Text>
                 )}
+
                 {liveAttempt.prosodyStatus === 'done' && intonation && (
-                    <Row gutter={[12, 12]}>
-                        <Col xs={12} md={6}>
-                            <Statistic
-                                title={translate('prosody_pitch_range')}
-                                value={intonation.pitchRangeSemitones}
-                                precision={1}
-                                suffix="st"
-                            />
-                        </Col>
-                        <Col xs={12} md={6}>
-                            <Statistic
-                                title={translate('prosody_f0_std')}
-                                value={intonation.f0Std}
-                                precision={1}
-                                suffix="Hz"
-                            />
-                        </Col>
-                        <Col xs={12} md={6}>
-                            <Statistic
-                                title={translate('prosody_voiced_ratio')}
-                                value={Math.round(intonation.voicedRatio * 100)}
-                                suffix="%"
-                            />
-                        </Col>
-                        <Col xs={12} md={6}>
-                            <div>
-                                <div style={{ color: '#6b7280', fontSize: 14, marginBottom: 4 }}>{translate('prosody_terminal_tone')}</div>
-                                <Tag color={intonation.terminalTone === 'falling' ? 'blue' : intonation.terminalTone === 'rising' ? 'orange' : 'default'}>
+                    <>
+                        <div className={styles.metricStrip}>
+                            <div className={styles.metric}>
+                                <span className={styles.metricValue}>{intonation.pitchRangeSemitones.toFixed(1)}</span>
+                                <span className={styles.metricLabel}>{translate('prosody_pitch_range')}</span>
+                            </div>
+                            <div className={styles.metric}>
+                                <span className={styles.metricValue}>{intonation.f0Std.toFixed(1)}</span>
+                                <span className={styles.metricLabel}>{translate('prosody_f0_std')}</span>
+                            </div>
+                            <div className={styles.metric}>
+                                <span className={styles.metricValue}>{Math.round(intonation.voicedRatio * 100)}%</span>
+                                <span className={styles.metricLabel}>{translate('prosody_voiced_ratio')}</span>
+                            </div>
+                            <div className={styles.metric}>
+                                <span className={styles.metricValue}>
                                     {intonation.terminalTone === 'falling'
                                         ? translate('prosody_terminal_falling')
                                         : intonation.terminalTone === 'rising'
                                         ? translate('prosody_terminal_rising')
                                         : translate('prosody_terminal_level')}
-                                </Tag>
+                                </span>
+                                <span className={styles.metricLabel}>{translate('prosody_terminal_tone')}</span>
                             </div>
-                        </Col>
-                    </Row>
-                )}
-                {liveAttempt.prosodyStatus === 'done' && !intonation && (
-                    <Typography.Text type="secondary">{translate('prosody_failed')}</Typography.Text>
-                )}
+                        </div>
 
-                {liveAttempt.prosodyStatus === 'done' && liveAttempt.audioUrl && intonation && intonation.pitchContour && intonation.pitchContour.length > 0 && (
-                    <div style={{ marginTop: 16 }}>
-                        <PitchContourCard
-                            audioUrl={liveAttempt.audioUrl}
-                            durationSeconds={liveAttempt.durationSeconds}
-                            intonation={intonation}
-                            words={alignmentWords}
-                        />
-                    </div>
+                        {liveAttempt.audioUrl && intonation.pitchContour && intonation.pitchContour.length > 0 && (
+                            <div style={{ marginTop: 'var(--s-mid)' }}>
+                                <PitchContourCard
+                                    audioUrl={liveAttempt.audioUrl}
+                                    durationSeconds={liveAttempt.durationSeconds}
+                                    intonation={intonation}
+                                    words={alignmentWords}
+                                />
+                            </div>
+                        )}
+                    </>
                 )}
-            </Card>
+            </section>
 
             {liveAttempt.prosodyStatus === 'done' && liveAttempt.prosody?.rhythm?.nPVI != null && (
-                <RhythmCard rhythm={liveAttempt.prosody.rhythm} />
+                <RhythmSection rhythm={liveAttempt.prosody.rhythm} />
             )}
 
-            <Space style={{ marginTop: 20 }} wrap>
+            <div className={styles.actions}>
                 <Button type="primary" icon={<RedoOutlined />} onClick={onRetry}>
                     {translate('try_again')}
                 </Button>
                 <Button icon={<UnorderedListOutlined />} onClick={onBack}>
                     {translate('pick_another')}
                 </Button>
-            </Space>
+            </div>
         </div>
     );
 }

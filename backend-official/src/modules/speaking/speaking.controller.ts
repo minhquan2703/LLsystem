@@ -1,4 +1,5 @@
-import { Controller, Post, Get, Delete, Body, Param, Query, Req, ParseIntPipe } from '@nestjs/common';
+import { Controller, Post, Get, Delete, Body, Param, Query, Req } from '@nestjs/common';
+import { ParseIdPipe } from '@/core/parse-id.pipe';
 import { Request } from 'express';
 import { SkipThrottle, Throttle } from '@nestjs/throttler';
 import { SpeakingService } from '@/modules/speaking/speaking.service';
@@ -38,20 +39,22 @@ export class SpeakingController {
     @ResponseMessage('Lấy attempt speaking thành công')
     //frontend poll endpoint này mỗi 3s để chờ prosody xử lý xong — không nên giới hạn
     @SkipThrottle()
-    getAttemptById(@Req() req: IAuthRequest, @Param('id', ParseIntPipe) id: number) {
+    getAttemptById(@Req() req: IAuthRequest, @Param('id', ParseIdPipe) id: number) {
         return this.speakingService.getAttemptById(req.user._id, id);
     }
 
     @Get('progress')
     @ResponseMessage('Lấy tiến độ speaking thành công')
     getProgress(@Req() req: IAuthRequest, @Query('weeks') weeks?: string) {
-        const parsedWeeks = weeks ? parseInt(weeks, 10) : 12;
+        //giá trị không phải số hoặc ngoài khoảng hợp lý thì dùng mặc định / kẹp lại, tránh ngày không hợp lệ gây lỗi 500
+        const parsed = Number.parseInt(weeks ?? '', 10);
+        const parsedWeeks = Number.isFinite(parsed) ? Math.min(Math.max(parsed, 1), 104) : 12;
         return this.speakingService.getProgress(req.user._id, parsedWeeks);
     }
 
     @Delete('attempts/:id')
     @ResponseMessage('Xóa bài speaking thành công')
-    deleteAttempt(@Req() req: IAuthRequest, @Param('id', ParseIntPipe) id: number) {
+    deleteAttempt(@Req() req: IAuthRequest, @Param('id', ParseIdPipe) id: number) {
         return this.speakingService.deleteAttempt(req.user._id, id);
     }
 }

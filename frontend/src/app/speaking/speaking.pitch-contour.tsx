@@ -146,13 +146,9 @@ export default function PitchContourCard({ audioUrl, durationSeconds, intonation
                 onClick={(event) => seekToClientX(event.clientX)}
             >
                 <defs>
-                    <linearGradient id="pitchLineGradient" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#3b82f6" />
-                        <stop offset="100%" stopColor="#ec4899" />
-                    </linearGradient>
                     <linearGradient id="pitchAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#d92b12" stopOpacity="0.16" />
+                        <stop offset="100%" stopColor="#d92b12" stopOpacity="0" />
                     </linearGradient>
                 </defs>
 
@@ -168,7 +164,7 @@ export default function PitchContourCard({ audioUrl, durationSeconds, intonation
                 ))}
 
                 {areaPath && <path d={areaPath} fill="url(#pitchAreaGradient)" stroke="none" />}
-                {pathData && <path d={pathData} fill="none" stroke="url(#pitchLineGradient)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />}
+                {pathData && <path d={pathData} fill="none" stroke="#d92b12" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />}
 
                 <line
                     x1={playheadX}
@@ -198,9 +194,6 @@ export default function PitchContourCard({ audioUrl, durationSeconds, intonation
                 </p>
             )}
 
-            <Typography.Text type="secondary" className={styles.hint}>
-                {translate('pitch_contour_hint')}
-            </Typography.Text>
         </div>
     );
 }

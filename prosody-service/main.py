@@ -52,6 +52,9 @@ async def analyze(request: AnalyzeRequest):
 def _analyze_sync(audio_url: str, transcript: str) -> dict:
     with tempfile.TemporaryDirectory() as tmpdir:
         webm_path = Path(tmpdir) / "audio.webm"
+        #urlretrieve also opens file:// paths, so only web links are allowed
+        if not audio_url.startswith(("https://", "http://")):
+            raise ValueError("audio_url must be a web link")
         urllib.request.urlretrieve(audio_url, webm_path)
 
         #ffmpeg: decode webm/opus → 16kHz mono wav (parselmouth + wav2vec2 cùng dùng)

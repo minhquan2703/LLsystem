@@ -1,7 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { Card, Col, Empty, Row, Select, Tag } from 'antd';
-import { ArrowDownOutlined, ArrowUpOutlined } from '@ant-design/icons';
+import { Empty, Select } from 'antd';
 import { useTranslations } from 'next-intl';
 import { bandColor } from './speaking.result';
 import styles from './page.module.css';
@@ -46,7 +45,7 @@ export default function SpeakingCompare({ history }: Props) {
     );
 
     if (questionGroups.length === 0) {
-        return <Empty description={translate('compare_empty')} style={{ marginTop: 32 }} />;
+        return <Empty description={translate('compare_empty')} style={{ marginTop: 48 }} />;
     }
 
     const selectedGroup = questionGroups.find((group) => group.questionId === selectedQuestionId) ?? questionGroups[0];
@@ -79,77 +78,66 @@ export default function SpeakingCompare({ history }: Props) {
     ];
 
     return (
-        <Card title={translate('compare_title')} size="small" style={{ marginTop: 16 }}>
+        <section className={styles.sectionTight}>
+            <p className={styles.sectionLabel}>{translate('compare_title')}</p>
+
             <Select
                 value={selectedGroup.questionId}
                 onChange={handleQuestionChange}
-                style={{ width: '100%', marginBottom: 16 }}
+                style={{ width: '100%', marginBottom: 20 }}
                 options={questionGroups.map((group) => ({
                     value: group.questionId,
                     label: `Part ${group.question?.part} · ${group.question?.questionText}`,
                 }))}
             />
 
-            <Row gutter={[12, 12]} style={{ marginBottom: 8 }}>
-                <Col xs={24} md={12}>
+            <div className={styles.compareGrid} style={{ borderBottom: 'none' }}>
+                <div>
                     <div className={styles.compareColLabel}>{translate('compare_earlier')}</div>
-                    <Select
-                        value={leftAttempt.id}
-                        onChange={setLeftId}
-                        style={{ width: '100%' }}
-                        options={attemptOptions}
-                    />
-                </Col>
-                <Col xs={24} md={12}>
+                    <Select value={leftAttempt.id} onChange={setLeftId} style={{ width: '100%' }} options={attemptOptions} />
+                </div>
+                <span />
+                <div>
                     <div className={styles.compareColLabel}>{translate('compare_later')}</div>
-                    <Select
-                        value={rightAttempt.id}
-                        onChange={setRightId}
-                        style={{ width: '100%' }}
-                        options={attemptOptions}
-                    />
-                </Col>
-            </Row>
+                    <Select value={rightAttempt.id} onChange={setRightId} style={{ width: '100%' }} options={attemptOptions} />
+                </div>
+            </div>
 
             {criteria.map((criterion) => {
-                //delta dương = tiến bộ (xanh), âm = tụt (đỏ), 0 = giữ nguyên
+                //delta dương = tiến bộ, âm = tụt, 0 = giữ nguyên
                 const delta = Math.round((criterion.right - criterion.left) * 10) / 10;
                 return (
-                    <Row key={criterion.key} className={styles.compareRow} align="middle" gutter={[8, 4]}>
-                        <Col xs={24} md={8}>
-                            <span className={styles.compareLabel}>{criterion.label}</span>
-                        </Col>
-                        <Col xs={8} md={5}>
-                            <Tag color={bandColor(criterion.left)}>{criterion.left.toFixed(1)}</Tag>
-                        </Col>
-                        <Col xs={8} md={6} style={{ textAlign: 'center' }}>
-                            {delta === 0 ? (
-                                <span className={styles.compareNeutral}>—</span>
-                            ) : (
-                                <span style={{ color: delta > 0 ? '#16a34a' : '#dc2626', fontWeight: 600 }}>
-                                    {delta > 0 ? <ArrowUpOutlined /> : <ArrowDownOutlined />} {Math.abs(delta).toFixed(1)}
-                                </span>
-                            )}
-                        </Col>
-                        <Col xs={8} md={5}>
-                            <Tag color={bandColor(criterion.right)}>{criterion.right.toFixed(1)}</Tag>
-                        </Col>
-                    </Row>
+                    <div key={criterion.key} className={styles.compareGrid}>
+                        <span className={styles.compareLabel}>{criterion.label}</span>
+                        <span className={styles.compareValue} style={{ color: bandColor(criterion.left) }}>
+                            {criterion.left.toFixed(1)}
+                        </span>
+                        <span
+                            className={`${styles.compareDelta} ${delta === 0 ? styles.compareNeutral : ''}`}
+                            style={delta === 0 ? undefined : { color: delta > 0 ? '#1a7f3c' : '#d92b12' }}
+                        >
+                            {delta === 0 ? '—' : `${delta > 0 ? '+' : '−'}${Math.abs(delta).toFixed(1)}`}
+                        </span>
+                        <span
+                            className={`${styles.compareValue} ${styles.compareValueRight}`}
+                            style={{ color: bandColor(criterion.right) }}
+                        >
+                            {criterion.right.toFixed(1)}
+                        </span>
+                    </div>
                 );
             })}
 
-            <Row gutter={[12, 12]} style={{ marginTop: 16 }}>
-                <Col xs={24} md={12}>
-                    <Card size="small" title={new Date(leftAttempt.createdAt).toLocaleDateString()}>
-                        <p className={styles.compareTranscript}>{leftAttempt.transcript}</p>
-                    </Card>
-                </Col>
-                <Col xs={24} md={12}>
-                    <Card size="small" title={new Date(rightAttempt.createdAt).toLocaleDateString()}>
-                        <p className={styles.compareTranscript}>{rightAttempt.transcript}</p>
-                    </Card>
-                </Col>
-            </Row>
-        </Card>
+            <div className={styles.twoCol} style={{ marginTop: 'var(--s-far)' }}>
+                <div>
+                    <p className={styles.sectionLabel}>{new Date(leftAttempt.createdAt).toLocaleDateString()}</p>
+                    <p className={styles.compareTranscript}>{leftAttempt.transcript}</p>
+                </div>
+                <div className={styles.colRight}>
+                    <p className={styles.sectionLabel}>{new Date(rightAttempt.createdAt).toLocaleDateString()}</p>
+                    <p className={styles.compareTranscript}>{rightAttempt.transcript}</p>
+                </div>
+            </div>
+        </section>
     );
 }

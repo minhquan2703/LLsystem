@@ -1,0 +1,83 @@
+.player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.playButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--accent, #d92b12);
+    font-size: 30px;
+    line-height: 0;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.playButton:hover {
+    color: var(--accent-dark, #a81f0c);
+}
+
+.track {
+    position: relative;
+    flex: 1;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    min-width: 60px;
+}
+
+.track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule, #ddd6c9);
+}
+
+.trackFill {
+    position: absolute;
+    left: 0;
+    height: 1px;
+    background: var(--accent, #d92b12);
+}
+
+.trackHandle {
+    position: absolute;
+    width: 3px;
+    height: 13px;
+    background: var(--accent, #d92b12);
+    transform: translateX(-50%);
+}
+
+.clock {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint, #8c8478);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.compact {
+    gap: 8px;
+}
+
+.compact .playButton {
+    width: 22px;
+    height: 22px;
+    font-size: 21px;
+}
+
+.compact .clock {
+    font-size: 10px;
+}

@@ -1,14 +1,17 @@
 'use client';
 import { useState } from 'react';
-import { Button, Card, Col, Empty, List, message, Popconfirm, Row, Segmented, Tabs, Tag } from 'antd';
-import { AudioOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, Empty, message, Popconfirm, Segmented, Tabs } from 'antd';
+import { DeleteOutlined } from '@ant-design/icons';
 import { useTranslations } from 'next-intl';
 import { handleDeleteSpeakingAttemptAction } from '@/utils/actions';
 import SpeakingRecorder from './speaking.recorder';
 import SpeakingProgress from './speaking.progress';
 import SpeakingCompare from './speaking.compare';
 import { bandColor } from './speaking.result';
+import AudioPlayer from './speaking.audio-player';
+import VoiceprintSeal from './speaking.voiceprint-seal';
 import styles from './page.module.css';
+import { useUrlState } from '@/utils/use.url.state';
 
 interface Props {
     questions: ISpeakingQuestion[];
@@ -17,8 +20,13 @@ interface Props {
 }
 
 export default function SpeakingPractice({ questions, history, progress }: Props) {
-    const [part, setPart] = useState<SpeakingPart>(1);
-    const [currentQuestion, setCurrentQuestion] = useState<ISpeakingQuestion | null>(null);
+    const { params, push, replace, back } = useUrlState();
+    const requestedPart = Number(params.get('part'));
+    const part = (requestedPart === 2 || requestedPart === 3 ? requestedPart : 1) as SpeakingPart;
+    const questionId = Number(params.get('q'));
+    const currentQuestion = questions.find((question) => question.id === questionId) ?? null;
+    const requestedTab = params.get('tab');
+    const tab = requestedTab === 'progress' || requestedTab === 'compare' ? requestedTab : 'practice';
     const [historyList, setHistoryList] = useState<ISpeakingAttempt[]>(history);
     const [deletingId, setDeletingId] = useState<number | null>(null);
     const translate = useTranslations('speaking');
@@ -39,7 +47,8 @@ export default function SpeakingPractice({ questions, history, progress }: Props
         return (
             <SpeakingRecorder
                 question={currentQuestion}
-                onBack={() => setCurrentQuestion(null)}
+                key={currentQuestion.id}
+                onBack={() => back({ q: null })}
             />
         );
     }
@@ -51,96 +60,97 @@ export default function SpeakingPractice({ questions, history, progress }: Props
         <>
             <Segmented
                 block
-                size="large"
                 value={part}
-                onChange={(value) => setPart(value as SpeakingPart)}
+                onChange={(value) => replace({ part: value as number })}
                 options={[
                     { label: translate('part1'), value: 1 },
                     { label: translate('part2'), value: 2 },
                     { label: translate('part3'), value: 3 },
                 ]}
-                style={{ marginBottom: 24 }}
+                style={{ marginBottom: 8 }}
             />
 
             {questionsOfPart.length === 0 && <Empty description={translate('no_questions')} />}
 
             {topics.map((topic) => (
-                <div key={topic} style={{ marginBottom: 20 }}>
+                <div key={topic}>
                     <h3 className={styles.topicHeading}>{topic}</h3>
-                    <Row gutter={[12, 12]}>
-                        {questionsOfPart
-                            .filter((question) => question.topic === topic)
-                            .map((question) => (
-                                <Col xs={24} md={12} key={question.id}>
-                                    <Card
-                                        hoverable
-                                        size="small"
-                                        onClick={() => setCurrentQuestion(question)}
-                                    >
-                                        <AudioOutlined style={{ color: '#1677ff', marginRight: 8 }} />
-                                        {question.questionText}
-                                    </Card>
-                                </Col>
-                            ))}
-                    </Row>
+                    {questionsOfPart
+                        .filter((question) => question.topic === topic)
+                        .map((question) => (
+                            <button
+                                type="button"
+                                key={question.id}
+                                className={styles.questionLink}
+                                onClick={() => push({ q: question.id })}
+                            >
+                                {question.questionText}
+                            </button>
+                        ))}
                 </div>
             ))}
 
             {historyList.length > 0 && (
-                <Card title={translate('recent_attempts')} size="small" style={{ marginTop: 32 }}>
-                    <List
-                        dataSource={historyList.slice(0, 10)}
-                        renderItem={(historyAttempt) => (
-                            <List.Item>
-                                <div className={styles.historyRow}>
-                                    <Tag color="blue">Part {historyAttempt.question?.part}</Tag>
-                                    <span className={styles.historyQuestion}>
-                                        {historyAttempt.question?.questionText}
-                                    </span>
-                                    <Tag color={bandColor(historyAttempt.bandOverall)}>
-                                        {historyAttempt.bandOverall.toFixed(1)}
-                                    </Tag>
-                                    <span className={styles.historyDate}>
-                                        {new Date(historyAttempt.createdAt).toLocaleDateString()}
-                                    </span>
-                                    {historyAttempt.audioUrl && (
-                                        <audio
-                                            controls
-                                            preload="none"
-                                            src={historyAttempt.audioUrl}
-                                            className={styles.historyAudio}
-                                        />
-                                    )}
-                                    <Popconfirm
-                                        title={translate('delete_confirm')}
-                                        okText={translate('delete_ok')}
-                                        cancelText={translate('delete_cancel')}
-                                        onConfirm={() => handleDelete(historyAttempt.id)}
-                                    >
-                                        <Button
-                                            type="text"
-                                            danger
-                                            size="small"
-                                            icon={<DeleteOutlined />}
-                                            loading={deletingId === historyAttempt.id}
-                                        />
-                                    </Popconfirm>
+                <section className={styles.section}>
+                    <p className={styles.sectionLabel}>{translate('recent_attempts')}</p>
+                    {historyList.slice(0, 10).map((historyAttempt) => (
+                        <div className={styles.historyRow} key={historyAttempt.id}>
+                            <VoiceprintSeal
+                                contour={historyAttempt.prosody?.intonation?.pitchContour}
+                                durationSeconds={historyAttempt.durationSeconds}
+                                bandOverall={historyAttempt.bandOverall}
+                                size={40}
+                            />
+                            <div className={styles.historyMain}>
+                                <span className={styles.historyQuestion}>
+                                    {historyAttempt.question?.questionText}
+                                </span>
+                                <div className={styles.historyMeta}>
+                                    Part {historyAttempt.question?.part} ·{' '}
+                                    {new Date(historyAttempt.createdAt).toLocaleDateString()}
                                 </div>
-                            </List.Item>
-                        )}
-                    />
-                </Card>
+                            </div>
+                            <span
+                                className={styles.historyBand}
+                                style={{ color: bandColor(historyAttempt.bandOverall) }}
+                            >
+                                {historyAttempt.bandOverall.toFixed(1)}
+                            </span>
+                            {historyAttempt.audioUrl && (
+                                <div className={styles.historyAudio}>
+                                    <AudioPlayer src={historyAttempt.audioUrl} compact />
+                                </div>
+                            )}
+                            <Popconfirm
+                                title={translate('delete_confirm')}
+                                okText={translate('delete_ok')}
+                                cancelText={translate('delete_cancel')}
+                                onConfirm={() => handleDelete(historyAttempt.id)}
+                            >
+                                <Button
+                                    type="text"
+                                    danger
+                                    size="small"
+                                    icon={<DeleteOutlined />}
+                                    loading={deletingId === historyAttempt.id}
+                                />
+                            </Popconfirm>
+                        </div>
+                    ))}
+                </section>
             )}
         </>
     );
 
     return (
         <div className={styles.container}>
-            <h1 className={styles.title}>{translate('title')}</h1>
-            <p className={styles.subtitle}>{translate('subtitle')}</p>
+            <header className={styles.masthead}>
+                <h1 className={styles.title}>{translate('title')}</h1>
+            </header>
 
             <Tabs
-                defaultActiveKey="practice"
+                activeKey={tab}
+                onChange={(key) => replace({ tab: key === 'practice' ? null : key })}
                 items={[
                     { key: 'practice', label: translate('tab_practice'), children: practiceTab },
                     { key: 'progress', label: translate('tab_progress'), children: <SpeakingProgress progress={progress} /> },

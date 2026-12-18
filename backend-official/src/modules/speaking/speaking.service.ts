@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MoreThanOrEqual, Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
@@ -8,6 +8,8 @@ import { AppErrorCode } from '@/common/errors.enum';
 const detectLanguage = require('franc') as (text: string) => string;
 import { GeminiService } from '@/modules/gemini/gemini.service';
 import { StorageService } from '@/modules/storage/storage.service';
+import { JobQueueService } from '@/modules/job-queue/job-queue.service';
+import { JOB_PROFILE_SPEAKING, SpeakingProfilePayload } from '@/modules/personalization/personalization.service';
 import { SpeakingQuestion } from '@/modules/speaking/entities/speaking-question.entity';
 import { SpeakingAttempt, SpeakingFeedback, SpeakingMetrics, SpeakingProsody } from '@/modules/speaking/entities/speaking-attempt.entity';
 import { SubmitSpeakingAttemptDto } from '@/modules/speaking/dto/submit-speaking-attempt.dto';
@@ -22,6 +24,8 @@ const MIN_WORDS_FOR_LANG_CHECK = 10;
 const ALLOWED_LANGUAGE_CODES = new Set(['eng', 'und', 'sco', 'nob', 'nno', 'dan', 'swe', 'deu', 'nld', 'afr', 'fry']);
 
 const FILLER_WORDS = ['um', 'uh', 'er', 'erm', 'hmm', 'ah'];
+
+export const JOB_SPEAKING_PROSODY = 'speaking.prosody';
 
 interface GeminiGradingResult {
     audioContainsSpeech: boolean;
@@ -92,7 +96,7 @@ const gradingResponseSchema: ResponseSchema = {
 };
 
 @Injectable()
-export class SpeakingService {
+export class SpeakingService implements OnModuleInit {
     private readonly logger = new Logger(SpeakingService.name);
 
     constructor(
@@ -103,7 +107,21 @@ export class SpeakingService {
         private readonly configService: ConfigService,
         private readonly geminiService: GeminiService,
         private readonly storageService: StorageService,
+        private readonly jobQueue: JobQueueService,
     ) {}
+
+    onModuleInit(): void {
+        //phân tích nhịp điệu chạy qua hàng đợi bền vững; hết số lần thử thì đánh dấu failed để giao diện không thăm dò mãi
+        this.jobQueue.register(
+            JOB_SPEAKING_PROSODY,
+            (payload: { attemptId: number; audioUrl: string; transcript: string }) => this.runProsody(payload.attemptId, payload.audioUrl, payload.transcript),
+            {
+                onFinalFailure: async (payload: { attemptId: number }) => {
+                    await this.attemptRepo.update(payload.attemptId, { prosodyStatus: 'failed' });
+                },
+            },
+        );
+    }
 
     async getQuestions(part?: number) {
         const where = part ? { part } : {};
@@ -186,7 +204,10 @@ export class SpeakingService {
         const dayOfWeek = localDate.getDay();
         const daysSinceMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
         localDate.setDate(localDate.getDate() - daysSinceMonday);
-        return localDate.toISOString().slice(0, 10);
+        //lấy ngày theo giờ địa phương: toISOString() quy về UTC nên ở múi giờ phía đông UTC (như Việt Nam, UTC+7)
+        //nhãn tuần bị lùi một ngày (hiện Chủ nhật thay vì thứ Hai)
+        const pad = (value: number): string => String(value).padStart(2, '0');
+        return `${localDate.getFullYear()}-${pad(localDate.getMonth() + 1)}-${pad(localDate.getDate())}`;
     };
 
     private roundOne = (value: number): number => {
@@ -284,8 +305,13 @@ export class SpeakingService {
         saved.audioUrl = audioUrl;
         await this.attemptRepo.save(saved);
 
-        //fire-and-forget: không await để không block response trả về user
-        this.callAndUpdateProsody(saved.id, audioUrl, grading.transcript).catch(() => {});
+        //xếp việc phân tích nhịp điệu và cập nhật hồ sơ điểm yếu vào hàng đợi, không chặn response trả về người dùng
+        await this.enqueueBackgroundJobs(userId, saved.id, audioUrl, grading.transcript, {
+            fluency: bandFluency,
+            lexical: bandLexical,
+            grammar: bandGrammar,
+            pronunciation: bandPronunciation,
+        });
 
         return this.attemptRepo.findOne({ where: { id: saved.id } });
     }
@@ -384,30 +410,49 @@ Return only valid JSON matching the schema.`;
         };
     }
 
-    private callAndUpdateProsody = async (attemptId: number, audioUrl: string, transcript: string): Promise<void> => {
+    private enqueueBackgroundJobs = async (
+        userId: string,
+        attemptId: number,
+        audioUrl: string | null,
+        transcript: string,
+        bands: SpeakingProfilePayload['bands'],
+    ): Promise<void> => {
+        try {
+            const prosodyServiceUrl = this.configService.get<string>('PROSODY_SERVICE_URL');
+            if (!prosodyServiceUrl || !audioUrl) {
+                //không cấu hình dịch vụ → đánh dấu failed ngay để frontend không poll vô tận
+                await this.attemptRepo.update(attemptId, { prosodyStatus: 'failed' });
+            } else {
+                await this.jobQueue.enqueue(JOB_SPEAKING_PROSODY, { attemptId, audioUrl, transcript });
+            }
+            const profilePayload: SpeakingProfilePayload = { userId, bands };
+            await this.jobQueue.enqueue(JOB_PROFILE_SPEAKING, profilePayload);
+        } catch (error) {
+            //lỗi hàng đợi không được làm hỏng kết quả chấm đã lưu
+            this.logger.error(`Không xếp được việc nền cho attempt ${attemptId}: ${(error as Error)?.message}`);
+            await this.attemptRepo.update(attemptId, { prosodyStatus: 'failed' }).catch(() => {});
+        }
+    };
+
+    //chạy trong worker; ném lỗi để hàng đợi thử lại, hết số lần thử thì onFinalFailure đánh dấu failed
+    private runProsody = async (attemptId: number, audioUrl: string, transcript: string): Promise<void> => {
         const prosodyServiceUrl = this.configService.get<string>('PROSODY_SERVICE_URL');
         if (!prosodyServiceUrl) {
-            //không cấu hình service → mark failed ngay để frontend không poll vô tận
-            await this.attemptRepo.update(attemptId, { prosodyStatus: 'failed' }).catch(() => {});
+            await this.attemptRepo.update(attemptId, { prosodyStatus: 'failed' });
             return;
         }
-        try {
-            await this.attemptRepo.update(attemptId, { prosodyStatus: 'processing' });
-            const response = await fetch(`${prosodyServiceUrl}/analyze`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ attempt_id: attemptId, audio_url: audioUrl, transcript }),
-                signal: AbortSignal.timeout(120_000),
-            });
-            if (!response.ok) {
-                throw new Error(`prosody service ${response.status}`);
-            }
-            const report = (await response.json()) as SpeakingProsody;
-            await this.attemptRepo.update(attemptId, { prosody: report, prosodyStatus: 'done' });
-        } catch (error) {
-            this.logger.error(`Prosody failed for attempt ${attemptId}: ${(error as Error)?.message}`);
-            await this.attemptRepo.update(attemptId, { prosodyStatus: 'failed' }).catch(() => {});
+        await this.attemptRepo.update(attemptId, { prosodyStatus: 'processing' });
+        const response = await fetch(`${prosodyServiceUrl}/analyze`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ attempt_id: attemptId, audio_url: audioUrl, transcript }),
+            signal: AbortSignal.timeout(120_000),
+        });
+        if (!response.ok) {
+            throw new Error(`prosody service ${response.status}`);
         }
+        const report = (await response.json()) as SpeakingProsody;
+        await this.attemptRepo.update(attemptId, { prosody: report, prosodyStatus: 'done' });
     };
 
     private clampBand(value: number): number {

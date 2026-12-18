@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn, Index } from 'typeorm';
 import { SpeakingQuestion } from '@/modules/speaking/entities/speaking-question.entity';
 
 export interface SpeakingCorrection {
@@ -83,6 +83,7 @@ export interface SpeakingProsody {
 }
 
 @Entity('speaking_attempts')
+@Index(['userId', 'createdAt'])
 export class SpeakingAttempt {
     @PrimaryGeneratedColumn()
     id: number;
