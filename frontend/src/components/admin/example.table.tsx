@@ -21,7 +21,7 @@ const ExampleTable = ({ examples }: IProps) => {
         {
             title: 'STT',
             width: 60,
-            render: (_: unknown, __: unknown, index: number) => index + 1,
+            render: (_: IExample, __: IExample, index: number) => index + 1,
         },
         {
             title: 'Tiếng Trung',
@@ -46,7 +46,7 @@ const ExampleTable = ({ examples }: IProps) => {
         {
             title: 'Thao tác',
             width: 100,
-            render: (_: unknown, record: IExample) => (
+            render: (_: IExample, record: IExample) => (
                 <>
                     <EditTwoTone
                         twoToneColor="#f57800"

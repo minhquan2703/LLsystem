@@ -21,7 +21,7 @@ const TopicTable = ({ topics }: IProps) => {
         {
             title: 'STT',
             width: 60,
-            render: (_: unknown, __: unknown, index: number) => index + 1,
+            render: (_: ITopic, __: ITopic, index: number) => index + 1,
         },
         {
             title: 'Tên (EN)',
@@ -39,7 +39,7 @@ const TopicTable = ({ topics }: IProps) => {
         {
             title: 'Thao tác',
             width: 100,
-            render: (_: unknown, record: ITopic) => (
+            render: (_: ITopic, record: ITopic) => (
                 <>
                     <EditTwoTone
                         twoToneColor="#f57800"

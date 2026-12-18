@@ -3,12 +3,13 @@ import { SkipThrottle } from '@nestjs/throttler';
 import { WordsService } from '@/modules/words/words.service';
 import { CreateWordDto } from '@/modules/words/dto/create-word.dto';
 import { UpdateWordDto } from '@/modules/words/dto/update-word.dto';
-import { Public, ResponseMessage } from '@/decorator/customize';
+import { Public, ResponseMessage, Roles } from '@/decorator/customize';
 
 @Controller('words')
 export class WordsController {
   constructor(private readonly wordsService: WordsService) {}
 
+  @Roles('ADMIN')
   @Post()
   @ResponseMessage('Tạo từ mới thành công')
   create(@Body() createWordDto: CreateWordDto) {
@@ -36,12 +37,14 @@ export class WordsController {
     return this.wordsService.findOne(+id);
   }
 
+  @Roles('ADMIN')
   @Patch(':id')
   @ResponseMessage('Cập nhật từ thành công')
   update(@Param('id') id: string, @Body() updateWordDto: UpdateWordDto) {
     return this.wordsService.update(+id, updateWordDto);
   }
 
+  @Roles('ADMIN')
   @Delete(':id')
   @ResponseMessage('Xóa từ thành công')
   remove(@Param('id') id: string) {

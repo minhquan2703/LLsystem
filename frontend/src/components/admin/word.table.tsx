@@ -48,7 +48,7 @@ const WordTable = ({ words, meta }: IProps) => {
         {
             title: 'STT',
             width: 60,
-            render: (_: unknown, __: unknown, index: number) =>
+            render: (_: IWord, __: IWord, index: number) =>
                 (index + 1) + (meta.current - 1) * meta.pageSize,
         },
         {
@@ -94,7 +94,7 @@ const WordTable = ({ words, meta }: IProps) => {
         {
             title: 'Thao tác',
             width: 100,
-            render: (_: unknown, record: IWord) => (
+            render: (_: IWord, record: IWord) => (
                 <>
                     <EditTwoTone
                         twoToneColor="#f57800"

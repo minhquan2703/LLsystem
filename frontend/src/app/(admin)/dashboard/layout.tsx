@@ -1,4 +1,6 @@
 import { auth } from '@/auth';
+import SessionEnded from '@/components/layout/session.ended';
+import { sendRequest } from '@/utils/api';
 import AdminContent from '@/components/layout/admin.content';
 import AdminFooter from '@/components/layout/admin.footer';
 import AdminHeader from '@/components/layout/admin.header';
@@ -12,9 +14,16 @@ const AdminLayout = async ({
 }>) => {
 
     const session = await auth()
+    const account = await sendRequest<IBackendRes<IUser>>({
+        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/account`,
+        method: 'GET',
+        headers: { Authorization: `Bearer ${session?.user?.access_token}` },
+        nextOption: { cache: 'no-store' },
+    })
 
     return (
         <AdminContextProvider>
+            {Number(account?.statusCode) === 401 && <SessionEnded />}
             <div style={{ display: "flex" }}>
                 <div className='left-side'>
                     <AdminSideBar />
