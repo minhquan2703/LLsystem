@@ -1,0 +1,117 @@
+.page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 48px) 20px 64px;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.week {
+    display: flex;
+    gap: 6px;
+    margin: 12px 0 20px;
+}
+
+.day {
+    width: 28px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--border);
+}
+
+.dayActive {
+    background: var(--brand);
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+}
+
+.taskTitle {
+    font-weight: 600;
+    margin: 0;
+}
+
+.taskDone .taskTitle {
+    color: var(--text-muted);
+}
+
+.levels {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.level {
+    text-align: left;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.level:hover,
+.level:focus-visible {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 32px 24px;
+    margin: 16px 0;
+    min-height: 300px;
+    text-align: center;
+}
+
+.lemma {
+    font-size: clamp(32px, 8vw, 44px);
+    margin: 0 0 4px;
+}
+
+.answer {
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.keys {
+    font-size: 13px;
+    text-align: center;
+    margin-top: 16px;
+    color: var(--text-muted);
+}
+
+.keys kbd {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    background: var(--surface-soft);
+    font-family: inherit;
+}

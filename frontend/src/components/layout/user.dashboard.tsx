@@ -1,153 +1,128 @@
 import { auth } from '@/auth';
+import styles from '@/app/study/study.module.css';
+import type { StudyPlan } from '@/app/study/study.types';
+import LevelPicker from '@/components/study/level.picker';
 import { sendRequest } from '@/utils/api';
-import { Button, Card, Col, Row, Statistic, Tag } from 'antd';
+import { Button } from 'antd';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import HskLevelPicker from './hsk.level.picker';
 
 interface IProps {
     isAdmin: boolean;
 }
 
+interface Task {
+    key: string;
+    title: string;
+    detail: string;
+    done: boolean;
+    href: string;
+}
+
 export default async function UserDashboard({ isAdmin }: IProps) {
     const session = await auth();
-    const translate = await getTranslations('dashboard');
+    const translate = await getTranslations('study');
+    const landing = await getTranslations('landing');
 
-    const [statsResponse, userResponse] = await Promise.all([
-        sendRequest<IBackendRes<ILearningStats>>({
-            url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/learning/stats`,
-            method: 'GET',
-            headers: { Authorization: `Bearer ${session?.user?.access_token}` },
-        }),
-        sendRequest<IBackendRes<IUser>>({
-            url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/users/${session?.user?._id}`,
-            method: 'GET',
-            headers: { Authorization: `Bearer ${session?.user?.access_token}` },
-            nextOption: { next: { tags: ['user-profile'] } },
-        }),
-    ]);
+    const response = await sendRequest<IBackendRes<StudyPlan>>({
+        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/study/today`,
+        method: 'GET',
+        headers: { Authorization: `Bearer ${session?.user?.access_token}` },
+        nextOption: { cache: 'no-store' },
+    });
+    const plan = response?.data;
+    const tasks = plan?.tasks;
 
-    const stats = statsResponse?.data ?? { total: 0, dueToday: 0 };
-    const hskLevel = userResponse?.data?.hskLevel ?? null;
+    const list: Task[] = tasks
+        ? [
+            {
+                key: 'review',
+                title: translate('review'),
+                detail: tasks.review.left ? translate('words_left', { n: tasks.review.left }) : translate('nothing_due'),
+                done: tasks.review.left === 0,
+                href: '/study/cards?kind=review',
+            },
+            {
+                key: 'new',
+                title: translate('new_words'),
+                detail: tasks.newWords.left ? translate('words_left', { n: tasks.newWords.left }) : translate('new_done', { n: tasks.newWords.done }),
+                done: tasks.newWords.left === 0,
+                href: '/study/cards?kind=new',
+            },
+            {
+                key: 'listening',
+                title: translate('listening'),
+                detail: tasks.listening.lesson?.title ?? translate('no_lesson'),
+                done: tasks.listening.done,
+                href: tasks.listening.lesson ? `/listening/${tasks.listening.lesson.id}` : '/listening',
+            },
+            {
+                key: 'speaking',
+                title: translate('speaking', { part: tasks.speaking.part }),
+                detail: tasks.speaking.question?.text ?? '',
+                done: tasks.speaking.done,
+                href: tasks.speaking.question ? `/speaking?part=${tasks.speaking.part}&q=${tasks.speaking.question.id}` : '/speaking',
+            },
+        ]
+        : [];
+    const next = list.find((task) => !task.done);
 
     return (
-        <main style={{
-            padding: 'clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px)',
-            maxWidth: 960,
-            margin: '0 auto',
-        }}>
-            <div style={{ marginBottom: 32 }}>
-                <h2 style={{ fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: 700, margin: 0 }}>
+        <main className={styles.page}>
+            <div className={styles.head}>
+                <h2 style={{ margin: 0 }}>
                     {translate('greeting')}, {session?.user?.name}
                 </h2>
-                {isAdmin && (
-                    <Link href="/dashboard" style={{ fontSize: 13, color: '#6b7280' }}>
-                        Admin panel →
-                    </Link>
-                )}
+                {plan && plan.streak > 0 && <span className={styles.muted}>{translate('streak', { n: plan.streak })}</span>}
             </div>
 
-            {/* IELTS English lane */}
-            <section style={{ marginBottom: 40 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-                    <span style={{ fontSize: 18 }}>🇬🇧</span>
-                    <span style={{ fontWeight: 600, fontSize: 16 }}>IELTS English</span>
-                </div>
-                <Row gutter={[16, 16]}>
-                    <Col xs={24} md={12}>
-                        <Card
-                            hoverable
-                            style={{ height: '100%', borderColor: '#e0e7ff' }}
-                            styles={{ body: { padding: 24 } }}
-                        >
-                            <div style={{ fontSize: 28, marginBottom: 8 }}>📚</div>
-                            <div style={{ fontWeight: 600, fontSize: 16, marginBottom: 6 }}>
-                                Vocab Practice
-                            </div>
-                            <div style={{ color: '#6b7280', fontSize: 13, marginBottom: 20 }}>
-                                Luyện synonym + câu ví dụ theo phiên. Gemini chấm band từng từ.
-                            </div>
-                            <Link href="/vocab-practice">
-                                <Button type="primary">Bắt đầu →</Button>
-                            </Link>
-                        </Card>
-                    </Col>
-                    <Col xs={24} md={12}>
-                        <Card
-                            hoverable
-                            style={{ height: '100%', borderColor: '#e0e7ff' }}
-                            styles={{ body: { padding: 24 } }}
-                        >
-                            <div style={{ fontSize: 28, marginBottom: 8 }}>🎤</div>
-                            <div style={{ fontWeight: 600, fontSize: 16, marginBottom: 6 }}>
-                                Speaking Coach
-                            </div>
-                            <div style={{ color: '#6b7280', fontSize: 13, marginBottom: 20 }}>
-                                Trả lời câu hỏi IELTS Speaking Part 1–3. Gemini chấm 4 tiêu chí.
-                            </div>
-                            <Link href="/speaking">
-                                <Button type="primary">{translate('start_speaking')} →</Button>
-                            </Link>
-                        </Card>
-                    </Col>
-                </Row>
-            </section>
+            {!plan && <p className={styles.muted}>{translate('load_failed')}</p>}
 
-            {/* Tiếng Trung lane */}
-            <section>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-                    <span style={{ fontSize: 18 }}>🇨🇳</span>
-                    <span style={{ fontWeight: 600, fontSize: 16 }}>Tiếng Trung</span>
-                    {hskLevel && (
-                        <Tag color="blue" style={{ marginLeft: 4 }}>HSK {hskLevel}</Tag>
-                    )}
+            {plan && (
+                <div className={styles.week} aria-label={translate('week')}>
+                    {plan.week.map((day) => (
+                        <span key={day.date} title={day.date} className={`${styles.day} ${day.active ? styles.dayActive : ''}`} />
+                    ))}
                 </div>
+            )}
 
-                <Card>
-                    <Row gutter={[24, 16]} align="middle">
-                        <Col xs={12} sm={6}>
-                            <Statistic
-                                title={translate('total_words')}
-                                value={stats.total}
-                                valueStyle={{ fontSize: 24 }}
-                            />
-                        </Col>
-                        <Col xs={12} sm={6}>
-                            <Statistic
-                                title={translate('due_today')}
-                                value={stats.dueToday}
-                                valueStyle={{ fontSize: 24, color: stats.dueToday > 0 ? '#1677ff' : '#9ca3af' }}
-                            />
-                        </Col>
-                        <Col xs={24} sm={12}>
-                            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                                {stats.dueToday > 0 ? (
-                                    <Link href="/learn">
-                                        <Button type="primary" size="small">
-                                            {translate('review_now_count', { count: stats.dueToday })}
-                                        </Button>
-                                    </Link>
-                                ) : (
-                                    <span style={{ color: '#16a34a', fontSize: 13, fontWeight: 500 }}>
-                                        {stats.total > 0 ? translate('all_done') : translate('start_learning')}
-                                    </span>
-                                )}
-                                <Link href="/quiz">
-                                    <Button size="small">{translate('start_quiz')}</Button>
+            {plan && !plan.stage && (
+                <section>
+                    <h3>{translate('pick_level')}</h3>
+                    <LevelPicker />
+                </section>
+            )}
+
+            {plan?.stage && (
+                <section>
+                    <p className={styles.muted}>
+                        {translate(`stage.${plan.stage}`)} · <Link href="/account">{translate('change_level')}</Link>
+                        {plan.targetBand !== null && <> · {translate('target', { band: plan.targetBand.toFixed(1) })}</>}
+                        {plan.daysToExam !== null && plan.daysToExam >= 0 && <> · {translate('days_left', { n: plan.daysToExam })}</>}
+                    </p>
+                    {!next && <p><strong>{translate('all_done')}</strong></p>}
+                    {list.map((task) => (
+                        <div key={task.key} className={`${styles.task} ${task.done ? styles.taskDone : ''}`}>
+                            <div>
+                                <p className={styles.taskTitle}>{task.done ? '✓ ' : ''}{task.title}</p>
+                                <span className={styles.muted}>{task.detail}</span>
+                            </div>
+                            {!task.done && (
+                                <Link href={task.href}>
+                                    <Button type={task === next ? 'primary' : 'default'}>{translate('start')}</Button>
                                 </Link>
-                                <Link href="/words">
-                                    <Button size="small">{translate('browse_words')}</Button>
-                                </Link>
-                            </div>
-                        </Col>
-                    </Row>
+                            )}
+                        </div>
+                    ))}
+                </section>
+            )}
 
-                </Card>
-
-                <div style={{ marginTop: 12 }}>
-                    <HskLevelPicker currentLevel={hskLevel} />
-                </div>
-            </section>
+            <nav style={{ display: 'flex', gap: 24, flexWrap: 'wrap', borderTop: '1px solid var(--border)', paddingTop: 20, marginTop: 24 }}>
+                <Link href="/listening">{landing('allLessons')}</Link>
+                <Link href="/speaking">{landing('speaking')}</Link>
+                <Link href="/vocab-practice">{landing('vocab')}</Link>
+                {isAdmin && <Link href="/dashboard">Admin panel</Link>}
+            </nav>
         </main>
     );
 }
