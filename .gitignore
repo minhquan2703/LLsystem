@@ -15,3 +15,17 @@ Thumbs.db
 .venv/
 __pycache__/
 *.pyc
+
+# Dữ liệu listening có bản quyền (Cambridge) — chỉ dùng nội bộ, KHÔNG commit
+listening-private/
+backend-official/listening-private/
+
+# Công cụ và dữ liệu phát triển cục bộ (Postgres di động, dữ liệu, log)
+.local/
+
+# Cong IIS (ASP.NET Core Module) - ma nguon trong iis/, ban publish trong .local/
+iis/LLsystem.Gateway/bin/
+iis/LLsystem.Gateway/obj/
+
+# State file written by the demo seed script
+demo-data-ids.json
