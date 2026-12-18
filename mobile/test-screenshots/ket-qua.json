@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Màn hình đăng nhập",
+    "status": "PASS",
+    "note": "",
+    "file": "01-m-n-h-nh-ng-nh-p.png"
+  },
+  {
+    "name": "Bỏ trống rồi bấm Đăng nhập: báo lỗi từng ô",
+    "status": "PASS",
+    "note": "",
+    "file": "02-b-tr-ng-r-i-b-m-ng-nh-p-b-o-l-i-t-ng-.png"
+  },
+  {
+    "name": "Email sai định dạng",
+    "status": "PASS",
+    "note": "",
+    "file": "03-email-sai-nh-d-ng.png"
+  },
+  {
+    "name": "Sai mật khẩu: hiện lỗi, không vào app",
+    "status": "PASS",
+    "note": "",
+    "file": "04-sai-m-t-kh-u-hi-n-l-i-kh-ng-v-o-app.png"
+  },
+  {
+    "name": "Đăng nhập đúng: vào màn hình chính",
+    "status": "PASS",
+    "note": "",
+    "file": "05-speaking-questions-part1.png"
+  },
+  {
+    "name": "Chuyển Part 2 và Part 3 liên tục",
+    "status": "PASS",
+    "note": "",
+    "file": "06-chuy-n-part-2-v-part-3-li-n-t-c.png"
+  },
+  {
+    "name": "Đổi tab sang Lịch sử rồi quay lại giữ trạng thái",
+    "status": "PASS",
+    "note": "",
+    "file": "07-history-empty.png"
+  },
+  {
+    "name": "Mở màn hình ghi âm một câu hỏi",
+    "status": "PASS",
+    "note": "",
+    "file": "08-record-idle.png"
+  },
+  {
+    "name": "Dừng sớm (<3 giây): báo quá ngắn, không gửi",
+    "status": "PASS",
+    "note": "",
+    "file": "09-d-ng-s-m-3-gi-y-b-o-qu-ng-n-kh-ng-g-i.png"
+  },
+  {
+    "name": "Bấm Quay lại giữa lúc đang ghi âm không treo app",
+    "status": "PASS",
+    "note": "",
+    "file": "10-back-while-recording.png"
+  },
+  {
+    "name": "Im lặng 6 giây: bị từ chối với thông báo dễ hiểu",
+    "status": "PASS",
+    "note": "",
+    "file": "11-record-silent-rejected.png"
+  },
+  {
+    "name": "Ghi âm giọng nói thật (~20 giây)",
+    "status": "PASS",
+    "note": "",
+    "file": "12-recording-real-speech.png"
+  },
+  {
+    "name": "Gửi chấm: hiện trạng thái đang chấm",
+    "status": "PASS",
+    "note": "",
+    "file": "13-submitting.png"
+  },
+  {
+    "name": "Nhận kết quả 4 tiêu chí từ Gemini",
+    "status": "PASS",
+    "note": "",
+    "file": "14-result-top.png"
+  },
+  {
+    "name": "Kết quả có bản chép lời và góp ý",
+    "status": "PASS",
+    "note": "",
+    "file": "15-result-feedback.png"
+  },
+  {
+    "name": "Quay lại: lịch sử có lượt vừa chấm",
+    "status": "PASS",
+    "note": "",
+    "file": "16-history-with-attempt.png"
+  },
+  {
+    "name": "Mở lại chi tiết lượt từ lịch sử",
+    "status": "PASS",
+    "note": "",
+    "file": "17-history-detail.png"
+  },
+  {
+    "name": "Tab Từ vựng: form bắt đầu",
+    "status": "PASS",
+    "note": "",
+    "file": "18-vocab-home.png"
+  },
+  {
+    "name": "Bắt đầu lượt 1 phiên",
+    "status": "PASS",
+    "note": "",
+    "file": "19-vocab-session-empty.png"
+  },
+  {
+    "name": "Thêm từ đồng nghĩa; trùng và quá ngắn bị bỏ qua",
+    "status": "PASS",
+    "note": "",
+    "file": "20-th-m-t-ng-ngh-a-tr-ng-v-qu-ng-n-b-b-qua.png"
+  },
+  {
+    "name": "Gõ câu ví dụ",
+    "status": "PASS",
+    "note": "",
+    "file": "21-vocab-session-filled.png"
+  },
+  {
+    "name": "Chuyển qua lại giữa các nghĩa giữ nội dung đã gõ",
+    "status": "PASS",
+    "note": "",
+    "file": "22-chuy-n-qua-l-i-gi-a-c-c-ngh-a-gi-n-i-dun.png"
+  },
+  {
+    "name": "Tải lại trang giữa chừng: bản nháp được khôi phục",
+    "status": "PASS",
+    "note": "",
+    "file": "23-vocab-draft-restored.png"
+  },
+  {
+    "name": "Nộp khi còn nghĩa bỏ trống: hỏi xác nhận",
+    "status": "PASS",
+    "note": "",
+    "file": "24-vocab-submit-confirm.png"
+  },
+  {
+    "name": "Chọn \"Làm tiếp\" thì ở lại, nộp tiếp thì vào kết quả",
+    "status": "PASS",
+    "note": "",
+    "file": "25-vocab-result-pending.png"
+  },
+  {
+    "name": "Kết quả được chấm xong (Gemini chạy nền qua hàng đợi)",
+    "status": "PASS",
+    "note": "",
+    "file": "26-vocab-result-graded.png"
+  },
+  {
+    "name": "Hoàn thành lượt luyện về màn hình chính",
+    "status": "PASS",
+    "note": "",
+    "file": "27-ho-n-th-nh-l-t-luy-n-v-m-n-h-nh-ch-nh.png"
+  },
+  {
+    "name": "Lượt 3 phiên: thoát giữa chừng, quay lại thấy nút tiếp tục",
+    "status": "PASS",
+    "note": "",
+    "file": "28-vocab-resume-card.png"
+  },
+  {
+    "name": "Không thể bắt đầu lượt mới khi đang có lượt dở",
+    "status": "PASS",
+    "note": "",
+    "file": "29-kh-ng-th-b-t-u-l-t-m-i-khi-ang-c-l-t-d-.png"
+  },
+  {
+    "name": "Tiếp tục lượt dở",
+    "status": "PASS",
+    "note": "",
+    "file": "30-ti-p-t-c-l-t-d-.png"
+  },
+  {
+    "name": "Kết thúc lượt sớm (có hộp thoại xác nhận)",
+    "status": "PASS",
+    "note": "",
+    "file": "31-vocab-after-finish.png"
+  },
+  {
+    "name": "Tab Hồ sơ: gợi ý và điểm yếu từ dữ liệu vừa luyện",
+    "status": "PASS",
+    "note": "",
+    "file": "32-profile.png"
+  },
+  {
+    "name": "Đăng xuất về màn hình đăng nhập",
+    "status": "PASS",
+    "note": "",
+    "file": "33-logged-out.png"
+  },
+  {
+    "name": "Tải lại trang sau khi đăng xuất không tự đăng nhập lại",
+    "status": "PASS",
+    "note": "",
+    "file": "34-t-i-l-i-trang-sau-khi-ng-xu-t-kh-ng-t-ng.png"
+  }
+]

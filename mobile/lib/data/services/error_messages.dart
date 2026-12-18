@@ -1,0 +1,28 @@
+/// Dịch mã lỗi của máy chủ sang tiếng Việt (tương ứng messages/vi.json ở bản web).
+const Map<String, String> kServerErrorMessages = {
+  'INVALID_CREDENTIALS': 'Email hoặc mật khẩu không đúng',
+  'ACCOUNT_INACTIVE': 'Tài khoản chưa được kích hoạt',
+  'INVALID_REFRESH_TOKEN': 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại',
+  'SPEAKING_QUESTION_NOT_FOUND': 'Không tìm thấy câu hỏi',
+  'SPEAKING_AUDIO_TOO_LARGE': 'Bản ghi âm quá lớn, hãy ghi ngắn hơn',
+  'SPEAKING_GRADING_FAILED': 'Chấm bài thất bại, vui lòng thử lại',
+  'SPEAKING_STORAGE_FAILED': 'Không lưu được bản ghi âm, vui lòng thử lại',
+  'SPEAKING_AUDIO_SILENT':
+      'Không nghe thấy giọng nói. Hãy kiểm tra micro và thử lại',
+  'SPEAKING_ATTEMPT_NOT_FOUND': 'Không tìm thấy lượt luyện',
+  'SPEAKING_NOT_ENGLISH': 'Vui lòng trả lời bằng tiếng Anh',
+  'LISTENING_LESSON_NOT_FOUND': 'Không tìm thấy bài nghe chép này',
+  'LISTENING_SESSION_NOT_FOUND': 'Không tìm thấy phiên luyện. Hãy mở lại bài từ danh sách',
+  'LISTENING_SEGMENT_NOT_FOUND': 'Không tìm thấy câu này trong bài',
+  'LISTENING_SESSION_COMPLETED': 'Phiên luyện này đã hoàn thành',
+  'LISTENING_SESSION_NOT_COMPLETED': 'Bạn cần hoàn thành bài trước khi xem phần này',
+  'LISTENING_SEGMENT_FINISHED': 'Câu này đã được chấm xong',
+  'LISTENING_EMPTY_ANSWER': 'Hãy gõ những gì bạn nghe được trước khi nộp',
+  'LISTENING_ANSWER_TOO_LONG': 'Câu trả lời quá dài (tối đa 2000 ký tự)',
+  'LISTENING_STORAGE_FAILED': 'Không tải được audio. Vui lòng thử lại sau',
+  'VOCAB_RUN_ALREADY_ACTIVE': 'Bạn đang có một lượt luyện chưa xong',
+  'VOCAB_RUN_NOT_FOUND': 'Không tìm thấy lượt luyện',
+  'VOCAB_NO_SENSES_AVAILABLE': 'Chủ đề này chưa có từ để luyện',
+  'VOCAB_SESSION_NOT_FOUND': 'Không tìm thấy phiên luyện',
+  'VOCAB_SESSION_ALREADY_COMPLETED': 'Phiên này đã được nộp rồi',
+};
