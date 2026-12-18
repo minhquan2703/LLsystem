@@ -44,7 +44,7 @@ export class GeminiService {
         });
 
         const mimeTypes = this.resolveMimeTypes(options);
-        let lastError: unknown;
+        let lastError: Error | null = null;
 
         for (const mimeType of mimeTypes) {
             const parts = mimeType ? this.applyInlineAudioMimeType(options.parts, mimeType) : options.parts;
@@ -60,13 +60,13 @@ export class GeminiService {
 
                     return parsed;
                 } catch (error) {
-                    lastError = error;
+                    lastError = error as Error;
                     const message = (error as Error).message;
                     this.logger.warn(
                         `generateStructured thất bại (mimeType=${mimeType ?? 'n/a'}, attempt=${attempt}/${MAX_RETRIES}): ${message}`,
                     );
 
-                    if (attempt < MAX_RETRIES && this.isRetryableError(error)) {
+                    if (attempt < MAX_RETRIES && this.isRetryableError(error as Error)) {
                         await this.sleep(RETRY_DELAY_MILLISECONDS * attempt);
                         continue;
                     }
@@ -79,7 +79,7 @@ export class GeminiService {
         throw lastError instanceof Error ? lastError : new Error('Gemini generateStructured thất bại');
     }
 
-    private resolveMimeTypes(options: GenerateStructuredOptions<unknown>): Array<string | null> {
+    private resolveMimeTypes(options: Pick<GenerateStructuredOptions<object>, 'inlineAudioMimeFallbacks'>): Array<string | null> {
         if (!options.inlineAudioMimeFallbacks?.length) {
             return [null];
         }
@@ -102,8 +102,8 @@ export class GeminiService {
         });
     }
 
-    private isRetryableError(error: unknown): boolean {
-        const message = (error as Error)?.message?.toLowerCase() ?? '';
+    private isRetryableError(error: Error): boolean {
+        const message = error?.message?.toLowerCase() ?? '';
         return (
             message.includes('429')
             || message.includes('503')
