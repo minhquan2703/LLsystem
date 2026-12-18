@@ -1,0 +1,35 @@
+offender|noun|C1|academic|a person who has committed a crime|người phạm tội|criminal,wrongdoer,lawbreaker,culprit,delinquent|First-time offender programmes focus on education.
+victim|noun|B1|obvious|a person who has been harmed by a crime or event|nạn nhân|sufferer,casualty,target,injured party|The victim of the theft reported it the same day.
+punishment|noun|B1|obvious|something unpleasant given to someone who has broken a law|hình phạt|penalty,sentence,sanction,discipline|Some believe harsher punishment would reduce crime.
+sentence|noun|B2|academic|the punishment given by a court|bản án|punishment,penalty,judgment,term|He received a two-year sentence for fraud.
+deterrent|noun|C1|academic|something that discourages people from doing something|biện pháp răn đe|disincentive,discouragement,warning,restraint|Visible policing acts as a deterrent to burglars.
+rehabilitation|noun|C1|academic|helping a prisoner or patient return to a normal life|sự cải tạo, phục hồi|reform,reintegration,recovery,re-education|Rehabilitation is cheaper than repeated imprisonment.
+legislation|noun|C1|academic|a law or set of laws|pháp luật, luật lệ|law,laws,statutes,regulations|New legislation bans the sale of knives to minors.
+prison|noun|B1|obvious|a building where criminals are kept|nhà tù|jail,custody,penitentiary,lock-up|Overcrowding is a serious problem in almost every prison.
+burglary|noun|B2|obvious|entering a building illegally in order to steal|trộm đột nhập|break-in,housebreaking,theft,robbery|The rate of burglary fell after street lighting was improved.
+fraud|noun|C1|academic|the crime of deceiving people to get money|gian lận, lừa đảo|deception,swindle,scam,trickery,cheating|Online fraud costs consumers millions every year.
+justice|noun|B2|academic|fair treatment under the law|công lý|fairness,equity,impartiality,righteousness|Victims often feel that justice has not been done.
+delinquency|noun|C1|academic|bad or criminal behaviour, especially by young people|hành vi phạm pháp ở trẻ vị thành niên|offending,misconduct,wrongdoing,lawbreaking|Youth clubs may help to reduce juvenile delinquency.
+commit|verb|B2|obvious|do something illegal or wrong|phạm (tội)|carry out,perpetrate,perform,do|People who commit minor offences could do community service instead.
+convict|verb|C1|academic|decide in court that someone is guilty|kết án|find guilty,sentence,condemn|There was not enough evidence to convict the suspect.
+imprison|verb|C1|academic|put someone in prison|bỏ tù|jail,incarcerate,lock up,detain,confine|It is expensive to imprison people for non-violent crimes.
+deter|verb|C1|academic|make someone decide not to do something|ngăn cản, răn đe|discourage,dissuade,put off,inhibit,restrain|Heavy fines deter drivers from using phones at the wheel.
+reoffend|verb|C1|academic|commit a crime again|tái phạm|relapse,repeat a crime,offend again,backslide|Prisoners with job training are less likely to reoffend.
+enforce|verb|B2|academic|make sure that a law is obeyed|thực thi|implement,apply,impose,carry out,administer|It is pointless to pass laws that police cannot enforce.
+violate|verb|C1|academic|break a law, rule or agreement|vi phạm|break,breach,infringe,contravene,disobey|Companies that violate safety rules should be closed.
+punish|verb|B1|obvious|make someone suffer for breaking a law or rule|trừng phạt|penalise,discipline,sentence,fine|Schools should explain rules rather than simply punish pupils.
+investigate|verb|B2|academic|examine carefully in order to find the truth|điều tra|examine,probe,look into,inquire into,study|Police are continuing to investigate the incident.
+confess|verb|B2|obvious|admit that you have done something wrong|thú tội|admit,own up,acknowledge,come clean|The suspect refused to confess to the robbery.
+prosecute|verb|C1|academic|officially charge someone with a crime in court|truy tố|charge,indict,take to court,try|The shop decided not to prosecute the young thief.
+combat|verb|C1|academic|try to stop something bad|chống lại|fight,tackle,counter,oppose,battle|Cameras alone will not combat violent crime.
+illegal|adj|B1|obvious|not allowed by law|bất hợp pháp|unlawful,illicit,criminal,prohibited,banned|It is illegal to sell alcohol to children.
+guilty|adj|B1|obvious|responsible for having done something wrong|có tội|at fault,responsible,culpable,to blame|The jury found the defendant guilty.
+innocent|adj|B1|obvious|not responsible for a crime|vô tội|blameless,guiltless,not guilty,faultless|Capital punishment risks killing an innocent person.
+severe|adj|B2|academic|very serious or strict|nghiêm khắc, nghiêm trọng|harsh,strict,stern,serious,tough|Judges can impose severe penalties on repeat offenders.
+lenient|adj|C1|academic|not as strict as expected when punishing someone|khoan dung|merciful,tolerant,soft,mild,indulgent|Critics say the courts are too lenient with young criminals.
+violent|adj|B1|obvious|using physical force to hurt people|bạo lực|aggressive,brutal,savage,fierce|Some studies link violent games to aggressive behaviour.
+petty|adj|C1|academic|not very serious, used about a crime|nhỏ, vặt|minor,trivial,small,insignificant|Boredom often leads to petty crime.
+juvenile|adj|C1|academic|relating to young people who are not yet adults|vị thành niên|youth,young,adolescent,underage|Juvenile courts treat children differently from adults.
+law-abiding|adj|C1|obvious|obeying the law|tuân thủ pháp luật|lawful,obedient,honest,orderly|Most law-abiding citizens support tighter controls.
+surveillance|noun|C1|academic|careful watching of a person or place|sự giám sát|monitoring,observation,watch,supervision|Public surveillance raises questions about personal freedom.
+penalty|noun|B2|obvious|a punishment for breaking a rule or law|mức phạt|punishment,fine,sanction,forfeit|The penalty for dropping litter should be higher.

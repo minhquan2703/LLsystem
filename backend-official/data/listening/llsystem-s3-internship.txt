@@ -1,0 +1,27 @@
+title: Discussing a summer internship
+section: 3
+level: band-6-7
+accent: us
+voices: A=Adviser:ljspeech, B=Student:norman
+names: Brightline
+A| So, you've been offered a summer internship. Congratulations.
+B| Thanks. I'm not completely sure whether to accept it.
+A| What is making you hesitate?
+B| It's with a company called Brightline, and the pay is quite low.
+A| What would you be doing there?
+B| Mostly helping the design team test new products with customers.
+A| That sounds closely connected to your course.
+B| It is. The other option is a job in a restaurant that pays much more.
+A| I understand that money matters. Can you afford to take the internship?
+B| Just about, if I live with my parents for the summer.
+A| Then think about what you want to be able to say in an interview next year.
+B| You mean experience will count for more than the money.
+A| In this field, employers usually look for evidence that you have worked on real projects.
+B| Would you suggest asking for anything before I accept?
+A| Ask whether someone will supervise you and give you regular feedback.
+B| I hadn't thought about that.
+A| Also ask whether you can include some of the work in your portfolio.
+B| What if they say no?
+A| It would still be useful, but you should know that before you start.
+B| I'll write to them tonight.
+A| Good. Let me know what they say.

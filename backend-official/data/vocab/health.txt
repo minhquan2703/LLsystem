@@ -1,0 +1,35 @@
+obesity|noun|B2|academic|the condition of being very overweight in a way that harms health|béo phì|overweight,fatness,excess weight|Childhood obesity is rising in many developed countries.
+nutrition|noun|B2|academic|the food you eat and how it affects your health|dinh dưỡng|nourishment,diet,food,sustenance|Good nutrition is essential for concentration at school.
+epidemic|noun|C1|academic|a large number of cases of a disease spreading at the same time|dịch bệnh|outbreak,plague,wave,spread|The government acted quickly to contain the epidemic.
+symptom|noun|B2|obvious|a physical or mental sign of an illness|triệu chứng|sign,indication,warning sign,mark|Fatigue is a common symptom of long-term stress.
+treatment|noun|B1|obvious|medical care given to a sick or injured person|sự điều trị|therapy,care,cure,remedy,medication|Many patients cannot afford expensive treatment.
+diagnosis|noun|C1|academic|the act of identifying what illness someone has|sự chẩn đoán|identification,detection,analysis,examination|Early diagnosis greatly improves the chance of recovery.
+vaccination|noun|B2|obvious|giving someone a vaccine to protect them against a disease|việc tiêm phòng|immunisation,inoculation,jab,shot|Vaccination has almost eliminated several deadly diseases.
+well-being|noun|C1|academic|the state of being comfortable, healthy and happy|sự khỏe mạnh, hạnh phúc|welfare,health,wellness,happiness,comfort|Companies are paying more attention to employee well-being.
+lifestyle|noun|B1|obvious|the way a person or group lives|lối sống|way of life,habits,living,routine|A sedentary lifestyle increases the risk of heart disease.
+addiction|noun|B2|obvious|being unable to stop doing or taking something harmful|sự nghiện|dependence,habit,craving,obsession|Gaming addiction can seriously disrupt a teenager's sleep.
+alleviate|verb|C1|academic|make pain or a problem less severe|làm giảm bớt|ease,relieve,reduce,lessen,soothe|Gentle exercise can alleviate back pain.
+diagnose|verb|B2|academic|find out what illness someone has|chẩn đoán|identify,detect,determine,recognise|Doctors can now diagnose many cancers at an early stage.
+cure|verb|B1|obvious|make someone healthy again after an illness|chữa khỏi|heal,remedy,treat,restore|Scientists are still searching for ways to cure Alzheimer's disease.
+consume|verb|B2|academic|eat, drink or use something|tiêu thụ|eat,drink,ingest,use,take in|People who consume too much sugar are more likely to gain weight.
+exercise|verb|B1|obvious|do physical activity to stay healthy|tập thể dục|work out,train,keep fit,be active|Office workers should exercise for at least thirty minutes a day.
+suffer|verb|B2|obvious|experience something unpleasant such as pain or illness|chịu đựng, mắc phải|endure,experience,undergo,go through|Millions of people suffer from anxiety every year.
+recover|verb|B2|obvious|become well again after being ill|hồi phục|recuperate,get better,heal,bounce back|It took him several months to recover from the operation.
+neglect|verb|C1|academic|fail to take care of someone or something|bỏ bê, lơ là|ignore,overlook,disregard,forget|Busy professionals often neglect their mental health.
+deteriorate|verb|C1|academic|become worse|xấu đi|worsen,decline,degenerate,get worse|Her eyesight began to deteriorate after years of screen work.
+boost|verb|B2|obvious|make something increase or become stronger|tăng cường|increase,strengthen,improve,raise,enhance|A balanced diet can boost your immune system.
+inherit|verb|B2|academic|receive a quality or illness from your parents|di truyền, thừa hưởng|receive,get,be born with,acquire|Some people inherit a tendency to develop high blood pressure.
+contract|verb|C1|academic|catch a serious illness|mắc (bệnh)|catch,develop,come down with,pick up|Travellers can contract diseases from contaminated water.
+chronic|adj|C1|academic|lasting for a long time, especially of an illness|mãn tính|long-term,persistent,lasting,ongoing,long-standing|Chronic stress is linked to a range of physical problems.
+sedentary|adj|C1|academic|involving a lot of sitting and little exercise|ít vận động|inactive,seated,desk-bound,stationary|Sedentary jobs have become the norm in modern economies.
+contagious|adj|B2|obvious|able to spread from one person to another|dễ lây|infectious,catching,transmissible,communicable|Measles is a highly contagious disease.
+nutritious|adj|B2|obvious|containing substances that the body needs to stay healthy|bổ dưỡng|nourishing,healthy,wholesome,beneficial|School canteens should serve affordable and nutritious meals.
+detrimental|adj|C1|academic|causing harm or damage|có hại|harmful,damaging,injurious,adverse,negative|Lack of sleep is detrimental to both memory and mood.
+beneficial|adj|B2|obvious|having a good effect|có lợi|helpful,useful,advantageous,favourable,positive|Walking is beneficial for people of all ages.
+vulnerable|adj|C1|academic|easily harmed or affected|dễ bị tổn thương|at risk,susceptible,exposed,weak,defenceless|Elderly people are particularly vulnerable during heatwaves.
+preventable|adj|B2|academic|that can be stopped from happening|có thể phòng ngừa|avoidable,stoppable,avertable|Many deaths from smoking are entirely preventable.
+fatigue|noun|C1|academic|extreme tiredness|sự mệt mỏi|tiredness,exhaustion,weariness,lethargy|Drivers suffering from fatigue are a danger to others.
+surgery|noun|B2|obvious|medical treatment that involves cutting the body|phẫu thuật|operation,procedure|He needed surgery to repair the damaged knee.
+hygiene|noun|B2|academic|keeping yourself and your surroundings clean to prevent disease|vệ sinh|cleanliness,sanitation,purity|Basic hygiene can stop many infections from spreading.
+longevity|noun|C1|academic|long life|tuổi thọ|long life,lifespan,life expectancy|Diet and social contact both play a part in longevity.
+healthcare|noun|B2|obvious|the services that look after people's health|chăm sóc y tế|medical care,medical services,health services|Access to healthcare should not depend on income.

@@ -1,0 +1,34 @@
+occupation|noun|B2|academic|a person's job or profession|nghề nghiệp|job,profession,career,trade,line of work|Please state your occupation on the application form.
+employee|noun|B1|obvious|a person who is paid to work for someone|nhân viên|worker,staff member,personnel,hand|Every employee is entitled to paid holiday.
+employer|noun|B1|obvious|a person or company that pays people to work|người sử dụng lao động|boss,company,firm,manager|Employers value graduates who can work in a team.
+promotion|noun|B2|obvious|a move to a more important job in an organisation|sự thăng chức|advancement,upgrade,rise,elevation|She received a promotion after only a year with the firm.
+workload|noun|B2|obvious|the amount of work a person has to do|khối lượng công việc|duties,burden,amount of work,responsibilities|A heavy workload is a common cause of stress.
+redundancy|noun|C1|academic|losing your job because it is no longer needed|sự cắt giảm nhân sự|dismissal,layoff,job loss,termination|Hundreds of staff face redundancy after the merger.
+incentive|noun|C1|academic|something that encourages you to work harder|động lực, ưu đãi|motivation,reward,inducement,encouragement,stimulus|Bonuses give staff an incentive to meet their targets.
+colleague|noun|B1|obvious|a person you work with|đồng nghiệp|co-worker,workmate,associate,partner|A supportive colleague can make a difficult job enjoyable.
+vacancy|noun|B2|obvious|a job that is available to be filled|vị trí tuyển dụng|opening,position,post,opportunity|The hospital has a vacancy for an experienced nurse.
+productivity|noun|B2|academic|the rate at which work is done or goods are produced|năng suất|output,efficiency,yield,performance|Flexible hours can improve both morale and productivity.
+commute|verb|B2|obvious|travel regularly between home and work|đi lại làm việc hằng ngày|travel,journey,shuttle,go to and from|Many people commute for two hours every day.
+recruit|verb|B2|academic|find new people to work for an organisation|tuyển dụng|hire,employ,take on,enlist,engage|Technology firms struggle to recruit skilled programmers.
+resign|verb|B2|obvious|officially leave your job|từ chức, nghỉ việc|quit,leave,step down,give notice|He decided to resign and start his own business.
+retire|verb|B1|obvious|stop working, usually because of age|nghỉ hưu|stop working,step down,leave work,withdraw|Many people now continue working after they could retire.
+delegate|verb|C1|academic|give part of your work to someone else|ủy quyền, giao việc|assign,entrust,pass on,hand over|Good managers know how to delegate responsibility.
+collaborate|verb|C1|academic|work with others to achieve something|hợp tác|cooperate,work together,team up,join forces|Departments need to collaborate on large projects.
+undertake|verb|C1|academic|accept a task and begin it|đảm nhận|take on,assume,accept,tackle,embark on|Interns often undertake tasks that full-time staff avoid.
+negotiate|verb|B2|academic|discuss something in order to reach an agreement|đàm phán|bargain,discuss,mediate,settle|It is wise to negotiate your salary before accepting an offer.
+prioritize|verb|C1|academic|decide which things are most important and do them first|ưu tiên|rank,put first,focus on,favour|Workers must learn to prioritize urgent tasks.
+accomplish|verb|B2|academic|succeed in doing something|hoàn thành|achieve,complete,fulfil,attain,carry out|Clear goals help a team accomplish more.
+supervise|verb|B2|academic|watch and direct people or work|giám sát, quản lý|oversee,manage,direct,monitor,run|A senior engineer will supervise the new recruits.
+apply|verb|B1|obvious|make a formal request for a job or course|nộp đơn xin|request,put in for,submit an application,seek|More than two hundred people decided to apply for the post.
+lucrative|adj|C1|academic|producing a lot of money|sinh lợi cao|profitable,well-paid,rewarding,gainful|Law is often seen as a lucrative career.
+rewarding|adj|B2|obvious|giving satisfaction|đáng làm, mang lại sự hài lòng|satisfying,fulfilling,gratifying,worthwhile|Teaching is demanding but deeply rewarding.
+demanding|adj|B2|obvious|needing a lot of effort or skill|đòi hỏi cao|challenging,taxing,exacting,tough,strenuous|Nursing is one of the most demanding professions.
+monotonous|adj|C1|academic|boring because it never changes|đơn điệu|repetitive,tedious,dull,boring,dreary|Factory work can be monotonous and tiring.
+flexible|adj|B2|obvious|able to change to suit new conditions|linh hoạt|adaptable,adjustable,versatile,accommodating|Flexible working arrangements are popular with parents.
+self-employed|adj|B2|obvious|working for yourself rather than for an employer|tự làm chủ|freelance,independent,own-account|Self-employed people have more freedom but less security.
+unemployed|adj|B1|obvious|without a paid job|thất nghiệp|jobless,out of work,redundant,idle|Training schemes help unemployed adults return to work.
+ambitious|adj|B2|obvious|wanting very much to be successful|tham vọng|driven,determined,aspiring,motivated,enterprising|Ambitious graduates often move to the capital for work.
+prospect|noun|B2|academic|the chance of future success|triển vọng|opportunity,outlook,possibility,chance|Without a degree, the prospect of promotion may be limited.
+qualification|noun|B1|obvious|an official record that you have completed a course or have a skill|bằng cấp|certificate,diploma,credential,degree|Some employers value experience more than any formal qualification.
+income|noun|B1|obvious|money that you receive regularly for work or investment|thu nhập|earnings,salary,wages,revenue,pay|Many families depend on a single income.
+workforce|noun|C1|academic|all the people who work in a country or company|lực lượng lao động|employees,staff,labour force,personnel|Women now make up almost half of the workforce.

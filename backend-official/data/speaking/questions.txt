@@ -1,0 +1,115 @@
+#part|topic|question|cue card points separated by ; (part 2 only)
+1|Home|Do you live in a house or an apartment?
+1|Home|Which room do you spend the most time in? Why?
+1|Home|Is there anything you would like to change about your home?
+1|Weather|What kind of weather do you enjoy most?
+1|Weather|Does the weather ever affect your mood?
+1|Weather|Has the climate in your area changed since you were a child?
+1|Music|What type of music do you usually listen to?
+1|Music|Did you learn to play a musical instrument at school?
+1|Music|Do you listen to music while you study or work? Why?
+1|Reading|Do you enjoy reading? What do you usually read?
+1|Reading|Do you prefer printed books or reading on a screen?
+1|Reading|Did anyone read to you when you were little?
+1|Sports|Do you play or watch any sports?
+1|Sports|What sports are popular where you live?
+1|Sports|Did you enjoy sports lessons at school?
+1|Shopping|Do you enjoy going shopping? Why or why not?
+1|Shopping|Do you prefer shopping online or in person?
+1|Shopping|What was the last thing you bought for yourself?
+1|Friends|How often do you see your friends?
+1|Friends|Are you still in touch with friends from primary school?
+1|Friends|What do you usually do when you are with your friends?
+1|Daily Routine|What time do you usually get up in the morning?
+1|Daily Routine|Which part of the day do you like best?
+1|Daily Routine|Is your weekend very different from your weekdays?
+1|Transport|How do you usually travel to work or school?
+1|Transport|Is it easy to get around the place where you live?
+1|Transport|What would improve transport in your area?
+1|Sleep|How many hours do you usually sleep?
+1|Sleep|Do you ever take a nap during the day?
+1|Sleep|What do you do if you cannot fall asleep?
+1|Clothes|What kind of clothes do you like to wear?
+1|Clothes|Is fashion important to you?
+1|Clothes|Do you dress differently for work or study?
+1|Photos|Do you like taking photographs?
+1|Photos|What do you usually take pictures of?
+1|Photos|Do you ever print your photos? Why or why not?
+1|Languages|Why are you learning English?
+1|Languages|Which English skill do you find the most difficult?
+1|Languages|Would you like to learn another language?
+1|Neighbourhood|Do you know your neighbours well?
+1|Neighbourhood|What do you like about the area you live in?
+1|Neighbourhood|Is your neighbourhood a good place for children?
+2|People|Describe a teacher who helped you learn something important.|who the teacher was;what you learned;how the teacher taught you;and explain why it was important to you
+2|People|Describe a family member you spend a lot of time with.|who this person is;what you do together;what this person is like;and explain why you enjoy their company
+2|People|Describe a successful person you know.|who this person is;what they do;how they became successful;and explain why you admire them
+2|People|Describe an old friend you have known for a long time.|who the friend is;how you met;what you usually do together;and explain why the friendship has lasted
+2|Places|Describe a city you would like to visit.|where it is;how you heard about it;what you would do there;and explain why you want to go
+2|Places|Describe a quiet place where you like to relax.|where it is;how often you go there;what you do there;and explain why you find it relaxing
+2|Places|Describe a building you find interesting.|where it is;what it looks like;what it is used for;and explain why it interests you
+2|Places|Describe a park or garden you remember well.|where it is;when you went there;what you saw there;and explain why you still remember it
+2|Experiences|Describe a time when you had to wait a long time.|where you were;what you were waiting for;what you did while waiting;and explain how you felt about it
+2|Experiences|Describe a mistake you learned something from.|what the mistake was;when it happened;what you did afterwards;and explain what you learned from it
+2|Experiences|Describe a time when you received good news.|what the news was;how you received it;who you told;and explain why it made you happy
+2|Experiences|Describe an occasion when you tried something for the first time.|what you tried;when and where it was;who was with you;and explain how you felt afterwards
+2|Experiences|Describe a difficult decision you made.|what the decision was;when you made it;what options you had;and explain whether it was the right choice
+2|Experiences|Describe a celebration you enjoyed.|what was being celebrated;who attended;what happened;and explain why you enjoyed it
+2|Objects|Describe a gift that was special to you.|what it was;who gave it to you;when you received it;and explain why it was special
+2|Objects|Describe something you own that you would never throw away.|what it is;how you got it;how often you use it;and explain why you keep it
+2|Objects|Describe something you saved money to buy.|what it was;how long you saved;how you felt when you bought it;and explain why you wanted it so much
+2|Objects|Describe a photograph that is important to you.|what it shows;when it was taken;where you keep it;and explain why it matters to you
+2|Activities|Describe a sport or exercise you would like to try.|what it is;where you could do it;what you would need;and explain why it appeals to you
+2|Activities|Describe a hobby you started recently.|what it is;how you started;how much time you spend on it;and explain what you get from it
+2|Activities|Describe a meal you enjoyed with other people.|where you were;who you were with;what you ate;and explain why you enjoyed it
+2|Activities|Describe an outdoor activity you did in good weather.|what you did;where you did it;who you did it with;and explain why you liked it
+2|Media|Describe a news story that caught your attention.|what the story was;where you read or heard it;how people reacted;and explain why it interested you
+2|Media|Describe an advertisement you remember clearly.|what it advertised;where you saw it;what happened in it;and explain why you remember it
+2|Media|Describe a song that means something to you.|what the song is;when you first heard it;what it is about;and explain why it means something to you
+2|Media|Describe a website you use often.|what it is;how you found it;what you use it for;and explain why you find it helpful
+2|Goals|Describe a job you would like to have in the future.|what the job is;what it involves;what skills you would need;and explain why you would like it
+2|Goals|Describe a habit you would like to change.|what the habit is;when you started it;how you plan to change it;and explain why you want to change it
+2|Technology|Describe a time when technology did not work properly.|what happened;when and where it was;what you did about it;and explain how it affected you
+2|Technology|Describe an app that has changed the way you do something.|what the app is;what you use it for;how you did it before;and explain how it has made a difference
+3|Education|What makes someone a good teacher?
+3|Education|Do you think online learning can replace traditional classrooms?
+3|Education|How much pressure do exams put on young people in your country?
+3|Health|Why are more people becoming overweight today?
+3|Health|Whose responsibility is public health, the government or individuals?
+3|Health|How have attitudes to mental health changed in recent years?
+3|Environment|Why do some people ignore environmental problems?
+3|Environment|Should plastic products be banned? Why or why not?
+3|Environment|Can economic growth and environmental protection go together?
+3|Technology & Society|Do children today depend too much on technology?
+3|Technology & Society|What are the risks of sharing personal information online?
+3|Technology & Society|Which invention has changed society the most in your opinion?
+3|Work & Career|Do you think people will work from home more in the future?
+3|Work & Career|What should schools do to prepare students for work?
+3|Work & Career|Why do some people prefer to run their own business?
+3|Family|How have family roles changed in your country?
+3|Family|Should grown-up children look after their elderly parents?
+3|Family|What are the advantages of growing up in a large family?
+3|Culture|Why is it important to preserve local traditions?
+3|Culture|Is global culture making countries more alike?
+3|Culture|Should museums be free to enter? Why or why not?
+3|Tourism|What effects can tourism have on local communities?
+3|Tourism|Why do people like to visit historical places?
+3|Tourism|Do you think space tourism will ever become common?
+3|Crime|Why do some young people get involved in crime?
+3|Crime|Is prison the best way to deal with offenders?
+3|Crime|What can communities do to make their streets safer?
+3|Money|Should children be taught how to manage money?
+3|Money|Do you think money can make people happy?
+3|Money|Why do some people spend more than they earn?
+3|Media & Society|Can people trust the news they read online?
+3|Media & Society|Should there be limits on advertising to children?
+3|Media & Society|Why are so many people interested in the lives of celebrities?
+3|City Life|What can governments do to reduce traffic in cities?
+3|City Life|Why are many young people leaving the countryside?
+3|City Life|How important are green spaces in a modern city?
+3|Language|Will one language eventually be spoken all over the world?
+3|Language|At what age should children start learning a foreign language?
+3|Language|Why do some languages disappear?
+3|Success|How do people in your country define success?
+3|Success|Is talent more important than hard work?
+3|Success|Can failure be useful? In what way?

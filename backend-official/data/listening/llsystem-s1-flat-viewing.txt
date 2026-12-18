@@ -1,0 +1,29 @@
+title: Asking about a flat to rent
+section: 1
+level: band-5-6
+accent: gb
+voices: A=Agent:northern, B=Student:cori
+names: Priya, Mill, Lane
+A| Hello, Green Door Lettings.
+B| Hello, I'm calling about the flat on Mill Lane that you advertised.
+A| Yes, it's still available. Are you looking for yourself?
+B| It's for me and a friend. We're both students.
+A| Right. It has two bedrooms, a kitchen and a small living room.
+B| Is it furnished?
+A| It is, although there's no washing machine at the moment.
+B| How much is the rent?
+A| It's 850 pounds a month, and water is included.
+B| What about electricity and the internet?
+A| You'd pay for those separately.
+B| Is the flat close to the university?
+A| It's about fifteen minutes on foot, or five minutes by bus.
+B| That's convenient. Is there anywhere to leave a bicycle?
+A| There's a locked shed behind the building.
+B| When could we move in?
+A| The current tenant leaves at the end of August, so from the 1st of September.
+B| Could we see it before then?
+A| I can show you on Friday afternoon. Would 3 o'clock suit you?
+B| Friday is fine, but could we make it 4? I have a class until 3.
+A| No problem, 4 o'clock then. Can I take your name?
+B| It's Priya, spelled in the usual way.
+A| Thank you, Priya. We'll meet at the front door.

@@ -1,0 +1,30 @@
+title: Hiring a bicycle
+section: 1
+level: band-5-6
+accent: us
+voices: A=Assistant:norman, B=Customer:ljspeech
+names: Lakeside, Carter
+A| Lakeside Bike Hire, how can I help?
+B| Hi, I want to rent two bikes for this weekend.
+A| Sure. Would that be Saturday, Sunday, or both days?
+B| Both days, please. We're arriving on Saturday morning.
+A| We open at half past 8, so you can pick them up any time after that.
+B| What kinds of bikes do you have?
+A| We have road bikes, mountain bikes and electric bikes.
+B| We'd like to ride around the lake. What would you recommend?
+A| The path is mostly gravel, so mountain bikes are the best choice.
+B| How much does that cost?
+A| It's 18 dollars per bike for one day, or 30 dollars for the whole weekend.
+B| Does that include helmets?
+A| Yes, helmets and locks are free. A child seat is an extra 5 dollars.
+B| We won't need a child seat. Do you ask for a deposit?
+A| We hold 50 dollars on your card, and you get it back when the bikes are returned.
+B| What happens if one of the bikes breaks down?
+A| Just call us and we'll send someone out with a replacement.
+B| Great. Can I give you my name now?
+A| Go ahead.
+B| It's Megan Carter.
+A| And a contact number?
+B| 555, 0 1 9 4.
+A| All set. Please bring a photo ID when you come in.
+B| I'll bring my driver's license. See you Saturday.

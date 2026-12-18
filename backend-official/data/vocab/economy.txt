@@ -1,0 +1,34 @@
+inflation|noun|B2|academic|a general rise in prices over time|lạm phát|price rises,price increases,rising costs|High inflation reduces the value of people's savings.
+recession|noun|C1|academic|a period when a country's economy gets smaller|suy thoái kinh tế|downturn,slump,depression,decline|Many small shops closed during the recession.
+expenditure|noun|C1|academic|the total amount of money spent|khoản chi tiêu|spending,outlay,expense,costs|Government expenditure on defence has increased.
+revenue|noun|C1|academic|money that a government or company receives|doanh thu, nguồn thu|income,earnings,takings,proceeds|Tourism is an important source of revenue for the island.
+investment|noun|B2|academic|money put into something to make a profit or improvement|sự đầu tư|funding,financing,capital,stake|Investment in railways would benefit the whole region.
+consumer|noun|B2|obvious|a person who buys goods or uses services|người tiêu dùng|customer,buyer,shopper,purchaser|Every consumer has the right to accurate product information.
+commodity|noun|C1|academic|a product or raw material that can be bought and sold|hàng hóa|product,goods,article,merchandise|Coffee is one of the most widely traded commodity items.
+debt|noun|B2|obvious|money that you owe|khoản nợ|borrowing,liability,money owed,arrears|Students often leave university with a large debt.
+budget|noun|B1|obvious|a plan for how much money to spend|ngân sách|financial plan,allowance,funds,allocation|The council has a limited budget for public parks.
+globalization|noun|C1|academic|the growth of trade and links between countries|toàn cầu hóa|internationalisation,global integration,worldwide trade|Globalization has made imported goods much cheaper.
+prosperity|noun|C1|academic|the state of being successful and wealthy|sự thịnh vượng|wealth,affluence,success,abundance|Education is a key driver of national prosperity.
+poverty|noun|B1|obvious|the state of being very poor|sự nghèo đói|hardship,destitution,deprivation,need,want|Economic growth has lifted millions out of poverty.
+subsidy|noun|C1|academic|money paid by a government to keep prices low or help an industry|tiền trợ cấp|grant,allowance,financial aid,support|Farmers receive a subsidy for growing staple crops.
+purchase|verb|B2|academic|buy something|mua|buy,acquire,obtain,get|Customers can purchase tickets online or at the station.
+invest|verb|B2|academic|put money into something to gain a profit or benefit|đầu tư|put money into,fund,finance,back|Parents are willing to invest heavily in their children's education.
+allocate|verb|C1|academic|give money or resources for a particular purpose|phân bổ|assign,allot,distribute,apportion,earmark|The government should allocate more funds to public transport.
+fund|verb|B2|academic|provide money for something|cấp vốn, tài trợ|finance,sponsor,support,pay for,subsidise|Taxpayers fund most scientific research at universities.
+boom|verb|C1|obvious|grow or increase very quickly|bùng nổ, phát triển mạnh|thrive,flourish,prosper,surge,soar|Property prices began to boom after the new airport opened.
+decline|verb|B2|academic|become smaller, fewer or weaker|suy giảm|decrease,fall,drop,diminish,shrink|Manufacturing has continued to decline in many Western countries.
+afford|verb|B1|obvious|have enough money to pay for something|đủ khả năng chi trả|pay for,bear the cost of,manage,spare|Many young people cannot afford to buy a house.
+export|verb|B2|academic|sell goods to another country|xuất khẩu|sell abroad,ship,trade,send overseas|The country continues to export most of its rice.
+thrive|verb|C1|academic|grow and become successful|phát triển mạnh|flourish,prosper,boom,succeed,grow|Small businesses thrive when taxes are reasonable.
+stimulate|verb|C1|academic|encourage something to develop or become more active|kích thích|encourage,boost,spur,fuel,trigger|Lower interest rates are intended to stimulate spending.
+squander|verb|C1|academic|waste money or an opportunity carelessly|phung phí|waste,misspend,fritter away,throw away|Critics say officials continue to squander public money.
+affordable|adj|B2|obvious|cheap enough for most people to buy|giá phải chăng|reasonably priced,inexpensive,cheap,economical|There is a shortage of affordable housing in the city.
+affluent|adj|C1|academic|having a lot of money|giàu có|wealthy,rich,prosperous,well-off,comfortable|Affluent families can pay for private schooling.
+economical|adj|B2|obvious|using little money, time or fuel|tiết kiệm|thrifty,frugal,cost-effective,inexpensive|Travelling by bus is more economical than driving.
+profitable|adj|B2|obvious|making or likely to make money|có lãi|lucrative,money-making,rewarding,gainful|The line was closed because it was no longer profitable.
+unaffordable|adj|B2|obvious|too expensive for people to pay|không đủ khả năng chi trả|too expensive,overpriced,exorbitant,costly|Rents have become unaffordable for key workers.
+disposable income|noun|C1|academic|the money left to spend after taxes|thu nhập khả dụng|spending money,net income,take-home pay|Rising disposable income has increased demand for holidays.
+cost of living|noun|B2|obvious|the amount of money needed to pay for basic things|chi phí sinh hoạt|living expenses,living costs,everyday expenses|The cost of living is much higher in the capital.
+entrepreneur|noun|C1|academic|a person who starts a business and takes financial risks|doanh nhân khởi nghiệp|business founder,businessperson,tycoon,innovator|A young entrepreneur may need advice as much as money.
+shortage|noun|B2|obvious|a situation where there is not enough of something|sự thiếu hụt|lack,deficiency,scarcity,deficit|A shortage of skilled workers is slowing growth.
+surplus|noun|C1|academic|an amount that is more than what is needed|phần thặng dư|excess,glut,oversupply,remainder|Farms sold the surplus to neighbouring countries.

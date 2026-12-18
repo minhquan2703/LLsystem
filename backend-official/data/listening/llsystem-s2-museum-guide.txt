@@ -1,0 +1,24 @@
+title: Welcome to the science museum
+section: 2
+level: band-5-6
+accent: us
+voices: A=Guide:ljspeech
+names: Harbor
+A| Welcome to the Harbor Science Museum. My job is to help you plan your visit.
+A| The museum has four floors, and it takes most people about three hours to see everything.
+A| On the ground floor you'll find the exhibition about the ocean.
+A| The most popular item there is a full size model of a blue whale.
+A| The second floor is all about space, including a real piece of rock from the moon.
+A| If you have young children, I suggest going straight to the third floor.
+A| That's where they can build bridges, make waves and try simple experiments.
+A| The top floor is used for temporary exhibitions.
+A| This month the subject is the history of flight.
+A| There are two live shows every day, one at 11 and another at 2 in the afternoon.
+A| Seats are limited, so please arrive ten minutes early.
+A| You may take photographs, but we ask you not to use a flash.
+A| Food and drinks can only be enjoyed in the cafe next to the main entrance.
+A| Lockers are available for large bags, and they cost one dollar.
+A| If you need a wheelchair, just ask at the information desk.
+A| The museum closes at 6, and the last tickets are sold at 5.
+A| Finally, don't miss the roof garden, which has a wonderful view of the harbor.
+A| Enjoy your visit, and feel free to ask any member of staff for help.

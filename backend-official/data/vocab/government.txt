@@ -1,0 +1,35 @@
+policy|noun|B2|academic|a plan of action agreed by a government or organisation|chính sách|strategy,plan,programme,approach,guideline|The government's housing policy has been widely criticised.
+authority|noun|B2|academic|a group with official power|chính quyền|government,administration,council,officials|The local authority is responsible for collecting rubbish.
+taxation|noun|C1|academic|the system of collecting taxes|việc đánh thuế|taxes,tax system,levies,duties|Higher taxation of cigarettes may discourage smoking.
+infrastructure|noun|C1|academic|the basic systems such as roads and power that a country needs|cơ sở hạ tầng|facilities,framework,public works,foundations|Poor infrastructure discourages foreign companies.
+regulation|noun|B2|academic|an official rule|quy định|rule,law,directive,control,restriction|Stricter regulation is needed for food advertising.
+citizen|noun|B1|obvious|a person who belongs to a particular country|công dân|national,resident,inhabitant,subject|Every citizen has a duty to obey the law.
+election|noun|B1|obvious|the process of choosing a leader by voting|cuộc bầu cử|vote,poll,ballot,referendum|Few young people bother to vote in a local election.
+campaign|noun|B2|academic|a planned set of activities to achieve a goal|chiến dịch|drive,crusade,movement,effort,initiative|A national campaign encouraged people to save water.
+reform|noun|C1|academic|a change made to improve a system|cuộc cải cách|improvement,change,restructuring,amendment|Teachers have called for reform of the examination system.
+initiative|noun|C1|academic|a new plan to deal with a problem|sáng kiến|programme,scheme,project,plan,measure|The city launched an initiative to plant a million trees.
+measure|noun|B2|academic|an action taken to solve a problem|biện pháp|step,action,procedure,policy,move|Urgent measures are needed, and the first measure is education.
+priority|noun|B2|obvious|something that is more important than other things|ưu tiên|main concern,precedence,first concern|Healthcare should be a priority for any government.
+bureaucracy|noun|C1|academic|complicated official rules and processes|bộ máy quan liêu|red tape,paperwork,officialdom,administration|Excessive bureaucracy slows down new businesses.
+implement|verb|C1|academic|put a plan or decision into effect|thực hiện, triển khai|carry out,execute,apply,enforce,put into practice|It will take years to implement the new transport plan.
+impose|verb|C1|academic|force a rule, tax or punishment on people|áp đặt|enforce,levy,apply,inflict,introduce|Some countries impose a tax on sugary drinks.
+regulate|verb|C1|academic|control something by means of rules|điều tiết, quản lý|control,govern,supervise,manage,monitor|Governments need to regulate the use of personal data.
+subsidize|verb|C1|academic|pay part of the cost of something to make it cheaper|trợ giá|fund,finance,support,sponsor,underwrite|Many councils subsidize bus travel for pensioners.
+prohibit|verb|C1|academic|officially forbid something|cấm|ban,forbid,outlaw,bar,disallow|Several cities prohibit smoking in public parks.
+restrict|verb|B2|academic|limit the amount or range of something|hạn chế|limit,curb,constrain,confine,control|Some nations restrict advertising aimed at children.
+abolish|verb|C1|academic|officially end a law or system|bãi bỏ|end,scrap,eliminate,do away with,repeal|Campaigners want to abolish tuition charges.
+legislate|verb|C1|academic|make a law|lập pháp, ban hành luật|pass laws,make laws,enact,regulate|It is difficult to legislate against rude behaviour.
+introduce|verb|B1|obvious|bring something into use for the first time|ban hành, đưa vào áp dụng|bring in,launch,establish,institute,start|The council plans to introduce a charge for plastic bags.
+intervene|verb|C1|academic|become involved in order to change a situation|can thiệp|step in,interfere,mediate,involve oneself|Some argue the state should not intervene in family life.
+provide|verb|B1|obvious|give something that people need|cung cấp|supply,offer,give,furnish,deliver|The state should provide free primary education.
+govern|verb|B2|academic|officially control and manage a country|cai trị, điều hành|rule,run,administer,lead,manage|It is hard to govern a country with such deep divisions.
+public|adj|B1|obvious|provided by the government for everyone|công cộng|state,communal,civic,municipal|Public libraries remain popular with older residents.
+democratic|adj|B2|academic|based on the principle that people choose their leaders|dân chủ|representative,elected,popular,egalitarian|A free press is essential in a democratic society.
+controversial|adj|B2|academic|causing a lot of disagreement|gây tranh cãi|contentious,disputed,debatable,divisive|The new road scheme is highly controversial.
+effective|adj|B2|obvious|producing the result that is wanted|có hiệu lực, hiệu quả|successful,productive,efficacious,powerful|Taxes can be an effective way to change behaviour.
+mandatory|adj|C1|academic|required by law|bắt buộc theo luật|compulsory,obligatory,required,statutory|Wearing seat belts is mandatory in most countries.
+transparent|adj|C1|academic|open and honest, with nothing hidden|minh bạch|open,clear,candid,accountable|Public spending should be fully transparent.
+corrupt|adj|C1|academic|dishonest in using official power for personal gain|tham nhũng|dishonest,crooked,fraudulent,unscrupulous|Corrupt officials damage trust in the whole system.
+sector|noun|B2|academic|one part of a country's economy or activity|khu vực, lĩnh vực|area,branch,field,industry,segment|The public sector employs a large share of graduates.
+censorship|noun|C1|academic|the removal of material considered offensive or dangerous|sự kiểm duyệt|suppression,restriction,control,banning|Internet censorship is a matter of heated debate.
+funding|noun|B2|academic|money provided for a particular purpose|nguồn kinh phí|finance,money,investment,grants,backing|Museums depend on government funding.

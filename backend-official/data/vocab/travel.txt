@@ -1,0 +1,35 @@
+destination|noun|B1|obvious|the place you are travelling to|điểm đến|stop,journey's end,resort,target|Japan has become a popular destination for Vietnamese tourists.
+accommodation|noun|B2|academic|a place to live or stay|chỗ ở|lodging,housing,rooms,place to stay|Cheap accommodation is hard to find in summer.
+itinerary|noun|C1|academic|a plan of a journey|lịch trình|schedule,route,plan,programme|Our itinerary included three cities in a week.
+congestion|noun|C1|academic|too much traffic in an area|sự tắc nghẽn|traffic jams,overcrowding,gridlock,blockage|A new metro line should ease congestion.
+tourism|noun|B1|obvious|the business of providing services for people on holiday|ngành du lịch|travel industry,holiday trade,sightseeing|Tourism provides jobs but can damage fragile sites.
+pedestrian|noun|B2|academic|a person walking in a street|người đi bộ|walker,person on foot|Wider pavements make streets safer for every pedestrian.
+landmark|noun|B2|obvious|a building or place that is easily recognised|địa danh nổi bật|monument,sight,feature,symbol|The clock tower is the town's best-known landmark.
+journey|noun|B1|obvious|the act of travelling from one place to another|chuyến đi|trip,voyage,expedition,passage|The journey from the airport takes an hour.
+resident|noun|B2|academic|a person who lives in a particular place|cư dân|inhabitant,local,occupant,citizen|Each resident should have access to green space.
+suburb|noun|B2|obvious|an area where people live outside the centre of a city|vùng ngoại ô|outskirts,fringe,residential area|Families often move to a suburb for more space.
+amenity|noun|C1|academic|a facility that makes a place pleasant to live in|tiện ích|facility,service,convenience,resource|A swimming pool is an amenity that raises nearby house prices.
+migration|noun|C1|academic|movement of people from one place to another|sự di cư|relocation,movement,resettlement,emigration|Migration from villages to cities is accelerating.
+overcrowding|noun|B2|academic|the state of having too many people in one place|sự quá tải, đông đúc|congestion,crowding,overpopulation|Overcrowding on buses discourages people from using them.
+explore|verb|B1|obvious|travel around a place to learn about it|khám phá|discover,tour,investigate,wander,survey|We spent the afternoon trying to explore the old town.
+relocate|verb|C1|academic|move to a new place to live or work|chuyển đến nơi khác|move,transfer,migrate,resettle|Some firms relocate to smaller cities to save rent.
+accommodate|verb|C1|academic|provide enough space for people|đáp ứng chỗ cho|house,hold,lodge,fit,take|The new terminal can accommodate ten million passengers.
+expand|verb|B2|academic|become or make something larger|mở rộng|grow,enlarge,extend,widen,increase|The city is expected to expand towards the coast.
+renovate|verb|C1|academic|repair and improve an old building|cải tạo, tu sửa|restore,refurbish,modernise,repair,revamp|It is often cheaper to renovate than to rebuild.
+demolish|verb|C1|academic|destroy a building completely|phá dỡ|knock down,pull down,tear down,destroy,raze|Developers want to demolish the old factory.
+attract|verb|B1|obvious|make people want to visit or join|thu hút|draw,lure,appeal to,entice|Low prices attract visitors during the off season.
+migrate|verb|C1|academic|move from one place to another to live or work|di cư|move,relocate,emigrate,resettle|Many young people migrate to the city in search of jobs.
+broaden|verb|B2|academic|make your experience or knowledge wider|mở mang|widen,expand,enlarge,extend|Living abroad can broaden your horizons.
+reside|verb|C1|academic|live in a particular place|cư trú|live,dwell,inhabit,stay|More than half the population now reside in urban areas.
+navigate|verb|C1|academic|find the right way to a place|tìm đường, định hướng|steer,find your way,guide,direct|Visitors can navigate the city easily using an app.
+remote|adj|B2|obvious|far from towns and other people|hẻo lánh|isolated,distant,far-off,secluded,outlying|The clinic serves several remote villages.
+urban|adj|B2|academic|relating to a town or city|thuộc đô thị|city,metropolitan,municipal,built-up|Urban living offers more jobs but less space.
+rural|adj|B2|academic|relating to the countryside|thuộc nông thôn|country,rustic,agricultural,pastoral|Rural schools often struggle to attract teachers.
+crowded|adj|A2|obvious|full of people|đông đúc|packed,busy,congested,jammed,overflowing|The beaches are extremely crowded in August.
+picturesque|adj|C1|obvious|very pretty, especially in an old-fashioned way|đẹp như tranh|scenic,charming,quaint,attractive,beautiful|We stayed in a picturesque fishing village.
+scenic|adj|B2|obvious|having beautiful natural views|có phong cảnh đẹp|picturesque,beautiful,panoramic,attractive|The scenic route takes longer but is worth it.
+convenient|adj|B1|obvious|easy to use or suitable for your needs|thuận tiện|handy,practical,suitable,accessible,useful|It is convenient to live near a railway station.
+bustling|adj|C1|obvious|full of noisy activity|nhộn nhịp|busy,lively,hectic,crowded,thriving|The hotel overlooks a bustling night market.
+congested|adj|C1|academic|too full of vehicles or people|tắc nghẽn|jammed,clogged,blocked,overcrowded|Drivers are charged to enter the most congested streets.
+spacious|adj|B2|obvious|having a lot of space|rộng rãi|roomy,large,vast,ample,airy|New apartments are rarely as spacious as older houses.
+public transport|noun|B1|obvious|buses and trains that everyone can use|giao thông công cộng|mass transit,public transit,transit|Reliable public transport reduces the need for cars.

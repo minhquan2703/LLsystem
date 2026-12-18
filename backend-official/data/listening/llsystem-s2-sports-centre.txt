@@ -1,0 +1,22 @@
+title: Changes at the sports centre
+section: 2
+level: band-5-6
+accent: gb
+voices: A=Manager:northern
+names: Oakfield
+A| Hello, I'm the manager of Oakfield Sports Centre, and I'd like to tell you about some changes.
+A| The main building will close for repairs from the 3rd of July.
+A| We expect the work to take about six weeks.
+A| During that time the swimming pool will not be available.
+A| However, members can use the pool at the college without paying anything extra.
+A| The gym is moving temporarily to the hall behind the car park.
+A| It will be smaller than usual, so it may be crowded in the early evening.
+A| We recommend coming before 5 if you can.
+A| All fitness classes will continue, although some will start at different times.
+A| The yoga class moves to Wednesday morning, and the dance class to Thursday night.
+A| When we reopen, there will be new changing rooms and a larger cafe.
+A| We're also adding two courts where you can play badminton or table tennis.
+A| Monthly fees will stay the same until the end of the year.
+A| If you prefer to stop your membership during the repairs, you can do that free of charge.
+A| Simply fill in a form at reception or send us an email.
+A| We're sorry for the inconvenience, and we believe the results will be worth waiting for.

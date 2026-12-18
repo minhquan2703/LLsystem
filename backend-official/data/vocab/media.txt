@@ -1,0 +1,35 @@
+advertisement|noun|B1|obvious|a notice or short film that tries to sell something|quảng cáo|advert,ad,commercial,promotion|The advertisement was banned for misleading viewers.
+broadcast|noun|B2|obvious|a radio or television programme|chương trình phát sóng|programme,show,transmission,telecast|Millions watched the live broadcast of the final.
+journalist|noun|B1|obvious|a person who writes or reports news|nhà báo|reporter,correspondent,columnist,writer|A good journalist checks every fact before publishing.
+audience|noun|B2|obvious|the people who watch, read or listen to something|khán giả, độc giả|viewers,listeners,readers,spectators,public|Online platforms can reach a global audience.
+coverage|noun|C1|academic|the way a news story is reported|sự đưa tin|reporting,treatment,publicity,attention|The disaster received extensive coverage around the world.
+bias|noun|C1|academic|an unfair preference for one side|sự thiên lệch|prejudice,partiality,favouritism,slant|Readers should be aware of political bias in newspapers.
+publicity|noun|B2|academic|attention given to someone or something by the media|sự chú ý của công chúng|attention,exposure,promotion,coverage|The charity gained valuable publicity from the event.
+celebrity|noun|B2|obvious|a famous person|người nổi tiếng|star,public figure,famous person,icon|Brands often pay a celebrity to endorse their products.
+content|noun|B2|academic|the information or material in a website or programme|nội dung|material,subject matter,information|Much online content is produced by ordinary users.
+misinformation|noun|C1|academic|false information, especially spread without checking|thông tin sai lệch|false information,disinformation,rumours,fake news|Misinformation can spread faster than the truth.
+newspaper|noun|A2|obvious|a set of printed pages containing news|tờ báo|paper,daily,journal,tabloid|Fewer people buy a printed newspaper nowadays.
+platform|noun|C1|academic|a website or system where people share content|nền tảng|site,service,channel,forum|The platform removed thousands of abusive posts.
+reputation|noun|B2|academic|the opinion people have about someone or something|danh tiếng|standing,name,image,status|One false story can destroy a company's reputation.
+source|noun|B2|academic|a person or document that provides information|nguồn tin|origin,reference,informant,authority|Students must learn to check whether a source is reliable.
+advertise|verb|B1|obvious|tell people about a product to persuade them to buy it|quảng cáo|promote,publicise,market,plug|Companies advertise heavily during popular programmes.
+publish|verb|B2|obvious|make information available to the public|xuất bản|print,release,issue,post,circulate|Researchers hope to publish their findings next year.
+broadcast|verb|B2|academic|send out a programme on television or radio|phát sóng|transmit,air,televise,relay|The station will broadcast the debate live.
+manipulate|verb|C1|academic|control someone or something in a clever, unfair way|thao túng|influence,exploit,control,distort|Edited images can manipulate public opinion.
+exaggerate|verb|B2|obvious|make something seem bigger or worse than it is|phóng đại|overstate,inflate,magnify,overemphasise|Headlines often exaggerate the risks to attract readers.
+distort|verb|C1|academic|change facts so that they are no longer true|bóp méo|twist,misrepresent,falsify,warp|Selective quotes can distort what someone really said.
+censor|verb|C1|academic|remove parts of something considered unsuitable|kiểm duyệt|suppress,edit,cut,ban,restrict|Governments that censor the news lose public trust.
+persuade|verb|B1|obvious|make someone believe or do something by giving reasons|thuyết phục|convince,influence,induce,talk into,win over|Adverts try to persuade us that we need more things.
+convey|verb|C1|academic|communicate an idea or feeling|truyền đạt|communicate,express,transmit,get across,impart|Photographs can convey emotion better than words.
+report|verb|B1|obvious|give information about something that has happened|đưa tin|announce,describe,cover,relate,state|Journalists risk their lives to report from war zones.
+portray|verb|C1|academic|describe or show someone in a particular way|khắc họa, miêu tả|depict,represent,present,describe,show|Television tends to portray scientists as unusual people.
+sway|verb|C1|academic|persuade someone to change their opinion|lung lạc, tác động ý kiến|influence,persuade,move,convince|Emotional stories can sway voters more than statistics.
+reliable|adj|B2|obvious|that can be trusted to be correct|đáng tin cậy|trustworthy,dependable,credible,accurate,sound|Wikipedia is not always a reliable source.
+biased|adj|C1|academic|unfairly preferring one side|thiên vị|prejudiced,partial,one-sided,slanted|Many viewers consider the channel biased.
+objective|adj|C1|academic|based on facts, not personal feelings|khách quan|impartial,unbiased,neutral,fair,factual|News reports should be as objective as possible.
+sensational|adj|C1|academic|presented to cause excitement or shock|giật gân|shocking,lurid,dramatic,exaggerated|Sensational stories sell more copies than careful analysis.
+influential|adj|C1|academic|having the power to affect how people think|có sức ảnh hưởng|powerful,important,persuasive,significant,dominant|Social media has become extremely influential.
+intrusive|adj|C1|academic|entering someone's life without being wanted|xâm phạm, gây phiền|invasive,prying,disruptive,meddlesome|Intrusive advertising annoys most internet users.
+informative|adj|B2|obvious|giving useful information|giàu thông tin|instructive,enlightening,educational,illuminating|The documentary was both entertaining and informative.
+credible|adj|C1|academic|that can be believed|đáng tin|believable,plausible,convincing,trustworthy|There is no credible evidence to support the claim.
+mass media|noun|B2|academic|television, radio and newspapers that reach many people|truyền thông đại chúng|the media,press,news media|The mass media shape how we see other countries.

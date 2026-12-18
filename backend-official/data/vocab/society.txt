@@ -1,0 +1,35 @@
+community|noun|B1|obvious|the people living in a particular area or sharing something|cộng đồng|society,neighbourhood,public,population|Volunteering helps people feel part of their community.
+generation|noun|B2|obvious|all the people born at about the same time|thế hệ|age group,cohort,age bracket|The younger generation is more comfortable with technology.
+inequality|noun|C1|academic|an unfair difference between groups of people|sự bất bình đẳng|disparity,imbalance,unfairness,discrimination,gap|Income inequality has widened in recent years.
+welfare|noun|C1|academic|help provided by a government for people in need|phúc lợi|benefits,social security,assistance,aid|The welfare system supports people who cannot work.
+minority|noun|B2|academic|a small group that is different from most of the population|nhóm thiểu số|small group,smaller part,fraction|Laws should protect the rights of every minority.
+stereotype|noun|C1|academic|a fixed and often unfair idea about a type of person|định kiến, khuôn mẫu|cliche,generalisation,preconception,label|Films often reinforce the stereotype of the lazy teenager.
+phenomenon|noun|C1|academic|something that happens or exists and can be observed|hiện tượng|occurrence,event,trend,fact,development|Living alone is a relatively recent phenomenon.
+trend|noun|B2|academic|a general change or development|xu hướng|tendency,pattern,movement,direction|There is a growing trend towards smaller families.
+upbringing|noun|C1|academic|the way a child is cared for and taught at home|sự nuôi dạy|childhood,rearing,nurture,parenting|A person's upbringing strongly shapes their values.
+responsibility|noun|B1|obvious|a duty to deal with or take care of something|trách nhiệm|duty,obligation,accountability,burden|Caring for the elderly is a shared responsibility.
+discrimination|noun|C1|academic|treating a group of people unfairly|sự phân biệt đối xử|prejudice,bias,unfairness,intolerance|Age discrimination makes it hard for older people to find jobs.
+volunteer|noun|B1|obvious|a person who works without being paid|tình nguyện viên|helper,unpaid worker,supporter|Every volunteer at the shelter receives basic training.
+isolation|noun|C1|academic|being alone or separated from others|sự cô lập|loneliness,solitude,separation,seclusion|Social isolation is a serious problem for the elderly.
+cohesion|noun|C1|academic|the state of holding together as a group|sự gắn kết|unity,solidarity,togetherness,harmony|Shared public spaces can improve social cohesion.
+influence|verb|B2|obvious|affect the way someone thinks or behaves|ảnh hưởng|affect,shape,sway,guide,impact on|Celebrities can influence what young people wear.
+adapt|verb|B2|academic|change in order to suit a new situation|thích nghi|adjust,acclimatise,conform,modify,accommodate|Newcomers often take time to adapt to local customs.
+conform|verb|C1|academic|behave in the way that is expected|tuân theo|comply,follow,obey,fit in,adhere|Many teenagers feel pressure to conform to their friends.
+discriminate|verb|C1|academic|treat one group of people unfairly|phân biệt đối xử|be prejudiced,be biased,victimise,exclude|It is illegal to discriminate against applicants because of age.
+empower|verb|C1|academic|give someone more control over their life|trao quyền|enable,equip,strengthen,authorise,liberate|Education can empower women in poorer regions.
+exclude|verb|B2|academic|prevent someone from taking part|loại trừ|leave out,shut out,bar,omit|Rising costs exclude many families from cultural activities.
+interact|verb|B2|academic|communicate with and react to other people|tương tác|communicate,engage,mix,socialise,connect|Children learn to share when they interact with others.
+volunteer|verb|B2|obvious|offer to do something without being paid|tình nguyện|offer,step forward,help out,give your time|Retired people often volunteer at local charities.
+address|verb|C1|academic|think about and begin to deal with a problem|giải quyết|tackle,deal with,confront,handle,approach|Local councils must address the problem of homelessness.
+exacerbate|verb|C1|academic|make a problem worse|làm trầm trọng thêm|worsen,aggravate,intensify,compound,inflame|Cutting bus routes will exacerbate rural isolation.
+tackle|verb|B2|obvious|make a serious effort to deal with a problem|giải quyết, đương đầu|address,confront,deal with,combat,handle|New measures are needed to tackle child poverty.
+diverse|adj|B2|academic|including many different types of people or things|đa dạng|varied,mixed,assorted,multicultural,different|London is one of the most diverse cities in the world.
+prevalent|adj|C1|academic|very common in a particular place or time|phổ biến|widespread,common,rife,pervasive,frequent|Single-person households are now prevalent in many cities.
+marginalized|adj|C1|academic|treated as unimportant and left outside society|bị gạt ra lề xã hội|excluded,disadvantaged,sidelined,isolated|Charities give a voice to marginalized groups.
+elderly|adj|B1|obvious|old, used politely about people|cao tuổi|older,aged,senior,ageing|Elderly residents often rely on public transport.
+materialistic|adj|C1|obvious|caring too much about money and possessions|thực dụng, coi trọng vật chất|acquisitive,money-oriented,consumerist,greedy|Some argue that society has become more materialistic.
+widespread|adj|B2|academic|existing or happening in many places|lan rộng|common,extensive,prevalent,general,pervasive|There is widespread concern about falling birth rates.
+obligation|noun|C1|academic|something that you must do|nghĩa vụ|duty,responsibility,requirement,commitment|Do adult children have an obligation to support their parents?
+demographic|adj|C1|academic|relating to the structure of a population|thuộc nhân khẩu học|population,statistical,census|Demographic changes are putting pressure on pensions.
+household|noun|B2|academic|all the people living together in one home|hộ gia đình|family,home,residence unit|The average household is much smaller than it used to be.
+bond|noun|C1|obvious|a close connection between people|mối gắn kết|tie,link,connection,relationship,attachment|Regular family meals strengthen the bond between parents and children.

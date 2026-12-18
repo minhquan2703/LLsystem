@@ -1,0 +1,34 @@
+pollution|noun|B1|obvious|harmful substances in the air, water or land|ô nhiễm|contamination,dirtiness,impurity|Air pollution in large cities causes serious breathing problems.
+emission|noun|C1|academic|gas or other substance sent out into the air|khí thải|discharge,release,output,exhaust|Carbon emissions from transport continue to rise.
+deforestation|noun|C1|academic|the cutting down of forests over a large area|nạn phá rừng|forest clearance,logging,tree felling,forest destruction|Deforestation destroys the habitats of countless species.
+habitat|noun|B2|academic|the natural home of a plant or animal|môi trường sống|home,environment,surroundings,territory|Urban sprawl is shrinking the habitat of many birds.
+biodiversity|noun|C1|academic|the variety of living things in an area|đa dạng sinh học|biological diversity,variety of life,ecological variety|Protecting wetlands is vital for biodiversity.
+drought|noun|B2|obvious|a long period with little or no rain|hạn hán|dry spell,water shortage,aridity|A severe drought ruined the harvest across the region.
+resource|noun|B2|academic|something such as water or oil that people can use|tài nguyên|supply,asset,reserve,material|Fresh water is becoming an increasingly scarce resource.
+waste|noun|B1|obvious|material that is thrown away because it is not wanted|rác thải|rubbish,refuse,garbage,litter|Households produce far more waste than they did fifty years ago.
+ecosystem|noun|C1|academic|all the living things in an area and the way they affect each other|hệ sinh thái|ecological system,environment,natural community|Overfishing can upset the whole marine ecosystem.
+conservation|noun|B2|academic|the protection of the natural environment|sự bảo tồn|preservation,protection,safeguarding,maintenance|Wildlife conservation depends on the support of local people.
+conserve|verb|C1|academic|use something carefully so that it is not wasted|bảo tồn, tiết kiệm|preserve,save,protect,safeguard|Farmers are learning new methods to conserve water.
+pollute|verb|B1|obvious|make air, water or land dirty and unsafe|gây ô nhiễm|contaminate,poison,dirty,foul|Factories that pollute rivers should face heavy fines.
+deplete|verb|C1|academic|reduce the amount of something so that little is left|làm cạn kiệt|exhaust,drain,use up,consume,diminish|Intensive farming can deplete the soil of nutrients.
+recycle|verb|B1|obvious|treat used materials so that they can be used again|tái chế|reuse,reprocess,recover,salvage|Most glass and aluminium can be recycled many times.
+dispose|verb|C1|academic|get rid of something you no longer want|vứt bỏ, xử lý|discard,throw away,get rid of,dump|Companies must dispose of chemicals safely.
+threaten|verb|B2|obvious|be likely to harm or destroy something|đe dọa|endanger,jeopardise,imperil,menace|Rising sea levels threaten many coastal towns.
+preserve|verb|B2|academic|keep something safe from harm or loss|gìn giữ|protect,conserve,maintain,safeguard,save|National parks were created to preserve areas of natural beauty.
+mitigate|verb|C1|academic|make something less harmful or serious|giảm thiểu|reduce,lessen,alleviate,moderate,soften|Planting trees helps mitigate the effects of climate change.
+restore|verb|B2|academic|bring something back to its former condition|khôi phục|repair,renew,rehabilitate,revive,rebuild|Volunteers are working to restore the damaged wetland.
+exploit|verb|C1|academic|use natural resources, often more than is fair or safe|khai thác|use,utilise,tap,harness,drain|Developing nations are under pressure to exploit their forests.
+contaminate|verb|C1|academic|make something dirty or poisonous by adding harmful substances|làm nhiễm bẩn|pollute,poison,taint,infect|Leaking waste can contaminate the drinking water supply.
+emit|verb|C1|academic|send out gas, heat or light|phát thải|release,discharge,give off,produce|Old vehicles emit far more fumes than new ones.
+renewable|adj|B2|academic|that can be replaced naturally and will not run out|tái tạo được|sustainable,inexhaustible,replaceable,green|Governments should invest more in renewable energy.
+endangered|adj|B2|obvious|at risk of no longer existing|có nguy cơ tuyệt chủng|threatened,at risk,vulnerable,rare|Zoos run breeding programmes for endangered animals.
+hazardous|adj|C1|academic|involving risk or danger|nguy hiểm|dangerous,risky,harmful,unsafe,perilous|Hazardous waste should never be buried near homes.
+scarce|adj|C1|academic|not available in large enough quantities|khan hiếm|rare,limited,insufficient,sparse,short|Arable land is scarce in mountainous countries.
+disposable|adj|B2|obvious|made to be used once and then thrown away|dùng một lần|throwaway,single-use,non-reusable|Many cafés have stopped offering disposable cups.
+irreversible|adj|C1|academic|impossible to change back to the previous state|không thể đảo ngược|permanent,irreparable,irrevocable,unalterable|Some damage to coral reefs may be irreversible.
+toxic|adj|B2|obvious|poisonous|độc hại|poisonous,harmful,noxious,deadly|The accident released toxic chemicals into the river.
+eco-friendly|adj|B2|obvious|not harmful to the environment|thân thiện với môi trường|green,environmentally friendly,sustainable,clean|Consumers are increasingly choosing eco-friendly packaging.
+alarming|adj|B2|obvious|causing worry or fear|đáng báo động|worrying,disturbing,frightening,troubling,shocking|Glaciers are melting at an alarming rate.
+catastrophe|noun|C1|academic|a sudden event that causes great damage or suffering|thảm họa|disaster,calamity,tragedy,crisis|Without action, we could face an environmental catastrophe.
+landfill|noun|B2|obvious|a place where waste is buried in the ground|bãi chôn lấp rác|dump,rubbish tip,waste site|Food scraps should not end up in landfill.
+fossil fuel|noun|B2|academic|fuel such as coal or oil formed from ancient living things|nhiên liệu hóa thạch|coal,oil,natural gas,non-renewable fuel|Our economy still depends heavily on fossil fuel.

@@ -1,0 +1,30 @@
+curriculum|noun|B2|academic|the subjects and content taught in a school or course|chương trình giảng dạy|syllabus,course of study,programme,study plan|Schools should add financial literacy to the national curriculum.
+literacy|noun|B2|academic|the ability to read and write|khả năng đọc viết|reading ability,reading and writing,education,learning|Adult literacy has risen sharply in rural areas over the past decade.
+tuition|noun|B2|obvious|the money paid for teaching at a college or university|học phí|fees,school fees,course fees,charges|Many students take part-time jobs to cover their tuition.
+scholarship|noun|B1|obvious|money given to a student to pay for their studies|học bổng|grant,bursary,award,funding|She won a scholarship to study engineering abroad.
+discipline|noun|B2|obvious|the practice of making people obey rules and control their behaviour|kỷ luật|self-control,order,training,obedience|Team sports can teach children discipline and cooperation.
+acquire|verb|B2|academic|gain knowledge or a skill over time|tiếp thu, đạt được|gain,obtain,learn,develop,pick up|Children acquire a second language more easily at a young age.
+enhance|verb|C1|academic|improve the quality or value of something|nâng cao|improve,boost,strengthen,enrich,upgrade|Group discussions can enhance students' critical thinking.
+encourage|verb|B1|obvious|give someone confidence or support to do something|khuyến khích|motivate,inspire,urge,support,stimulate|Teachers should encourage students to ask questions.
+motivate|verb|B2|obvious|make someone want to do something well|tạo động lực|inspire,encourage,drive,stimulate,push|Practical projects motivate learners far more than memorising facts.
+evaluate|verb|B2|academic|judge how good or useful something is|đánh giá|assess,judge,appraise,rate,examine|Exams are not the only way to evaluate a student's ability.
+participate|verb|B2|obvious|take part in an activity|tham gia|take part,join,engage,get involved,contribute|Shy pupils are often reluctant to participate in class debates.
+memorize|verb|B1|obvious|learn something so that you remember it exactly|học thuộc lòng|learn by heart,remember,retain,commit to memory|Students who only memorize formulas often struggle to apply them.
+specialize|verb|B2|academic|focus your study or work on one particular area|chuyên môn hóa|focus,concentrate,major,narrow down|Some teenagers are forced to specialize before they know their interests.
+pursue|verb|C1|academic|try to achieve something over a long period|theo đuổi|follow,seek,chase,strive for,undertake|He returned to university to pursue a career in medicine.
+cultivate|verb|C1|academic|work to develop a quality or skill|bồi dưỡng, trau dồi|develop,foster,nurture,build,encourage|Libraries help cultivate a love of reading in young people.
+foster|verb|C1|academic|help something good to develop|thúc đẩy, nuôi dưỡng|encourage,nurture,cultivate,support,advance|A friendly classroom can foster creativity.
+overcome|verb|B2|obvious|succeed in dealing with a problem|vượt qua|conquer,defeat,get over,surmount,beat|Extra tutoring helped her overcome her fear of mathematics.
+excel|verb|C1|academic|be extremely good at something|xuất sắc|shine,stand out,do well,surpass|Not every child will excel in academic subjects.
+compulsory|adj|B2|academic|that must be done because of a rule or law|bắt buộc|mandatory,obligatory,required,necessary|Physical education should remain compulsory until the age of sixteen.
+vocational|adj|C1|academic|connected with the skills needed for a particular job|thuộc dạy nghề|job-related,occupational,professional,practical,technical|Vocational courses prepare young people for skilled trades.
+academic|adj|B1|obvious|connected with study rather than practical skills|thuộc học thuật|scholarly,educational,intellectual,theoretical|Academic success does not guarantee a successful career.
+competent|adj|B2|academic|having enough skill or knowledge to do something well|thành thạo, có năng lực|capable,skilled,proficient,able,qualified|Graduates are expected to be competent users of English.
+knowledgeable|adj|B2|obvious|knowing a lot about something|am hiểu|informed,well-read,learned,expert,educated|A knowledgeable teacher can answer questions beyond the textbook.
+illiterate|adj|C1|academic|not able to read or write|mù chữ|uneducated,unschooled,unlettered|Illiterate adults often find it difficult to get stable work.
+diligent|adj|C1|obvious|working carefully and with a lot of effort|chăm chỉ, cần mẫn|hard-working,industrious,conscientious,studious,dedicated|Diligent students usually review their notes after every lesson.
+assignment|noun|B1|obvious|a piece of work that a student is given to do|bài tập được giao|task,homework,project,coursework|The assignment requires students to interview a local business owner.
+peer|noun|B2|academic|a person of the same age or position as you|bạn đồng trang lứa|equal,classmate,companion,contemporary|Teenagers are strongly influenced by their peers.
+mentor|noun|C1|obvious|an experienced person who advises someone|người hướng dẫn|adviser,guide,tutor,coach,counsellor|A good mentor can shape a young person's entire career.
+proficiency|noun|C1|academic|a high level of skill|sự thành thạo|skill,competence,mastery,expertise,fluency|Employers increasingly demand proficiency in at least one foreign language.
+enrolment|noun|C1|academic|the act of officially joining a course, or the number who join|việc ghi danh|registration,admission,intake,entry|University enrolment has doubled in the last twenty years.

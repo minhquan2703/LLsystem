@@ -1,0 +1,26 @@
+title: Lecture on bees and pollination
+section: 4
+level: band-6-7
+accent: gb
+voices: A=Lecturer:cori
+names:
+A| In today's lecture I want to look at why bees matter so much to the food we eat.
+A| When a bee visits a flower, small grains of pollen stick to the hairs on its body.
+A| As it moves to the next flower, some of that pollen is left behind.
+A| This process, known as pollination, allows many plants to produce fruit and seeds.
+A| It is often said that bees are responsible for all of our food, but that is an exaggeration.
+A| Crops such as wheat and rice depend mainly on the wind.
+A| Many fruits, vegetables and nuts, however, rely heavily on insects.
+A| Honeybees receive most of the attention, yet there are thousands of wild species.
+A| Most of these wild bees live alone rather than in large groups.
+A| Some of them are actually more efficient at pollination than honeybees.
+A| In recent decades, scientists in several countries have recorded a fall in bee numbers.
+A| There is no single explanation for this decline.
+A| The loss of wild flowers means that bees have less to eat.
+A| Certain chemicals used in farming can affect their ability to find the way home.
+A| Diseases and tiny parasites are another serious threat.
+A| A warmer climate may also cause flowers to open before the bees are active.
+A| So what can be done?
+A| Farmers can leave strips of land where wild plants are allowed to grow.
+A| City councils can cut roadside grass less often.
+A| Even a few pots of flowers on a balcony can provide a useful source of food.

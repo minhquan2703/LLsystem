@@ -1,0 +1,34 @@
+heritage|noun|C1|academic|traditions and buildings passed down from the past|di sản|legacy,inheritance,tradition,history|The old quarter is an important part of the city's heritage.
+tradition|noun|B1|obvious|a custom that has continued for a long time|truyền thống|custom,practice,convention,ritual|Giving gifts at the new year is a long-standing tradition.
+custom|noun|B2|obvious|a way of behaving that is usual in a society|phong tục|tradition,practice,habit,convention|It is the custom to remove your shoes before entering.
+identity|noun|C1|academic|the qualities that make a person or group what they are|bản sắc|individuality,character,selfhood,distinctiveness|Language is closely tied to national identity.
+exhibition|noun|B2|obvious|a public display of art or objects|cuộc triển lãm|display,show,showing,presentation|The museum is holding an exhibition of ancient pottery.
+masterpiece|noun|C1|obvious|a work of art of the highest quality|kiệt tác|great work,classic,gem,showpiece|The painting is regarded as a masterpiece.
+artefact|noun|C1|academic|an object made by people in the past|hiện vật|relic,antique,object,remains|Each artefact tells us something about daily life long ago.
+festival|noun|A2|obvious|a special day or period of celebration|lễ hội|celebration,carnival,fair,fete|The lantern festival attracts visitors from all over the country.
+ancestor|noun|B2|academic|a person in your family who lived a long time ago|tổ tiên|forebear,forefather,predecessor|Many families honour each ancestor with a small ceremony.
+architecture|noun|B2|academic|the style and design of buildings|kiến trúc|building design,structure,construction|The city is famous for its colonial architecture.
+creativity|noun|B2|obvious|the ability to produce new ideas|sự sáng tạo|imagination,inventiveness,originality,ingenuity|Art lessons help children develop creativity.
+folklore|noun|C1|academic|the traditional stories and beliefs of a community|văn hóa dân gian|legends,myths,traditions,folk tales|Dragons appear frequently in local folklore.
+literature|noun|B2|academic|written works that are considered to be of high quality|văn học|writing,books,works,letters|Studying literature builds empathy as well as vocabulary.
+ritual|noun|C1|academic|a set of actions always done in the same way|nghi lễ|ceremony,rite,custom,practice|The tea ceremony is a ritual that takes years to learn.
+celebrate|verb|A2|obvious|do something enjoyable to mark a special occasion|ăn mừng|commemorate,mark,observe,honour|Families gather to celebrate the harvest.
+appreciate|verb|B2|obvious|understand the value of something|trân trọng, thưởng thức|value,admire,cherish,enjoy,respect|It takes time to appreciate classical music.
+express|verb|B2|obvious|show a feeling or opinion|bày tỏ, thể hiện|convey,show,voice,communicate,articulate|Dance allows people to express emotions without words.
+inspire|verb|B2|obvious|give someone the idea or desire to create something|truyền cảm hứng|motivate,stimulate,encourage,spark,influence|Mountain landscapes inspire many painters.
+perform|verb|B1|obvious|entertain an audience by acting, singing or playing music|biểu diễn|act,play,present,stage|Local musicians perform in the square every weekend.
+revive|verb|C1|academic|bring something back into use or popularity|hồi sinh|restore,resurrect,renew,rekindle,bring back|A group of weavers is trying to revive the craft.
+pass down|verb|B2|obvious|teach or give something to younger people|truyền lại|hand down,bequeath,transmit,pass on|Grandparents pass down recipes to the next generation.
+uphold|verb|C1|academic|support and keep a law, tradition or principle|duy trì, gìn giữ|maintain,preserve,support,defend,sustain|Villagers are proud to uphold their ancestral customs.
+abandon|verb|B2|academic|stop doing or supporting something|từ bỏ|give up,drop,discard,forsake,desert|Some young people abandon rural traditions when they move away.
+assimilate|verb|C1|academic|become part of a group or society|hòa nhập, đồng hóa|integrate,blend in,adapt,fit in,absorb|Immigrants may assimilate without losing their own culture.
+exhibit|verb|C1|academic|show something in a public place|trưng bày|display,show,present,showcase|The gallery will exhibit works by local students.
+cultural|adj|B2|academic|relating to the customs and arts of a society|thuộc văn hóa|artistic,social,ethnic,intellectual|Travel exposes people to cultural differences.
+traditional|adj|B1|obvious|following old customs or ways|truyền thống|conventional,customary,classic,time-honoured|Traditional markets are losing customers to supermarkets.
+contemporary|adj|C1|academic|belonging to the present time|đương đại|modern,current,present-day,recent|The centre displays contemporary art from Asia.
+ancient|adj|B1|obvious|belonging to a very long time ago|cổ xưa|old,antique,age-old,archaic|Tourists come to see the ancient temples.
+indigenous|adj|C1|academic|belonging to a place from the earliest times|bản địa|native,aboriginal,original,local|Many indigenous languages are in danger of disappearing.
+authentic|adj|C1|academic|real and not a copy|chân thực, nguyên bản|genuine,real,original,true|Visitors want to taste authentic local food.
+unique|adj|B2|obvious|being the only one of its kind|độc đáo|distinctive,singular,one of a kind,special|Each region has its own unique style of music.
+multicultural|adj|B2|academic|including people from many different cultures|đa văn hóa|diverse,cosmopolitan,mixed,pluralistic|Growing up in a multicultural city broadens the mind.
+vibrant|adj|C1|obvious|full of life and energy|sôi động|lively,energetic,dynamic,animated,colourful|The district is known for its vibrant street life.

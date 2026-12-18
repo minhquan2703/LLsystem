@@ -1,0 +1,34 @@
+innovation|noun|B2|academic|a new idea, method or product|sự đổi mới|invention,novelty,breakthrough,advance,development|Innovation in medicine has saved millions of lives.
+automation|noun|C1|academic|the use of machines to do work that people used to do|tự động hóa|mechanisation,computerisation,robotics|Automation is likely to replace many routine jobs.
+breakthrough|noun|C1|academic|an important new discovery or development|bước đột phá|advance,discovery,leap,milestone|The invention of the microchip was a major breakthrough.
+device|noun|B1|obvious|a machine or tool made for a particular purpose|thiết bị|gadget,appliance,machine,tool,instrument|Most households now own several smart devices.
+privacy|noun|B2|obvious|the state of being free from being watched or disturbed|quyền riêng tư|seclusion,confidentiality,secrecy,solitude|Many users worry about the privacy of their personal data.
+network|noun|B2|academic|a connected system of computers or people|mạng lưới|system,web,grid,connection|A fast network is essential for remote working.
+software|noun|B1|obvious|the programs used by a computer|phần mềm|programs,applications,apps|Schools need up-to-date software as well as new computers.
+database|noun|B2|academic|an organised collection of information stored in a computer|cơ sở dữ liệu|data bank,records,archive,registry|Patient records are stored in a central database.
+revolutionize|verb|C1|academic|change something completely and for the better|cách mạng hóa|transform,reshape,change,overhaul|The internet has revolutionized the way we shop.
+replace|verb|B1|obvious|take the place of something or someone|thay thế|substitute,supersede,supplant,take over from|Online banking may eventually replace most branches.
+access|verb|B2|academic|find or use information or a service|truy cập|reach,obtain,retrieve,use,enter|Students can access thousands of books from their phones.
+invent|verb|B1|obvious|create something that did not exist before|phát minh|create,devise,design,develop,pioneer|It is hard to imagine life before someone invented the telephone.
+develop|verb|B1|obvious|create a new product or improve it over time|phát triển|create,design,build,produce,devise|Engineers are trying to develop cheaper batteries.
+upgrade|verb|B2|obvious|improve a machine or system by making it newer|nâng cấp|improve,update,modernise,enhance|The company plans to upgrade its security systems.
+monitor|verb|B2|academic|watch and check something over a period of time|giám sát|track,observe,watch,supervise,check|Parents often monitor their children's screen time.
+streamline|verb|C1|academic|make a process simpler and more efficient|tinh gọn, hợp lý hóa|simplify,rationalise,optimise,improve|New tools help businesses streamline their daily operations.
+overuse|verb|B2|obvious|use something too much|lạm dụng|misuse,overwork,exploit,abuse|People who overuse social media may feel more isolated.
+store|verb|B1|obvious|keep information or things for later use|lưu trữ|save,keep,hold,record,archive|Modern phones can store thousands of photographs.
+transmit|verb|C1|academic|send information or signals from one place to another|truyền tải|send,transfer,convey,relay,broadcast|Satellites transmit data across the globe in seconds.
+obsolete|adj|C1|academic|no longer used because something newer exists|lỗi thời|outdated,outmoded,old-fashioned,antiquated,dated|Many skills become obsolete within a decade.
+efficient|adj|B2|academic|working well without wasting time or energy|hiệu quả|effective,productive,economical,streamlined|Electric motors are far more efficient than petrol engines.
+cutting-edge|adj|C1|obvious|using the newest ideas and technology|tiên tiến nhất|state-of-the-art,advanced,innovative,leading-edge,modern|The laboratory is equipped with cutting-edge instruments.
+user-friendly|adj|B2|obvious|easy to use|dễ sử dụng|easy to use,intuitive,accessible,simple|Government websites should be more user-friendly.
+dependent|adj|B2|obvious|needing something or someone in order to function|phụ thuộc|reliant,addicted,hooked,needing|We have become heavily dependent on our smartphones.
+virtual|adj|B2|academic|created by computer rather than existing physically|ảo|simulated,online,digital,computer-generated|Virtual classrooms became common during the pandemic.
+wireless|adj|B1|obvious|working without wires|không dây|cordless,cable-free,untethered|Most public libraries now offer wireless internet.
+indispensable|adj|C1|academic|too important to be without|không thể thiếu|essential,vital,crucial,necessary,invaluable|Computers are now indispensable in almost every office.
+accessible|adj|B2|academic|easy to reach, use or understand|dễ tiếp cận|available,reachable,obtainable,approachable|Technology has made education more accessible to rural students.
+advancement|noun|C1|academic|progress or improvement|sự tiến bộ|progress,development,advance,improvement|Technological advancement has brought both benefits and risks.
+artificial intelligence|noun|B2|academic|computer systems that can do tasks needing human intelligence|trí tuệ nhân tạo|AI,machine intelligence,machine learning|Artificial intelligence is already used to detect fraud.
+cybercrime|noun|C1|academic|crime committed using computers or the internet|tội phạm mạng|computer crime,online crime,internet fraud,hacking|Banks spend large sums protecting customers from cybercrime.
+screen time|noun|B2|obvious|the time spent looking at a phone, computer or television|thời gian dùng màn hình|device use,viewing time,time online|Doctors advise limiting screen time before bed.
+convenience|noun|B2|obvious|the quality of being easy and useful|sự tiện lợi|ease,comfort,accessibility,usefulness|The convenience of online shopping explains its popularity.
+digital divide|noun|C1|academic|the gap between people who have access to technology and those who do not|khoảng cách số|technology gap,access gap,digital inequality|The digital divide leaves many poorer children behind.

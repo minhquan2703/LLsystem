@@ -1,0 +1,25 @@
+title: Lecture on how cities save water
+section: 4
+level: band-6-7
+accent: gb
+voices: A=Lecturer:northern
+names: Singapore
+A| This morning I'd like to discuss how large cities can make better use of water.
+A| Demand is rising because urban populations continue to grow.
+A| At the same time, rainfall in some regions has become much less predictable.
+A| One of the first problems to solve is leakage.
+A| In many old systems, a large share of the water is lost before it reaches any home.
+A| Replacing pipes is expensive, so engineers now use sensors to find the worst leaks.
+A| A second approach is to collect rainwater from roofs and streets.
+A| Stored rain can be used for watering parks or flushing toilets.
+A| A third method is to treat used water so that it can be used again.
+A| Singapore is well known for doing this on a large scale.
+A| Some residents were doubtful at first, which shows that public trust is important.
+A| Another option is removing salt from sea water.
+A| This provides a reliable supply, but it requires a great deal of energy.
+A| Technology is only part of the answer.
+A| The way people behave at home makes a considerable difference.
+A| Meters that show how much water a family uses can encourage them to waste less.
+A| Prices can also be set so that very heavy users pay a higher rate.
+A| No single measure is enough on its own.
+A| The most successful cities combine several of them and plan many years ahead.

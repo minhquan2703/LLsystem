@@ -1,0 +1,24 @@
+title: Lecture on sleep and memory
+section: 4
+level: band-6-7
+accent: us
+voices: A=Lecturer:norman
+names:
+A| Today we're going to consider what happens to our memories while we sleep.
+A| For a long time, sleep was thought to be a period when the brain simply rested.
+A| We now know that it remains very active during the night.
+A| Sleep is made up of several stages that repeat roughly every ninety minutes.
+A| One of these stages is called deep sleep, and it mostly occurs early in the night.
+A| Another is the stage in which most vivid dreaming takes place.
+A| Research suggests that deep sleep helps us to keep facts and events.
+A| In a typical experiment, two groups learn a list of words.
+A| One group then sleeps, while the other stays awake for the same length of time.
+A| When they are tested later, the group that slept usually remembers more.
+A| Sleep also seems to help with practical skills, such as playing an instrument.
+A| It is not only what happens after learning that matters.
+A| A tired brain finds it harder to take in new information in the first place.
+A| This is why staying up all night before an exam is rarely a good idea.
+A| A short nap can bring some benefit, although it cannot replace a full night.
+A| Adults are generally advised to sleep for at least seven hours.
+A| Looking at bright screens late in the evening can make it harder to fall asleep.
+A| Keeping the same bedtime every day is one of the simplest ways to improve your rest.

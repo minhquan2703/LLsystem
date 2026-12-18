@@ -1,0 +1,28 @@
+title: Two students plan a research project
+section: 3
+level: band-6-7
+accent: gb
+voices: A=Anna:cori, B=Tom:northern
+names: Anna, Tom, Lewis
+A| Have you thought about the topic for our research project, Tom?
+B| I have. I was wondering about the way students manage their sleep.
+A| That's interesting, but it might be difficult to measure.
+B| We could ask people to keep a diary for two weeks.
+A| Would they really fill it in every day? I doubt it.
+B| Good point. What if we used a short online survey instead?
+A| That would be easier, and we could reach many more people.
+B| How many replies do you think we need?
+A| Doctor Lewis suggested at least a hundred.
+B| Then we should offer something in return, such as a chance to win a book voucher.
+A| We'd have to check that the department allows that.
+B| I'll send an email this afternoon.
+A| What exactly do we want to find out?
+B| Whether students who use their phones late at night get lower marks.
+A| We have to be careful there. A link between two things doesn't prove that one causes the other.
+B| True. Students who are worried about their marks might stay awake because of stress.
+A| So we should ask about stress as well.
+B| Agreed. Shall I write the first set of questions?
+A| Yes, and I'll look for previous studies in the library.
+B| When shall we meet again?
+A| How about Monday, before the lecture?
+B| Monday works. Let's aim to test the survey on a few friends by then.

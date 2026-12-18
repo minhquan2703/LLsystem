@@ -1,0 +1,29 @@
+title: A tutor gives feedback on a presentation
+section: 3
+level: band-6-7
+accent: us
+voices: A=Tutor:norman, B=Student:ljspeech
+names: Rivera
+A| Come in. I wanted to talk about your presentation on urban transport.
+B| Thank you. I was quite nervous, so I'm not sure how it went.
+A| Overall it was good. Your opening question got everyone's attention.
+B| I was worried that it sounded too informal.
+A| Not at all. The problem came in the middle section.
+B| Was it the statistics?
+A| Yes. You showed five charts in about two minutes.
+B| I wanted to prove that I had done the reading.
+A| I could tell, but your listeners had no time to understand them.
+B| So I should keep only the most important one or two.
+A| Exactly, and explain what each one means before moving on.
+B| What did you think about my conclusion?
+A| It was rather sudden. You stopped without answering your own question.
+B| I ran out of time.
+A| That's why it helps to practise aloud with a clock.
+B| I only practised silently.
+A| Speaking always takes longer than reading in your head.
+B| Is there anything I should read before the written report?
+A| Look at the study by Rivera on bus services in small cities.
+B| Is it in the library?
+A| You can find it in the online journal collection.
+B| And when is the report due?
+A| On the 12th of May, and it should be about 2000 words.

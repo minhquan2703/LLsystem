@@ -1,0 +1,26 @@
+title: A talk about the community garden
+section: 2
+level: band-5-6
+accent: gb
+voices: A=Organiser:cori
+names: Riverside
+A| Good evening everyone, and thank you for coming to hear about the Riverside community garden.
+A| We started four years ago on a piece of land that nobody was using.
+A| At first there were only six of us, and today we have more than seventy members.
+A| The garden is divided into three main areas.
+A| Near the entrance you'll find the vegetable beds, which members can rent for a year.
+A| Behind those is the fruit area, where we grow apples, pears and several kinds of berries.
+A| The wildlife corner is at the far end, next to the water.
+A| We leave the grass long there, so please don't cut anything.
+A| You don't need any experience to join us.
+A| Every Sunday morning an experienced gardener is available to answer questions.
+A| Tools are kept in the green shed, and the code for the lock is given to members only.
+A| We ask you to clean the tools before you put them back.
+A| Membership costs 15 pounds a year, or 8 pounds for students.
+A| Children are very welcome, but they must be with an adult at all times.
+A| Sadly, dogs are not allowed, except for guide dogs.
+A| This spring we are planning to build a small greenhouse.
+A| We have raised about half of the money so far.
+A| If you can't give money, we would be just as grateful for a few hours of your time.
+A| We also hold an open day in June, with food made from our own produce.
+A| Please sign the list by the door if you would like to receive our monthly newsletter.
