@@ -4,6 +4,7 @@ import { auth, signIn } from '@/auth';
 import { revalidateTag } from 'next/cache';
 import { cookies } from 'next/headers';
 import { sendRequest } from '@/utils/api';
+import type { ListeningProfile, SessionState, SubmitResponse, SummaryResponse } from '@/app/listening/listening.types';
 import { LOCALE_COOKIE, LOCALES, type Locale } from '@/i18n/request';
 
 // ── Locale ────────────────────────────────────────────────────────────────────
@@ -16,93 +17,79 @@ export const switchLocaleAction = async (locale: Locale) => {
 }
 
 
+const LOGIN_ERROR_CODES: Record<string, number> = {
+    InvalidEmailPasswordError: 1,
+    InactiveAccountError: 2,
+    LockedAccountError: 3,
+    TooManyLoginError: 3,
+};
+
 export async function authenticate(username: string, password: string) {
     try {
-        const r = await signIn("credentials", {
-            username: username,
-            password: password,
-            // callbackUrl: "/",
-            redirect: false,
-        })
-        console.log(">>> check r: ", r)
-        return r;
+        await signIn("credentials", { username, password, redirect: false })
+        return { error: null, code: null };
     } catch (error) {
-        if ((error as any).name === "InvalidEmailPasswordError") {
-            return {
-                error: (error as any).type,
-                code: 1
-            }
-
-        } else if ((error as any).name === "InactiveAccountError") {
-            return {
-                error: (error as any).type,
-                code: 2
-            }
-        } else {
-            return {
-                error: "Internal server error",
-                code: 0
-            }
-        }
-
+        const { name, type } = error as Error & { type?: string };
+        const code = LOGIN_ERROR_CODES[name];
+        return code
+            ? { error: type ?? name, code }
+            : { error: "Internal server error", code: 0 };
     }
 }
 
-export const handleCreateUserAction = async (data: Omit<IUser, 'id' | 'createdAt' | 'updatedAt' | 'isActive'> & { password: string }) => {
+export const handleUpdateAccountAction = async (data: Record<string, string | number | boolean | null>) => {
     const session = await auth();
     const res = await sendRequest<IBackendRes<IUser>>({
-        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/users`,
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${session?.user?.access_token}`,
-        },
-        body: { ...data },
-    })
-    revalidateTag('list-users')
-    return res;
-}
-
-export const handleUpdateUserAction = async (data: Partial<IUser> & { id: string }) => {
-    const session = await auth();
-    const res = await sendRequest<IBackendRes<IUser>>({
-        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/users`,
+        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/account`,
         method: 'PATCH',
         headers: { Authorization: `Bearer ${session?.user?.access_token}` },
-        body: { ...data },
-    })
-    revalidateTag('list-users')
-    revalidateTag('user-profile')
-    return res;
-}
-
-export const handleUpdateHskLevelAction = async (hskLevel: number) => {
-    const session = await auth();
-    const res = await sendRequest<IBackendRes<IUser>>({
-        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/users`,
-        method: 'PATCH',
-        headers: {
-            Authorization: `Bearer ${session?.user?.access_token}`,
-        },
-        body: {
-            id: session?.user?._id,
-            hskLevel,
-        },
+        body: data,
     })
     revalidateTag('user-profile')
     return res;
 }
 
-export const handleDeleteUserAction = async (id: string) => {
+export const handleChangeOwnPasswordAction = async (data: { currentPassword: string; password: string; confirmPassword: string }) => {
     const session = await auth();
-    const res = await sendRequest<IBackendRes<unknown>>({
-        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/users/${id}`,
+    return sendRequest<IBackendRes<{ changed: boolean }>>({
+        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/account/password`,
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session?.user?.access_token}` },
+        body: data,
+    })
+}
+
+export const handleRevokeSessionAction = async (sessionId?: string) => {
+    if (sessionId && !/^[0-9a-f-]{36}$/.test(sessionId)) {
+        return { statusCode: 400, message: 'FORBIDDEN' } as IBackendRes<{ revoked: boolean }>;
+    }
+    const session = await auth();
+    return sendRequest<IBackendRes<{ revoked: boolean }>>({
+        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/account/sessions${sessionId ? `/${sessionId}` : ''}`,
         method: 'DELETE',
-        headers: {
-            Authorization: `Bearer ${session?.user?.access_token}`,
-        },
+        headers: { Authorization: `Bearer ${session?.user?.access_token}` },
     })
-    revalidateTag('list-users')
-    return res;
+}
+
+//server actions can be called by any browser, so only allow admin paths here
+export const handleAdminAction = async <T>(
+    path: string,
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE' = 'GET',
+    body?: AdminBody,
+    queryParams?: Record<string, string | number | undefined>,
+) => {
+    if (!/^(admin|users)(\/[A-Za-z0-9-]+)*$/.test(path)) {
+        return { statusCode: 400, message: 'FORBIDDEN' } as IBackendRes<T>;
+    }
+    const session = await auth();
+    return sendRequest<IBackendRes<T>>({
+        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/${path}`,
+        method,
+        headers: { Authorization: `Bearer ${session?.user?.access_token}` },
+        body,
+        queryParams,
+        nextOption: { cache: 'no-store' },
+    })
 }
 
 // ── Learning ──────────────────────────────────────────────────────────────────
@@ -328,7 +315,7 @@ export const handleUpdateTopicAction = async (id: number, data: Partial<Omit<ITo
 
 export const handleDeleteTopicAction = async (id: number) => {
     const session = await auth();
-    const res = await sendRequest<IBackendRes<unknown>>({
+    const res = await sendRequest<IBackendRes<null>>({
         url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/topics/${id}`,
         method: "DELETE",
         headers: { Authorization: `Bearer ${session?.user?.access_token}` },
@@ -365,7 +352,7 @@ export const handleUpdateExampleAction = async (id: number, data: Partial<Omit<I
 
 export const handleDeleteExampleAction = async (id: number) => {
     const session = await auth();
-    const res = await sendRequest<IBackendRes<unknown>>({
+    const res = await sendRequest<IBackendRes<null>>({
         url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/examples/${id}`,
         method: "DELETE",
         headers: { Authorization: `Bearer ${session?.user?.access_token}` },
@@ -402,7 +389,7 @@ export const handleUpdateWordAction = async (id: number, data: Partial<Omit<IWor
 
 export const handleDeleteWordAction = async (id: number) => {
     const session = await auth();
-    const res = await sendRequest<IBackendRes<unknown>>({
+    const res = await sendRequest<IBackendRes<null>>({
         url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/words/${id}`,
         method: 'DELETE',
         headers: { Authorization: `Bearer ${session?.user?.access_token}` },
@@ -410,3 +397,51 @@ export const handleDeleteWordAction = async (id: number) => {
     revalidateTag('list-words')
     return res;
 }
+
+const listeningRequest = async <T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', body?: object) => {
+    const session = await auth();
+    return sendRequest<IBackendRes<T>>({
+        url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/listening/${path}`,
+        method,
+        headers: { Authorization: `Bearer ${session?.user?.access_token}` },
+        body,
+        queryParams: null,
+        nextOption: { cache: 'no-store' },
+    });
+};
+
+export const handleListeningStartSessionAction = async (lessonId: number, mode?: 'immediate' | 'revise', difficulty?: 'gap' | 'full') =>
+    listeningRequest<SessionState>(`lessons/${lessonId}/sessions`, 'POST', { ...(mode ? { mode } : {}), ...(difficulty ? { difficulty } : {}) });
+
+export const handleListeningRestartAction = async (lessonId: number, mode?: 'immediate' | 'revise') =>
+    listeningRequest<SessionState>(`lessons/${lessonId}/sessions/restart`, 'POST', mode ? { mode } : {});
+
+export const handleListeningUpdateSessionAction = async (sessionId: number, patch: { mode?: 'immediate' | 'revise'; difficulty?: 'gap' | 'full'; currentIdx?: number }) =>
+    listeningRequest<SessionState>(`sessions/${sessionId}`, 'PATCH', patch);
+
+export const handleListeningDeleteSessionAction = async (sessionId: number) => listeningRequest<null>(`sessions/${sessionId}`, 'DELETE');
+
+export const handleListeningAudioAction = async (sessionId: number, idx: number) =>
+    listeningRequest<{ url: string; expiresIn: number; durationMs: number }>(`sessions/${sessionId}/segments/${idx}/audio`, 'GET');
+
+export const handleListeningFullAudioAction = async (sessionId: number) =>
+    listeningRequest<{ url: string; expiresIn: number; durationMs: number }>(`sessions/${sessionId}/full-audio`, 'GET');
+
+export const handleListeningHintAction = async (sessionId: number, idx: number) =>
+    listeningRequest<{ hint: string }>(`sessions/${sessionId}/segments/${idx}/hint`, 'GET');
+
+export const handleListeningSubmitAction = async (
+    sessionId: number,
+    idx: number,
+    body: { typedText?: string; answers?: string[]; replayCount: number; hintsUsed: number; durationMs: number; playbackRate: number },
+) => listeningRequest<SubmitResponse>(`sessions/${sessionId}/segments/${idx}/attempts`, 'POST', body);
+
+export const handleListeningRevealAction = async (
+    sessionId: number,
+    idx: number,
+    body: { typedText?: string; answers?: string[]; replayCount: number; hintsUsed: number; durationMs: number; playbackRate: number },
+) => listeningRequest<SubmitResponse>(`sessions/${sessionId}/segments/${idx}/reveal`, 'POST', body);
+
+export const handleListeningSummaryAction = async (sessionId: number) => listeningRequest<SummaryResponse>(`sessions/${sessionId}/summary`, 'GET');
+
+export const handleListeningProfileAction = async () => listeningRequest<ListeningProfile>('profile', 'GET');

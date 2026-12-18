@@ -1,6 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { randomUUID } from 'crypto';
+import { AppErrorCode } from '@/common/errors.enum';
+import { SessionsService } from '@/modules/users/sessions.service';
 import { UsersService } from '@/modules/users/users.service';
-import { comparePasswordHelper, hashPasswordHelper } from '@/helpers/util';
+import { comparePasswordHelper } from '@/helpers/util';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { ChangePasswordAuthDto, CodeAuthDto, CreateAuthDto } from '@/auth/dto/create-auth.dto';
@@ -12,6 +15,7 @@ export class AuthService {
         private usersService: UsersService,
         private jwtService: JwtService,
         private configService: ConfigService,
+        private sessions: SessionsService,
     ) {}
 
     validateUser = async (username: string, password: string): Promise<User | null> => {
@@ -26,16 +30,26 @@ export class AuthService {
         return user;
     }
 
-    login = async (user: User) => {
-        const payload = { username: user.email, sub: user.id };
+    private signPair(user: User, sid: string) {
+        const payload = { username: user.email, sub: user.id, sid };
         const accessToken = this.jwtService.sign(payload);
-        //dự án đang ở giai đoạn phát triển — refresh token 5 ngày để không phải login lại thường xuyên
-        const refreshToken = this.jwtService.sign(payload, {
-            secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
-            expiresIn: this.configService.get<string>('JWT_REFRESH_TOKEN_EXPIRED'),
-        });
-        const hashedRefreshToken = await hashPasswordHelper(refreshToken);
-        await this.usersService.updateRefreshToken(user.id, hashedRefreshToken);
+        //the random id makes two tokens signed in the same second different
+        const refreshToken = this.jwtService.sign(
+            { ...payload, jti: randomUUID() },
+            {
+                secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
+                expiresIn: this.configService.get<string>('JWT_REFRESH_TOKEN_EXPIRED'),
+            },
+        );
+        const { exp } = this.jwtService.decode<{ exp: number }>(refreshToken);
+        return { accessToken, refreshToken, expiresAt: new Date(exp * 1000) };
+    }
+
+    login = async (user: User, userAgent: string | null) => {
+        const sid = randomUUID();
+        const { accessToken, refreshToken, expiresAt } = this.signPair(user, sid);
+        await this.sessions.create({ id: sid, userId: user.id, refreshToken, userAgent, expiresAt });
+        await this.usersService.touchLogin(user.id);
         return {
             user: {
                 email: user.email,
@@ -48,24 +62,19 @@ export class AuthService {
         };
     }
 
-    refreshTokens = async (user: User) => {
-        const payload = { username: user.email, sub: user.id };
-        const accessToken = this.jwtService.sign(payload);
-        //dự án đang ở giai đoạn phát triển — refresh token 5 ngày để không phải login lại thường xuyên
-        const newRefreshToken = this.jwtService.sign(payload, {
-            secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
-            expiresIn: this.configService.get<string>('JWT_REFRESH_TOKEN_EXPIRED'),
-        });
-        const hashedRefreshToken = await hashPasswordHelper(newRefreshToken);
-        await this.usersService.updateRefreshToken(user.id, hashedRefreshToken);
+    refreshTokens = async (user: User, sid: string, oldToken: string) => {
+        const { accessToken, refreshToken, expiresAt } = this.signPair(user, sid);
+        if (!(await this.sessions.rotate(sid, oldToken, refreshToken, expiresAt))) {
+            throw new UnauthorizedException(AppErrorCode.INVALID_REFRESH_TOKEN);
+        }
         return {
             access_token: accessToken,
-            refresh_token: newRefreshToken,
+            refresh_token: refreshToken,
         };
     }
 
-    logout = async (userId: string) => {
-        await this.usersService.updateRefreshToken(userId, null);
+    logout = async (userId: string, sid: string) => {
+        await this.sessions.revoke(userId, sid);
     }
 
     handleRegister = async (registerDto: CreateAuthDto) => {

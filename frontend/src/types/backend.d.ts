@@ -5,11 +5,11 @@ declare global {
     interface IRequest {
         url: string;
         method: string;
-        body?: { [key: string]: any };
-        queryParams?: any;
+        body?: object | null;
+        queryParams?: Record<string, string | string[] | number | boolean | null | undefined> | null;
         useCredentials?: boolean;
-        headers?: any;
-        nextOption?: any;
+        headers?: Record<string, string>;
+        nextOption?: RequestInit;
     }
 
     interface IBackendRes<T> {
@@ -27,6 +27,14 @@ declare global {
             total: number;
         },
         result: T[]
+    }
+
+    interface IUserSession {
+        id: string;
+        userAgent: string | null;
+        createdAt: string;
+        lastUsedAt: string;
+        current: boolean;
     }
 
     interface ILogin {
@@ -73,9 +81,17 @@ declare global {
         transLang: string;
         hskLevel: number | null;
         isActive: boolean;
+        isLocked: boolean;
+        targetBand: number | null;
+        currentBand: number | null;
+        reminderEnabled: boolean;
+        examDate: string | null;
+        lastLoginAt: string | null;
         createdAt: string;
         updatedAt: string;
     }
+
+    type AdminBody = Record<string, string | number | boolean | string[] | null | undefined>;
 
     type UserWordState = 'new' | 'learning' | 'review' | 'suspended';
 

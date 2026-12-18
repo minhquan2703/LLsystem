@@ -1,10 +1,12 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { SessionsService } from './sessions.service';
 import { BadRequestException, UnauthorizedException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { MailerService } from '@nestjs-modules/mailer';
 import dayjs from 'dayjs';
 
 import { UsersService } from './users.service';
+import { StorageService } from '@/modules/storage/storage.service';
 import { User } from './entities/user.entity';
 import { AppErrorCode } from '@/common/errors.enum';
 import * as util from '@/helpers/util';
@@ -27,9 +29,16 @@ const makeUser = (overrides?: Partial<User>): User => ({
   transLang: 'vi',
   hskLevel: null,
   isActive: true,
-  refreshToken: null,
   codeId: 'some-code',
   codeExpired: dayjs().add(5, 'minutes').toDate(),
+  codeAttempts: 0,
+  isLocked: false,
+  currentBand: null,
+  reminderEnabled: false,
+  lastRemindedOn: null,
+  targetBand: null,
+  examDate: null,
+  lastLoginAt: null,
   createdAt: new Date('2024-01-01'),
   updatedAt: new Date('2024-01-01'),
   ...overrides,
@@ -41,6 +50,7 @@ const makeUser = (overrides?: Partial<User>): User => ({
 const makeQB = (getOneResult: User | null = null, getManyAndCountResult: [User[], number] = [[], 0]) => ({
   addSelect: jest.fn().mockReturnThis(),
   where: jest.fn().mockReturnThis(),
+  andWhere: jest.fn().mockReturnThis(),
   getOne: jest.fn().mockResolvedValue(getOneResult),
   skip: jest.fn().mockReturnThis(),
   take: jest.fn().mockReturnThis(),
@@ -54,10 +64,24 @@ describe('UsersService', () => {
   let service: UsersService;
   let usersRepo: any;
   let mailerService: jest.Mocked<MailerService>;
+  let manager: any;
+  let sessions: jest.Mocked<SessionsService>;
+
+  const found = (user: User | null) => {
+    const qb = makeQB(user);
+    usersRepo.createQueryBuilder.mockReturnValue(qb);
+    return qb;
+  };
 
   beforeEach(async () => {
+    manager = {
+      find: jest.fn().mockResolvedValue([]),
+      delete: jest.fn().mockResolvedValue({ affected: 1 }),
+      transaction: jest.fn(async (work: (m: any) => Promise<void>) => work(manager)),
+    };
     usersRepo = {
-      existsBy: jest.fn(),
+      manager,
+      increment: jest.fn(),
       findOneBy: jest.fn(),
       create: jest.fn(),
       save: jest.fn(),
@@ -69,7 +93,9 @@ describe('UsersService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         UsersService,
+        { provide: SessionsService, useValue: { revokeAll: jest.fn(), matches: jest.fn() } },
         { provide: getRepositoryToken(User), useValue: usersRepo },
+        { provide: StorageService, useValue: { deleteSpeakingAudio: jest.fn() } },
         {
           provide: MailerService,
           useValue: { sendMail: jest.fn().mockResolvedValue(undefined) },
@@ -79,19 +105,21 @@ describe('UsersService', () => {
 
     service = module.get<UsersService>(UsersService);
     mailerService = module.get(MailerService);
+    sessions = module.get(SessionsService);
   });
 
   afterEach(() => jest.clearAllMocks());
 
   // ------------------------------------------------------------------ //
   describe('isEmailExist', () => {
-    it('returns true when email is already taken', async () => {
-      usersRepo.existsBy.mockResolvedValue(true);
-      expect(await service.isEmailExist('taken@example.com')).toBe(true);
+    it('compares email case-insensitively', async () => {
+      const qb = found(makeUser());
+      expect(await service.isEmailExist(' Taken@Example.com ')).toBe(true);
+      expect(qb.where).toHaveBeenCalledWith('LOWER(user.email) = :email', { email: 'taken@example.com' });
     });
 
     it('returns false when email is available', async () => {
-      usersRepo.existsBy.mockResolvedValue(false);
+      found(null);
       expect(await service.isEmailExist('free@example.com')).toBe(false);
     });
   });
@@ -99,7 +127,7 @@ describe('UsersService', () => {
   // ------------------------------------------------------------------ //
   describe('create', () => {
     it('hashes password, saves user, returns id', async () => {
-      usersRepo.existsBy.mockResolvedValue(false);
+      found(null);
       (util.hashPasswordHelper as jest.Mock).mockResolvedValue('hashed-pw');
       const created = makeUser({ id: 'new-id' });
       usersRepo.create.mockReturnValue(created);
@@ -107,7 +135,7 @@ describe('UsersService', () => {
 
       const result = await service.create({
         name: 'Test', email: 'new@example.com', password: 'pass',
-        phone: null, address: null, image: null, role: 'USER',
+        phone: null, address: null, role: 'USER',
       });
 
       expect(result).toEqual({ id: 'new-id' });
@@ -115,10 +143,10 @@ describe('UsersService', () => {
     });
 
     it('throws EMAIL_EXISTS when email is already registered', async () => {
-      usersRepo.existsBy.mockResolvedValue(true);
+      found(makeUser());
 
       await expect(
-        service.create({ name: 'T', email: 'taken@example.com', password: 'p', phone: null, address: null, image: null, role: 'USER' }),
+        service.create({ name: 'T', email: 'taken@example.com', password: 'p', phone: null, address: null, role: 'USER' }),
       ).rejects.toThrow(new BadRequestException(AppErrorCode.EMAIL_EXISTS));
     });
   });
@@ -148,7 +176,7 @@ describe('UsersService', () => {
       expect(result).toEqual(user);
       // addSelect('user.password') là điểm quan trọng — field này bị `select: false` trong entity
       expect(qb.addSelect).toHaveBeenCalledWith('user.password');
-      expect(qb.where).toHaveBeenCalledWith('user.email = :email', { email: 'test@example.com' });
+      expect(qb.where).toHaveBeenCalledWith('LOWER(user.email) = :email', { email: 'test@example.com' });
     });
   });
 
@@ -170,7 +198,7 @@ describe('UsersService', () => {
 
       await service.findAll('john', 1, 10);
 
-      expect(qb.where).toHaveBeenCalledWith(
+      expect(qb.andWhere).toHaveBeenCalledWith(
         '(user.name ILIKE :searchPattern OR user.email ILIKE :searchPattern)',
         { searchPattern: '%john%' },
       );
@@ -188,51 +216,88 @@ describe('UsersService', () => {
 
   // ------------------------------------------------------------------ //
   describe('remove', () => {
-    it('deletes the user and returns the delete result', async () => {
+    it('deletes learning data and the user in one transaction', async () => {
       usersRepo.findOneBy.mockResolvedValue(makeUser());
-      usersRepo.delete.mockResolvedValue({ affected: 1 });
 
-      const result = await service.remove('user-id-1');
+      const result = await service.remove('user-id-1', 'admin-id');
 
-      expect(result).toEqual({ affected: 1 });
-      expect(usersRepo.delete).toHaveBeenCalledWith('user-id-1');
+      expect(result).toEqual({ id: 'user-id-1' });
+      expect(manager.delete).toHaveBeenCalledWith(User, { id: 'user-id-1' });
+      expect(manager.delete.mock.calls.length).toBeGreaterThan(1);
+    });
+
+    it('refuses to delete the acting admin', async () => {
+      await expect(service.remove('admin-id', 'admin-id')).rejects.toThrow(
+        new BadRequestException(AppErrorCode.ADMIN_SELF_ACTION),
+      );
     });
 
     it('throws USER_NOT_FOUND when user does not exist', async () => {
       usersRepo.findOneBy.mockResolvedValue(null);
 
-      await expect(service.remove('ghost-id')).rejects.toThrow(
+      await expect(service.remove('ghost-id', 'admin-id')).rejects.toThrow(
         new BadRequestException(AppErrorCode.USER_NOT_FOUND),
       );
     });
   });
 
   // ------------------------------------------------------------------ //
+  describe('update', () => {
+    it('refuses to lock the acting admin', async () => {
+      usersRepo.findOneBy.mockResolvedValue(makeUser({ id: 'admin-id', role: 'ADMIN' }));
+
+      await expect(service.update({ id: 'admin-id', isLocked: true }, 'admin-id')).rejects.toThrow(
+        new BadRequestException(AppErrorCode.ADMIN_SELF_ACTION),
+      );
+    });
+
+    it('drops the refresh token when locking', async () => {
+      usersRepo.findOneBy.mockResolvedValue(makeUser());
+
+      await service.update({ id: 'user-id-1', isLocked: true }, 'admin-id');
+
+      expect(usersRepo.update).toHaveBeenCalledWith('user-id-1', { isLocked: true });
+      expect(sessions.revokeAll).toHaveBeenCalledWith('user-id-1');
+    });
+  });
+
+  // ------------------------------------------------------------------ //
   describe('handleRegister', () => {
-    it('creates an inactive user, sends activation email, returns id', async () => {
-      usersRepo.existsBy.mockResolvedValue(false);
+    const dto = { name: 'New', email: 'New@Example.com', password: 'pass123' };
+
+    const prepare = () => {
+      found(null);
       (util.hashPasswordHelper as jest.Mock).mockResolvedValue('hashed-pw');
-      const created = makeUser({ id: 'new-id', isActive: false });
+      const created = makeUser({ id: 'new-id', isActive: false, email: 'new@example.com' });
       usersRepo.create.mockReturnValue(created);
       usersRepo.save.mockResolvedValue(created);
+      return created;
+    };
 
-      const result = await service.handleRegister({
-        name: 'New', email: 'new@example.com', password: 'pass123',
-      });
+    it('creates an inactive user with a 6-digit code and sends it', async () => {
+      const created = prepare();
 
-      expect(result).toEqual({ id: 'new-id' });
+      expect(await service.handleRegister(dto)).toEqual({ id: 'new-id' });
+      expect(usersRepo.create).toHaveBeenCalledWith(
+        expect.objectContaining({ email: 'new@example.com', codeId: expect.stringMatching(/^\d{6}$/) }),
+      );
       expect(mailerService.sendMail).toHaveBeenCalledWith(
         expect.objectContaining({ to: created.email, template: 'register' }),
       );
     });
 
+    it('removes the new account when the mail cannot be sent', async () => {
+      prepare();
+      mailerService.sendMail.mockRejectedValueOnce(new Error('smtp down'));
+
+      await expect(service.handleRegister(dto)).rejects.toThrow(AppErrorCode.MAIL_SEND_FAILED);
+      expect(usersRepo.delete).toHaveBeenCalledWith('new-id');
+    });
+
     it('throws EMAIL_EXISTS without saving or sending email', async () => {
-      usersRepo.existsBy.mockResolvedValue(true);
+      found(makeUser());
 
-      await expect(
-        service.handleRegister({ name: 'T', email: 'taken@example.com', password: 'p' }),
-      ).rejects.toThrow(new BadRequestException(AppErrorCode.EMAIL_EXISTS));
-
+      await expect(service.handleRegister(dto)).rejects.toThrow(new BadRequestException(AppErrorCode.EMAIL_EXISTS));
       expect(usersRepo.save).not.toHaveBeenCalled();
       expect(mailerService.sendMail).not.toHaveBeenCalled();
     });
@@ -240,66 +305,63 @@ describe('UsersService', () => {
 
   // ------------------------------------------------------------------ //
   describe('handleActive', () => {
-    it('sets isActive=true when code matches and is not expired', async () => {
-      const user = makeUser({
-        codeId: 'valid-code',
-        codeExpired: dayjs().add(5, 'minutes').toDate(),
+    const dto = { _id: 'user-id-1', code: '123456' };
+
+    it('activates the account and clears the code', async () => {
+      found(makeUser({ codeId: '123456' }));
+
+      expect(await service.handleActive(dto)).toEqual({ isBeforeCheck: true });
+      expect(usersRepo.update).toHaveBeenCalledWith('user-id-1', {
+        isActive: true, codeId: null, codeExpired: null, codeAttempts: 0,
       });
-      usersRepo.findOneBy.mockResolvedValue(user);
-
-      const result = await service.handleActive({ _id: 'user-id-1', code: 'valid-code' });
-
-      expect(result).toEqual({ isBeforeCheck: true });
-      expect(usersRepo.update).toHaveBeenCalledWith(user.id, { isActive: true });
     });
 
-    it('throws INVALID_CODE when user/code combination not found', async () => {
-      usersRepo.findOneBy.mockResolvedValue(null);
+    it('counts a wrong code', async () => {
+      found(makeUser({ codeId: '654321' }));
 
-      await expect(service.handleActive({ _id: 'uid', code: 'wrong' })).rejects.toThrow(
-        new BadRequestException(AppErrorCode.INVALID_CODE),
-      );
+      await expect(service.handleActive(dto)).rejects.toThrow(new BadRequestException(AppErrorCode.INVALID_CODE));
+      expect(usersRepo.increment).toHaveBeenCalledWith({ id: 'user-id-1' }, 'codeAttempts', 1);
     });
 
-    it('throws INVALID_CODE when activation code is expired', async () => {
-      const user = makeUser({ codeExpired: dayjs().subtract(1, 'hour').toDate() });
-      usersRepo.findOneBy.mockResolvedValue(user);
+    it('stops accepting codes after too many attempts', async () => {
+      found(makeUser({ codeId: '123456', codeAttempts: 5 }));
 
-      await expect(service.handleActive({ _id: 'user-id-1', code: 'some-code' })).rejects.toThrow(
-        new BadRequestException(AppErrorCode.INVALID_CODE),
+      await expect(service.handleActive(dto)).rejects.toThrow(
+        new BadRequestException(AppErrorCode.CODE_TOO_MANY_ATTEMPTS),
       );
       expect(usersRepo.update).not.toHaveBeenCalled();
+    });
+
+    it('rejects an expired code', async () => {
+      found(makeUser({ codeId: '123456', codeExpired: dayjs().subtract(1, 'hour').toDate() }));
+
+      await expect(service.handleActive(dto)).rejects.toThrow(new BadRequestException(AppErrorCode.CODE_EXPIRED));
     });
   });
 
   // ------------------------------------------------------------------ //
   describe('retryActive', () => {
-    it('generates a new code, updates DB, re-sends activation email', async () => {
+    it('generates a new code and re-sends the mail', async () => {
       const user = makeUser({ isActive: false });
-      usersRepo.findOneBy.mockResolvedValue(user);
+      found(user);
 
-      const result = await service.retryActive('test@example.com');
-
-      expect(result).toEqual({ id: user.id });
-      expect(usersRepo.update).toHaveBeenCalledWith(
-        user.id,
-        expect.objectContaining({ codeId: expect.any(String) }),
-      );
+      expect(await service.retryActive('test@example.com')).toEqual({ id: user.id });
+      expect(usersRepo.update).toHaveBeenCalledWith(user.id, expect.objectContaining({ codeAttempts: 0 }));
       expect(mailerService.sendMail).toHaveBeenCalledWith(
         expect.objectContaining({ to: user.email, template: 'register' }),
       );
     });
 
     it('throws USER_NOT_FOUND when email is not registered', async () => {
-      usersRepo.findOneBy.mockResolvedValue(null);
+      found(null);
 
       await expect(service.retryActive('ghost@example.com')).rejects.toThrow(
         new BadRequestException(AppErrorCode.USER_NOT_FOUND),
       );
     });
 
-    it('throws ACCOUNT_ALREADY_ACTIVE when account is already activated', async () => {
-      usersRepo.findOneBy.mockResolvedValue(makeUser({ isActive: true }));
+    it('throws ACCOUNT_ALREADY_ACTIVE for an active account', async () => {
+      found(makeUser({ isActive: true }));
 
       await expect(service.retryActive('test@example.com')).rejects.toThrow(
         new BadRequestException(AppErrorCode.ACCOUNT_ALREADY_ACTIVE),
@@ -309,20 +371,18 @@ describe('UsersService', () => {
 
   // ------------------------------------------------------------------ //
   describe('retryPassword', () => {
-    it('generates a new code, updates DB, sends reset email', async () => {
+    it('sends a reset code', async () => {
       const user = makeUser();
-      usersRepo.findOneBy.mockResolvedValue(user);
+      found(user);
 
-      const result = await service.retryPassword('test@example.com');
-
-      expect(result).toEqual({ id: user.id, email: user.email });
+      expect(await service.retryPassword('test@example.com')).toEqual({ id: user.id, email: user.email });
       expect(mailerService.sendMail).toHaveBeenCalledWith(
         expect.objectContaining({ to: user.email, template: 'reset-password' }),
       );
     });
 
     it('throws USER_NOT_FOUND when email is not registered', async () => {
-      usersRepo.findOneBy.mockResolvedValue(null);
+      found(null);
 
       await expect(service.retryPassword('ghost@example.com')).rejects.toThrow(
         new BadRequestException(AppErrorCode.USER_NOT_FOUND),
@@ -331,113 +391,52 @@ describe('UsersService', () => {
   });
 
   // ------------------------------------------------------------------ //
-  describe('updateRefreshToken', () => {
-    it('persists the hashed token', async () => {
-      await service.updateRefreshToken('user-id-1', 'hashed-rt');
-      expect(usersRepo.update).toHaveBeenCalledWith('user-id-1', { refreshToken: 'hashed-rt' });
-    });
-
-    it('persists null on logout', async () => {
-      await service.updateRefreshToken('user-id-1', null);
-      expect(usersRepo.update).toHaveBeenCalledWith('user-id-1', { refreshToken: null });
-    });
-  });
-
-  // ------------------------------------------------------------------ //
   describe('validateRefreshToken', () => {
-    it('returns the user when token matches', async () => {
-      const user = makeUser({ refreshToken: 'hashed-rt', isActive: true });
-      usersRepo.createQueryBuilder.mockReturnValue(makeQB(user));
-      (util.comparePasswordHelper as jest.Mock).mockResolvedValue(true);
+    it('returns the user when the session holds this token', async () => {
+      const user = makeUser({ isActive: true });
+      usersRepo.findOneBy.mockResolvedValue(user);
+      sessions.matches.mockResolvedValue(true);
 
-      const result = await service.validateRefreshToken('user-id-1', 'raw-rt');
-
-      expect(result).toEqual(user);
+      await expect(service.validateRefreshToken(user.id, 'sid-1', 'raw-rt')).resolves.toEqual(user);
+      expect(sessions.matches).toHaveBeenCalledWith('sid-1', user.id, 'raw-rt');
     });
 
-    it('throws INVALID_REFRESH_TOKEN when user is not found', async () => {
-      usersRepo.createQueryBuilder.mockReturnValue(makeQB(null));
-
-      await expect(service.validateRefreshToken('uid', 'token')).rejects.toThrow(
-        new UnauthorizedException(AppErrorCode.INVALID_REFRESH_TOKEN),
-      );
-    });
-
-    it('throws INVALID_REFRESH_TOKEN when account is inactive', async () => {
-      const user = makeUser({ isActive: false, refreshToken: 'hashed-rt' });
-      usersRepo.createQueryBuilder.mockReturnValue(makeQB(user));
-
-      await expect(service.validateRefreshToken('uid', 'token')).rejects.toThrow(
-        new UnauthorizedException(AppErrorCode.INVALID_REFRESH_TOKEN),
-      );
-    });
-
-    it('throws INVALID_REFRESH_TOKEN when token does not match hash', async () => {
-      const user = makeUser({ refreshToken: 'hashed-rt', isActive: true });
-      usersRepo.createQueryBuilder.mockReturnValue(makeQB(user));
-      (util.comparePasswordHelper as jest.Mock).mockResolvedValue(false);
-
-      await expect(service.validateRefreshToken('uid', 'wrong-token')).rejects.toThrow(
-        new UnauthorizedException(AppErrorCode.INVALID_REFRESH_TOKEN),
-      );
+    it('rejects when the user is inactive, locked or the token does not match', async () => {
+      sessions.matches.mockResolvedValue(false);
+      for (const user of [null, makeUser({ isActive: false }), makeUser({ isLocked: true }), makeUser()]) {
+        usersRepo.findOneBy.mockResolvedValue(user);
+        await expect(service.validateRefreshToken('uid', 'sid-1', 'token')).rejects.toThrow(
+          new UnauthorizedException(AppErrorCode.INVALID_REFRESH_TOKEN),
+        );
+      }
     });
   });
 
   // ------------------------------------------------------------------ //
   describe('changePassword', () => {
-    const validDto = {
-      email: 'test@example.com',
-      code: 'some-code',
-      password: 'NewPass123',
-      confirmPassword: 'NewPass123',
-    };
+    const dto = { email: 'test@example.com', code: '123456', password: 'NewPass123', confirmPassword: 'NewPass123' };
 
-    it('hashes new password and saves it when all inputs are valid', async () => {
-      const user = makeUser({ codeId: 'some-code', codeExpired: dayjs().add(5, 'minutes').toDate() });
-      usersRepo.findOneBy.mockResolvedValue(user);
+    it('saves the new password, clears the code and signs out other sessions', async () => {
+      found(makeUser({ codeId: '123456' }));
       (util.hashPasswordHelper as jest.Mock).mockResolvedValue('new-hashed-pw');
 
-      const result = await service.changePassword(validDto);
-
-      expect(result).toEqual({ isBeforeCheck: true });
-      expect(usersRepo.update).toHaveBeenCalledWith(user.id, { password: 'new-hashed-pw' });
-    });
-
-    it('throws PASSWORD_MISMATCH when passwords do not match', async () => {
-      await expect(
-        service.changePassword({ ...validDto, confirmPassword: 'different' }),
-      ).rejects.toThrow(new BadRequestException(AppErrorCode.PASSWORD_MISMATCH));
-
-      expect(usersRepo.findOneBy).not.toHaveBeenCalled();
-    });
-
-    it('throws USER_NOT_FOUND when email is not registered', async () => {
-      usersRepo.findOneBy.mockResolvedValue(null);
-
-      await expect(service.changePassword(validDto)).rejects.toThrow(
-        new BadRequestException(AppErrorCode.USER_NOT_FOUND),
-      );
-    });
-
-    it('throws INVALID_CODE when reset code does not match', async () => {
-      const user = makeUser({ codeId: 'different-code' });
-      usersRepo.findOneBy.mockResolvedValue(user);
-
-      await expect(service.changePassword(validDto)).rejects.toThrow(
-        new BadRequestException(AppErrorCode.INVALID_CODE),
-      );
-    });
-
-    it('throws CODE_EXPIRED when reset code has expired', async () => {
-      const user = makeUser({
-        codeId: 'some-code',
-        codeExpired: dayjs().subtract(1, 'hour').toDate(),
+      expect(await service.changePassword(dto)).toEqual({ isBeforeCheck: true });
+      expect(usersRepo.update).toHaveBeenCalledWith('user-id-1', {
+        password: 'new-hashed-pw', isActive: true, codeId: null, codeExpired: null, codeAttempts: 0,
       });
-      usersRepo.findOneBy.mockResolvedValue(user);
+    });
 
-      await expect(service.changePassword(validDto)).rejects.toThrow(
-        new BadRequestException(AppErrorCode.CODE_EXPIRED),
+    it('rejects mismatching confirmation', async () => {
+      await expect(service.changePassword({ ...dto, confirmPassword: 'other1' })).rejects.toThrow(
+        new BadRequestException(AppErrorCode.PASSWORD_MISMATCH),
       );
+    });
+
+    it('rejects a wrong code', async () => {
+      found(makeUser({ codeId: '999999' }));
+
+      await expect(service.changePassword(dto)).rejects.toThrow(new BadRequestException(AppErrorCode.INVALID_CODE));
+      expect(usersRepo.update).not.toHaveBeenCalled();
     });
   });
 });

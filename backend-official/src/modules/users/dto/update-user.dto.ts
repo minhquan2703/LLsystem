@@ -1,33 +1,89 @@
-import { IsIn, IsInt, IsNotEmpty, IsOptional, IsUUID, Max, Min } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsBoolean, IsDateString, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { blankToNull, trimValue } from './create-user.dto';
 
-export class UpdateUserDto {
-  @IsUUID('4', { message: 'id không hợp lệ' })
-  @IsNotEmpty({ message: 'id không được để trống' })
-  id: string;
+export class ProfileDto {
+    @Transform(trimValue)
+    @IsOptional()
+    @IsString()
+    @MinLength(2, { message: 'name phải có ít nhất 2 ký tự' })
+    @MaxLength(80)
+    name?: string;
 
-  @IsOptional()
-  name: string;
+    @Transform(blankToNull)
+    @IsOptional()
+    @Matches(/^[0-9+ ().-]{8,20}$/, { message: 'số điện thoại không hợp lệ' })
+    phone?: string | null;
 
-  @IsOptional()
-  phone: string;
+    @Transform(blankToNull)
+    @IsOptional()
+    @IsString()
+    @MaxLength(200)
+    address?: string | null;
 
-  @IsOptional()
-  address: string;
+    @IsOptional()
+    @IsNumber()
+    @Min(4)
+    @Max(9)
+    targetBand?: number | null;
 
-  @IsOptional()
-  image: string;
+    @Transform(blankToNull)
+    @IsOptional()
+    @IsDateString()
+    examDate?: string | null;
+}
 
-  @IsOptional()
-  @IsIn(['zh', 'en'], { message: 'learnLang phải là zh hoặc en' })
-  learnLang: string;
+export class UpdateProfileDto extends ProfileDto {
+    @IsOptional()
+    @IsNumber()
+    @Min(0)
+    @Max(9)
+    currentBand?: number | null;
 
-  @IsOptional()
-  @IsIn(['vi', 'en', 'zh'], { message: 'transLang phải là vi, en hoặc zh' })
-  transLang: string;
+    @IsOptional()
+    @IsBoolean()
+    reminderEnabled?: boolean;
 
-  @IsOptional()
-  @IsInt({ message: 'hskLevel phải là số nguyên' })
-  @Min(1, { message: 'hskLevel tối thiểu là 1' })
-  @Max(9, { message: 'hskLevel tối đa là 9' })
-  hskLevel: number;
+    @IsOptional()
+    @IsIn(['vi', 'en'])
+    transLang?: string;
+
+    @IsOptional()
+    @IsNumber()
+    @Min(1)
+    @Max(9)
+    hskLevel?: number;
+}
+
+export class UpdateUserDto extends ProfileDto {
+    @IsUUID('4', { message: 'id không hợp lệ' })
+    @IsNotEmpty({ message: 'id không được để trống' })
+    id: string;
+
+    @IsOptional()
+    @IsIn(['USER', 'ADMIN'])
+    role?: string;
+
+    @IsOptional()
+    @IsBoolean()
+    isActive?: boolean;
+
+    @IsOptional()
+    @IsBoolean()
+    isLocked?: boolean;
+}
+
+export class ChangeOwnPasswordDto {
+    @IsString()
+    @IsNotEmpty()
+    currentPassword: string;
+
+    @IsString()
+    @MinLength(6, { message: 'password phải có ít nhất 6 ký tự' })
+    @MaxLength(72)
+    password: string;
+
+    @IsString()
+    @IsNotEmpty()
+    confirmPassword: string;
 }

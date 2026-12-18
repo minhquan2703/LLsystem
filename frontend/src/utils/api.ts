@@ -11,7 +11,7 @@ export const sendRequest = async <T>(props: IRequest) => { //type
         nextOption = {}
     } = props;
 
-    const options: any = {
+    const options: RequestInit = {
         method: method,
         // by default setting the content-type to be json type
         headers: new Headers({ 'content-type': 'application/json', ...headers }),
@@ -51,11 +51,11 @@ export const sendRequestFile = async <T>(props: IRequest) => { //type
         nextOption = {}
     } = props;
 
-    const options: any = {
+    const options: RequestInit = {
         method: method,
         // by default setting the content-type to be json type
         headers: new Headers({ ...headers }),
-        body: body ? body : null,
+        body: body ? (body as BodyInit) : null,
         ...nextOption
     };
     if (useCredentials) options.credentials = "include";

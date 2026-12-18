@@ -1,5 +1,6 @@
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PassportStrategy } from '@nestjs/passport';
+import { JwtPayload } from './jwt-payload';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { UsersService } from '@/modules/users/users.service';
@@ -19,11 +20,12 @@ export class JwtRefreshStrategy extends PassportStrategy(Strategy, 'jwt-refresh'
         });
     }
 
-    validate = async (req: Request, payload: any) => {
+    validate = async (req: Request, payload: JwtPayload) => {
         const refreshToken = (req.body as { refresh_token: string }).refresh_token;
         if (!refreshToken) {
             throw new UnauthorizedException();
         }
-        return this.usersService.validateRefreshToken(payload.sub, refreshToken);
+        const user = await this.usersService.validateRefreshToken(payload.sub, payload.sid, refreshToken);
+        return { ...user, sid: payload.sid, refreshToken };
     }
 }

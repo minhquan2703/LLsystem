@@ -1,4 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { UnauthorizedException } from '@nestjs/common';
+import { SessionsService } from '@/modules/users/sessions.service';
 import { AuthService } from './auth.service';
 import { UsersService } from '@/modules/users/users.service';
 import { JwtService } from '@nestjs/jwt';
@@ -22,9 +24,16 @@ const makeUser = (overrides?: Partial<User>): User => ({
   transLang: 'vi',
   hskLevel: null,
   isActive: true,
-  refreshToken: null,
   codeId: null,
   codeExpired: null,
+  codeAttempts: 0,
+  isLocked: false,
+  currentBand: null,
+  reminderEnabled: false,
+  lastRemindedOn: null,
+  targetBand: null,
+  examDate: null,
+  lastLoginAt: null,
   createdAt: new Date('2024-01-01'),
   updatedAt: new Date('2024-01-01'),
   ...overrides,
@@ -34,17 +43,20 @@ describe('AuthService', () => {
   let service: AuthService;
   let usersService: jest.Mocked<UsersService>;
   let jwtService: jest.Mocked<JwtService>;
+  let sessions: jest.Mocked<SessionsService>;
   let configService: jest.Mocked<ConfigService>;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
+        { provide: SessionsService, useValue: { create: jest.fn(), rotate: jest.fn(), revoke: jest.fn() } },
         {
           provide: UsersService,
           useValue: {
             findByEmail: jest.fn(),
             updateRefreshToken: jest.fn(),
+            touchLogin: jest.fn(),
             handleRegister: jest.fn(),
             handleActive: jest.fn(),
             retryActive: jest.fn(),
@@ -55,7 +67,7 @@ describe('AuthService', () => {
         },
         {
           provide: JwtService,
-          useValue: { sign: jest.fn() },
+          useValue: { sign: jest.fn(), decode: jest.fn() },
         },
         {
           provide: ConfigService,
@@ -67,6 +79,7 @@ describe('AuthService', () => {
     service = module.get<AuthService>(AuthService);
     usersService = module.get(UsersService);
     jwtService = module.get(JwtService);
+    sessions = module.get(SessionsService);
     configService = module.get(ConfigService);
   });
 
@@ -103,50 +116,54 @@ describe('AuthService', () => {
   });
 
   describe('login', () => {
-    it('returns user info and both tokens, saves hashed refresh token', async () => {
+    it('returns user info and both tokens and opens a session', async () => {
       const user = makeUser();
       jwtService.sign
         .mockReturnValueOnce('access-token')
         .mockReturnValueOnce('refresh-token');
-      configService.get.mockReturnValue('some-secret');
-      (util.hashPasswordHelper as jest.Mock).mockResolvedValue('hashed-rt');
-      usersService.updateRefreshToken.mockResolvedValue(undefined);
+      jwtService.decode.mockReturnValue({ exp: 2000000000 });
 
-      const result = await service.login(user);
+      const result = await service.login(user, 'browser');
 
       expect(result).toEqual({
         user: { email: user.email, _id: user.id, name: user.name, role: user.role },
         access_token: 'access-token',
         refresh_token: 'refresh-token',
       });
-      expect(usersService.updateRefreshToken).toHaveBeenCalledWith(user.id, 'hashed-rt');
+      expect(sessions.create).toHaveBeenCalledWith(
+        expect.objectContaining({ userId: user.id, refreshToken: 'refresh-token', userAgent: 'browser' }),
+      );
     });
   });
 
   describe('refreshTokens', () => {
-    it('returns new tokens and updates stored refresh token', async () => {
-      const user = makeUser();
+    it('returns new tokens and replaces the old one in the session', async () => {
       jwtService.sign
         .mockReturnValueOnce('new-access')
         .mockReturnValueOnce('new-refresh');
-      configService.get.mockReturnValue('some-secret');
-      (util.hashPasswordHelper as jest.Mock).mockResolvedValue('hashed-new-rt');
-      usersService.updateRefreshToken.mockResolvedValue(undefined);
+      jwtService.decode.mockReturnValue({ exp: 2000000000 });
+      sessions.rotate.mockResolvedValue(true);
 
-      const result = await service.refreshTokens(user);
+      const result = await service.refreshTokens(makeUser(), 'sid-1', 'old-refresh');
 
       expect(result).toEqual({ access_token: 'new-access', refresh_token: 'new-refresh' });
-      expect(usersService.updateRefreshToken).toHaveBeenCalledWith(user.id, 'hashed-new-rt');
+      expect(sessions.rotate).toHaveBeenCalledWith('sid-1', 'old-refresh', 'new-refresh', new Date(2000000000000));
+    });
+
+    it('rejects a token that was already used', async () => {
+      jwtService.sign.mockReturnValue('x');
+      jwtService.decode.mockReturnValue({ exp: 2000000000 });
+      sessions.rotate.mockResolvedValue(false);
+
+      await expect(service.refreshTokens(makeUser(), 'sid-1', 'old-refresh')).rejects.toThrow(UnauthorizedException);
     });
   });
 
   describe('logout', () => {
-    it('clears the stored refresh token', async () => {
-      usersService.updateRefreshToken.mockResolvedValue(undefined);
+    it('removes only the current session', async () => {
+      await service.logout('user-id-1', 'sid-1');
 
-      await service.logout('user-id-1');
-
-      expect(usersService.updateRefreshToken).toHaveBeenCalledWith('user-id-1', null);
+      expect(sessions.revoke).toHaveBeenCalledWith('user-id-1', 'sid-1');
     });
   });
 

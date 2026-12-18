@@ -29,7 +29,7 @@ export class User {
   @Column({ default: 'LOCAL' })
   accountType: string;
 
-  @Column({ default: 'zh' })
+  @Column({ default: 'en' })
   learnLang: string;
 
   @Column({ default: 'vi' })
@@ -41,14 +41,36 @@ export class User {
   @Column({ default: false })
   isActive: boolean;
 
-  @Column({ nullable: true, select: false })
-  refreshToken: string | null;
+  @Column({ type: 'varchar', nullable: true, select: false })
+  codeId: string | null;
 
-  @Column({ nullable: true })
-  codeId: string;
+  @Column({ type: 'timestamptz', nullable: true, select: false })
+  codeExpired: Date | null;
+
+  @Column({ type: 'int', default: 0, select: false })
+  codeAttempts: number;
+
+  @Column({ default: false })
+  isLocked: boolean;
+
+  @Column({ type: 'float', nullable: true })
+  targetBand: number | null;
+
+  @Column({ type: 'date', nullable: true })
+  examDate: string | null;
+
+  //self-rated level, decides the study plan
+  @Column({ type: 'float', nullable: true })
+  currentBand: number | null;
+
+  @Column({ default: false })
+  reminderEnabled: boolean;
+
+  @Column({ type: 'date', nullable: true })
+  lastRemindedOn: string | null;
 
   @Column({ type: 'timestamptz', nullable: true })
-  codeExpired: Date;
+  lastLoginAt: Date | null;
 
   @CreateDateColumn()
   createdAt: Date;
