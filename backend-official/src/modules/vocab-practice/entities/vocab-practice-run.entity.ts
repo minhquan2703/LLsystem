@@ -1,8 +1,9 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, Index } from 'typeorm';
 
 export type PracticeMode = 'topic' | 'context';
 
 @Entity('vocab_practice_runs')
+@Index(['userId', 'createdAt'])
 export class VocabPracticeRun {
     @PrimaryGeneratedColumn()
     id: number;

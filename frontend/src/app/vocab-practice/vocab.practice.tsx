@@ -11,10 +11,9 @@ import VocabSession from './vocab.session';
 import VocabResult from './vocab.result';
 import VocabHistory from './vocab.history';
 import styles from './vocab.practice.module.css';
+import { useUrlState } from '@/utils/use.url.state';
 
-const { Title, Text, Paragraph } = Typography;
-
-type Phase = 'idle' | 'session' | 'result';
+const { Title, Text } = Typography;
 
 interface AttemptDraft {
     senseId: number;
@@ -32,7 +31,8 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
     const { data: session } = useSession();
     const router = useRouter();
 
-    const [phase, setPhase] = useState<Phase>(initialActiveRun ? 'session' : 'idle');
+    const { params, push, replace, back } = useUrlState();
+    const view = params.get('view');
     const [currentSession, setCurrentSession] = useState<IVocabSession | null>(initialActiveRun?.session ?? null);
     const [currentSenses, setCurrentSenses] = useState<IEnglishWordSense[]>(initialActiveRun?.senses ?? []);
     const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
@@ -42,6 +42,14 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
     const [isStarting, setIsStarting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isLoadingResult, setIsLoadingResult] = useState(false);
+    const [isDraftOpen, setIsDraftOpen] = useState(Boolean(initialActiveRun));
+    const isResultView = view === 'result' && sessionResult !== null;
+    const isSessionView = view === 'session' && isDraftOpen;
+
+    useEffect(() => {
+        if (initialActiveRun) replace({ view: 'session' });
+        else if (params.get('view')) replace({ view: null });
+    }, []);
 
     const fetchSessionResult = async (sessionId: number): Promise<ISessionResultResponse | null> => {
         const res = await sendRequest<IBackendRes<ISessionResultResponse>>({
@@ -70,7 +78,8 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
 
         setCurrentSession(res.data.session);
         setCurrentSenses(res.data.senses);
-        setPhase('session');
+        setIsDraftOpen(true);
+        push({ view: 'session' });
     };
 
     const handleSubmitSession = async (drafts: AttemptDraft[]) => {
@@ -95,10 +104,11 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
         setSubmitResponse(res.data);
         const result = await fetchSessionResult(currentSession.id);
         setIsSubmitting(false);
+        setIsDraftOpen(false);
         if (result) {
             setSessionResult(result);
         }
-        setPhase('result');
+        replace({ view: result ? 'result' : null });
     };
 
     const handleNextSession = (nextSessionId: number, nextSenses: IEnglishWordSense[]) => {
@@ -110,12 +120,13 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
         );
         setSessionResult(null);
         setSubmitResponse(null);
-        setPhase('session');
+        setIsDraftOpen(true);
+        replace({ view: 'session' });
     };
 
     //auto-poll result mỗi 3 giây khi còn attempt chưa resolved
     useEffect(() => {
-        if (phase !== 'result' || !sessionResult || !currentSession) return;
+        if (!isResultView || !sessionResult || !currentSession) return;
         const hasUnresolved = sessionResult.attempts.some(a => !a.resolved);
         if (!hasUnresolved) return;
 
@@ -125,7 +136,7 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
         }, 3000);
 
         return () => clearTimeout(timer);
-    }, [phase, sessionResult, currentSession?.id]);
+    }, [isResultView, sessionResult, currentSession?.id]);
 
     const handleFinishRunEarly = async () => {
         await handleFinishVocabRunEarlyAction();
@@ -139,7 +150,8 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
         setSessionResult(null);
         setSubmitResponse(null);
         setSelectedTopic(null);
-        setPhase('idle');
+        setIsDraftOpen(false);
+        replace({ view: null });
     };
 
     const handleResumeRun = async (runId: number) => {
@@ -161,12 +173,12 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
         }
         setSessionResult(result);
         setSubmitResponse(null);
-        setPhase('result');
+        push({ view: 'result' });
     };
 
-    if (phase === 'session' && currentSession && currentSenses.length > 0) {
-        return (
-            <div className={styles.pageWrapper}>
+    const sessionPanel =
+        isDraftOpen && currentSession && currentSenses.length > 0 ? (
+            <div className={styles.pageWrapper} style={isSessionView ? undefined : { display: 'none' }}>
                 {isSubmitting ? (
                     <div className={styles.loadingCenter}>
                         <Spin size="large" />
@@ -183,10 +195,11 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
                     />
                 )}
             </div>
-        );
-    }
+        ) : null;
 
-    if (phase === 'result' && sessionResult) {
+    if (isSessionView && sessionPanel) return <>{sessionPanel}</>;
+
+    if (isResultView && sessionResult) {
         return (
             <div className={styles.pageWrapper}>
                 <VocabResult
@@ -196,7 +209,7 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
                     nextSessionId={submitResponse?.nextSessionId ?? null}
                     nextSenses={submitResponse?.nextSenses ?? null}
                     runComplete={submitResponse?.runComplete ?? false}
-                    onBack={submitResponse ? undefined : () => setPhase('idle')}
+                    onBack={submitResponse ? undefined : () => back({ view: null })}
                     onFinishEarly={submitResponse && !submitResponse.runComplete ? handleFinishRunEarly : undefined}
                 />
             </div>
@@ -204,15 +217,19 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
     }
 
     return (
+        <>
+        {sessionPanel}
         <div className={styles.pageWrapper}>
+            {sessionPanel && (
+                <Button type="primary" block style={{ marginBottom: 16 }} onClick={() => push({ view: 'session' })}>
+                    Tiếp tục phiên đang làm
+                </Button>
+            )}
             <div className={styles.heroSection}>
                 <BookOutlined className={styles.heroIcon} />
                 <Title level={2} className={styles.heroTitle}>
-                    Vocab Practice
+                    Luyện từ vựng
                 </Title>
-                <Paragraph type="secondary" className={styles.heroSubtitle}>
-                    Luyện từ vựng IELTS theo phiên — synonym + câu ví dụ, Gemini chấm điểm.
-                </Paragraph>
             </div>
 
             <Card className={styles.startCard}>
@@ -220,7 +237,7 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
                     <Row gutter={[16, 16]} align="bottom">
                         <Col xs={24} md={12}>
                             <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                                Topic
+                                Chủ đề
                             </Text>
                             <Select
                                 style={{ width: '100%' }}
@@ -233,9 +250,6 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
                                     label: <span style={{ textTransform: 'capitalize' }}>{t}</span>,
                                 }))}
                             />
-                            <Text type="secondary" style={{ fontSize: 12, marginTop: 4, display: 'block' }}>
-                                Để trống = chọn ngẫu nhiên
-                            </Text>
                         </Col>
 
                         <Col xs={24} md={12}>
@@ -247,9 +261,9 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
                                 value={sessionCount}
                                 onChange={value => setSessionCount(value)}
                                 options={[
-                                    { value: 5, label: '5 phiên (~20 từ)' },
-                                    { value: 10, label: '10 phiên (~40 từ)' },
-                                    { value: 15, label: '15 phiên (~60 từ)' },
+                                    { value: 5, label: '5 phiên' },
+                                    { value: 10, label: '10 phiên' },
+                                    { value: 15, label: '15 phiên' },
                                 ]}
                             />
                         </Col>
@@ -296,5 +310,6 @@ export default function VocabPractice({ topics, initialActiveRun, history }: Pro
                 hasActiveRun={!!initialActiveRun}
             />
         </div>
+        </>
     );
 }

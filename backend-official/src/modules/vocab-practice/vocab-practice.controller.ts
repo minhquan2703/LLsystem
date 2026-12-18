@@ -1,4 +1,5 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Patch, Put, Req } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Patch, Put, Req } from '@nestjs/common';
+import { ParseIdPipe } from '@/core/parse-id.pipe';
 import { Request } from 'express';
 import { VocabPracticeService } from './vocab-practice.service';
 import { StartRunDto } from './dto/start-run.dto';
@@ -28,7 +29,7 @@ export class VocabPracticeController {
 
     @Post('runs/:id/resume')
     @ResponseMessage('Tiếp tục buổi luyện thành công')
-    resumeRun(@Req() req: IAuthRequest, @Param('id', ParseIntPipe) id: number) {
+    resumeRun(@Req() req: IAuthRequest, @Param('id', ParseIdPipe) id: number) {
         return this.vocabPracticeService.resumeRun(req.user._id, id);
     }
 
@@ -42,7 +43,7 @@ export class VocabPracticeController {
     @ResponseMessage('Lưu nháp thành công')
     saveDraft(
         @Req() req: IAuthRequest,
-        @Param('id', ParseIntPipe) id: number,
+        @Param('id', ParseIdPipe) id: number,
         @Body() dto: SaveDraftDto,
     ) {
         return this.vocabPracticeService.saveDraft(req.user._id, id, dto);
@@ -50,7 +51,7 @@ export class VocabPracticeController {
 
     @Get('sessions/:id')
     @ResponseMessage('Lấy phiên luyện tập thành công')
-    getSession(@Req() req: IAuthRequest, @Param('id', ParseIntPipe) id: number) {
+    getSession(@Req() req: IAuthRequest, @Param('id', ParseIdPipe) id: number) {
         return this.vocabPracticeService.getSession(req.user._id, id);
     }
 
@@ -58,7 +59,7 @@ export class VocabPracticeController {
     @ResponseMessage('Nộp phiên luyện tập thành công')
     submitSession(
         @Req() req: IAuthRequest,
-        @Param('id', ParseIntPipe) id: number,
+        @Param('id', ParseIdPipe) id: number,
         @Body() dto: SubmitSessionDto,
     ) {
         return this.vocabPracticeService.submitSession(req.user._id, id, dto);
@@ -66,7 +67,7 @@ export class VocabPracticeController {
 
     @Get('sessions/:id/result')
     @ResponseMessage('Lấy kết quả phiên luyện tập thành công')
-    getSessionResult(@Req() req: IAuthRequest, @Param('id', ParseIntPipe) id: number) {
+    getSessionResult(@Req() req: IAuthRequest, @Param('id', ParseIdPipe) id: number) {
         return this.vocabPracticeService.getSessionResult(req.user._id, id);
     }
 

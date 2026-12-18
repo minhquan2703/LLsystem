@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, IsNull, Repository } from 'typeorm';
 import { SchemaType } from '@google/generative-ai';
@@ -6,6 +6,11 @@ import type { ResponseSchema } from '@google/generative-ai';
 import { ConfigService } from '@nestjs/config';
 import { AppErrorCode } from '@/common/errors.enum';
 import { GeminiService } from '@/modules/gemini/gemini.service';
+import { JobQueueService } from '@/modules/job-queue/job-queue.service';
+import { JOB_PROFILE_VOCAB, VocabProfilePayload } from '@/modules/personalization/personalization.service';
+import { ReviewLog } from './entities/review-log.entity';
+import { UserFsrsParams } from './entities/user-fsrs-params.entity';
+import { FSRS_DEFAULT_RETENTION, FSRS_DEFAULT_WEIGHTS, qualityToRating, scheduleReview } from './fsrs';
 import { EnglishWordsService } from '@/modules/english-words/english-words.service';
 import { EnglishWordSense } from '@/modules/english-words/entities/english-word-sense.entity';
 import { UserSenseProgress, SenseProgressState } from './entities/user-sense-progress.entity';
@@ -16,6 +21,9 @@ import { StartRunDto } from './dto/start-run.dto';
 import { SubmitSessionDto } from './dto/submit-session.dto';
 import { SaveDraftDto } from './dto/save-draft.dto';
 
+export const JOB_VOCAB_GRADE = 'vocab.grade';
+//thuật toán lập lịch chính: 'fsrs' (mặc định) hoặc 'sm2'; SM-2 luôn được cập nhật song song để so sánh
+const SRS_ALGORITHM_ENV = 'SRS_ALGORITHM';
 const SENSES_PER_SESSION = 4;
 
 // ── SM-2 constants (clone từ learning.service — tách util khi đủ 3 nơi dùng) ──
@@ -97,7 +105,7 @@ const GRADING_SCHEMA: ResponseSchema = {
 };
 
 @Injectable()
-export class VocabPracticeService {
+export class VocabPracticeService implements OnModuleInit {
     private readonly logger = new Logger(VocabPracticeService.name);
 
     constructor(
@@ -109,10 +117,24 @@ export class VocabPracticeService {
         private vocabSessionRepo: Repository<VocabSession>,
         @InjectRepository(VocabAttempt)
         private vocabAttemptRepo: Repository<VocabAttempt>,
+        @InjectRepository(ReviewLog)
+        private reviewLogRepo: Repository<ReviewLog>,
+        @InjectRepository(UserFsrsParams)
+        private fsrsParamsRepo: Repository<UserFsrsParams>,
         private readonly englishWordsService: EnglishWordsService,
         private readonly geminiService: GeminiService,
         private readonly configService: ConfigService,
+        private readonly jobQueue: JobQueueService,
     ) {}
+
+    onModuleInit(): void {
+        //việc chấm phiên chạy qua hàng đợi bền vững; hết số lần thử thì đánh dấu các bài làm đã xử lý xong để giao diện không chờ mãi
+        this.jobQueue.register(
+            JOB_VOCAB_GRADE,
+            (payload: { sessionId: number; userId: string }) => this.gradeSessionAsync(payload.sessionId, payload.userId),
+            { onFinalFailure: async (payload: { sessionId: number }) => { await this.vocabAttemptRepo.update({ sessionId: payload.sessionId }, { resolved: true }); } },
+        );
+    }
 
     startRun = async (userId: string, dto: StartRunDto) => {
         const existingRun = await this.vocabPracticeRunRepo.findOne({
@@ -276,10 +298,15 @@ export class VocabPracticeService {
             currentSenseIndex: 0,
         });
 
-        //Gemini grade em background — fire and forget
-        Promise.resolve()
-            .then(() => this.gradeSessionAsync(session.id, userId))
-            .catch(error => this.logger.error(`vocab grade async falhou (sessionId=${session.id})`, error));
+        //chấm bằng Gemini ở chế độ nền qua hàng đợi bền vững; nếu không xếp được việc thì chạy tại chỗ như trước
+        try {
+            await this.jobQueue.enqueue(JOB_VOCAB_GRADE, { sessionId: session.id, userId });
+        } catch (error) {
+            this.logger.error(`Không xếp được việc chấm phiên ${session.id}, chạy tại chỗ`, error as Error);
+            Promise.resolve()
+                .then(() => this.gradeSessionAsync(session.id, userId))
+                .catch(err => this.logger.error(`vocab grade async falhou (sessionId=${session.id})`, err));
+        }
 
         //atualizar run
         const run = await this.vocabPracticeRunRepo.findOne({ where: { id: session.runId } });
@@ -403,6 +430,7 @@ export class VocabPracticeService {
 
         //processar cada resultado
         const gradedSenseIds = new Set<number>();
+        const profileItems: VocabProfilePayload['items'] = [];
         for (const result of gradingResponse.results) {
             const found = attemptsWithPending.find(a => a.attempt.senseId === result.senseId);
             if (!found) continue;
@@ -452,13 +480,24 @@ export class VocabPracticeService {
                 resolved: true,
             });
 
-            await this.updateSenseProgress(userId, attempt.senseId, finalSynonymScore, exampleBand);
+            const quality = await this.updateSenseProgress(userId, attempt.senseId, finalSynonymScore, exampleBand);
+            profileItems.push({ senseId: attempt.senseId, quality, topics: attempt.sense.contextTags ?? [] });
         }
 
         //đánh dấu resolved cho các attempt mà Gemini bỏ sót (không trả về senseId)
         const skipped = attemptsWithPending.filter(a => !gradedSenseIds.has(a.attempt.senseId));
         for (const { attempt } of skipped) {
             await this.vocabAttemptRepo.update(attempt.id, { resolved: true });
+        }
+
+        //cập nhật hồ sơ điểm yếu qua hàng đợi; lỗi ở đây không được làm hỏng việc chấm
+        if (profileItems.length > 0) {
+            try {
+                const payload: VocabProfilePayload = { userId, items: profileItems };
+                await this.jobQueue.enqueue(JOB_PROFILE_VOCAB, payload);
+            } catch (error) {
+                this.logger.error(`Không xếp được việc cập nhật hồ sơ (sessionId=${sessionId})`, error as Error);
+            }
         }
     };
 
@@ -503,12 +542,44 @@ export class VocabPracticeService {
 
     // ── SM-2 ─────────────────────────────────────────────────────────────────────
 
+    private getFsrsParams = async (userId: string): Promise<{ weights: number[]; desiredRetention: number }> => {
+        let params = await this.fsrsParamsRepo.findOne({ where: { userId } });
+        if (!params) {
+            //lần đầu: tạo hàng tham số với bộ mặc định để sau này thay bằng tham số tối ưu theo người dùng
+            try {
+                params = await this.fsrsParamsRepo.save(
+                    this.fsrsParamsRepo.create({ userId, weights: FSRS_DEFAULT_WEIGHTS, desiredRetention: FSRS_DEFAULT_RETENTION }),
+                );
+            } catch {
+                //hai yêu cầu cùng tạo một lúc: ràng buộc duy nhất báo lỗi, đọc lại hàng đã có
+                params = await this.fsrsParamsRepo.findOne({ where: { userId } });
+            }
+        }
+        return {
+            weights: params?.weights?.length === FSRS_DEFAULT_WEIGHTS.length ? params.weights : FSRS_DEFAULT_WEIGHTS,
+            desiredRetention: params?.desiredRetention ?? FSRS_DEFAULT_RETENTION,
+        };
+    };
+
+    //flashcard answer: 1 forgot, 2 hard, 3 remembered, 4 easy
+    reviewSense = async (userId: string, senseId: number, rating: number): Promise<void> => {
+        const qualityByRating: Record<number, number> = { 1: 1, 2: 3, 3: 4, 4: 5 };
+        await this.applyQuality(userId, senseId, qualityByRating[rating]);
+    };
+
+    //cập nhật trạng thái ôn của một nghĩa: FSRS (chính) và SM-2 (song song); trả về chất lượng q để cập nhật hồ sơ điểm yếu
     private updateSenseProgress = async (
         userId: string,
         senseId: number,
         synonymScore: number | null,
         exampleBand: number | null,
-    ): Promise<void> => {
+    ): Promise<number> => {
+        const quality = this.computeQuality(synonymScore, exampleBand);
+        await this.applyQuality(userId, senseId, quality);
+        return quality;
+    };
+
+    private applyQuality = async (userId: string, senseId: number, quality: number): Promise<void> => {
         let progress = await this.userSenseProgressRepo.findOne({ where: { userId, senseId } });
         if (!progress) {
             //TypeORM .create() không tự điền default từ decorator vào object TS
@@ -522,10 +593,25 @@ export class VocabPracticeService {
                 lapseCount: 0,
                 streak: 0,
                 state: 'new',
+                stability: null,
+                difficulty: null,
+                lastReview: null,
             });
         }
 
-        const quality = this.computeQuality(synonymScore, exampleBand);
+        const now = new Date();
+
+        //FSRS: tính từ trạng thái trước lần ôn này
+        const { weights, desiredRetention } = await this.getFsrsParams(userId);
+        const rating = qualityToRating(quality);
+        const fsrs = scheduleReview(
+            { stability: progress.stability, difficulty: progress.difficulty, lastReview: progress.lastReview },
+            rating,
+            now,
+            weights,
+            desiredRetention,
+        );
+
         const sm2Result = this.calculateSpacedRepetition(
             quality,
             progress.repetitions,
@@ -535,18 +621,40 @@ export class VocabPracticeService {
             progress.streak,
         );
 
+        const useFsrs = (this.configService.get<string>(SRS_ALGORITHM_ENV) ?? 'fsrs').toLowerCase() !== 'sm2';
         Object.assign(progress, {
             repetitions: sm2Result.repetitions,
             easeFactor: sm2Result.easeFactor,
             interval: sm2Result.interval,
-            nextReview: sm2Result.nextReview,
+            //ngày ôn kế tiếp lấy từ thuật toán chính
+            nextReview: useFsrs ? fsrs.nextReview : sm2Result.nextReview,
             lapseCount: sm2Result.lapseCount,
             streak: sm2Result.streak,
             state: sm2Result.state,
-            lastReview: new Date(),
+            stability: fsrs.stability,
+            difficulty: fsrs.difficulty,
+            lastReview: now,
         });
 
         await this.userSenseProgressRepo.save(progress);
+
+        //nhật ký ôn tập: dữ liệu để tối ưu tham số FSRS sau này; lỗi ghi nhật ký không được làm hỏng việc chấm
+        try {
+            await this.reviewLogRepo.save(
+                this.reviewLogRepo.create({
+                    userId,
+                    senseId,
+                    rating,
+                    elapsedDays: fsrs.elapsedDays,
+                    scheduledDays: fsrs.scheduledDays,
+                    stability: fsrs.stability,
+                    difficulty: fsrs.difficulty,
+                    retrievability: fsrs.retrievability,
+                }),
+            );
+        } catch (error) {
+            this.logger.error(`Không ghi được review_logs (userId=${userId}, senseId=${senseId})`, error as Error);
+        }
     };
 
     private computeQuality = (synonymScore: number | null, exampleBand: number | null): number => {
@@ -685,11 +793,15 @@ export class VocabPracticeService {
             return new Date(progress.nextReview) <= today;
         };
 
-        //sort: due first → academic tier first → random
+        //due reviews before new words, so new ones cannot push old ones out
+        const rank = (senseId: number): number => {
+            if (!isDue(senseId)) return 2;
+            return progressMap.has(senseId) ? 0 : 1;
+        };
+
         const sorted = [...available].sort((senseA, senseB) => {
-            const aDue = isDue(senseA.id) ? 0 : 1;
-            const bDue = isDue(senseB.id) ? 0 : 1;
-            if (aDue !== bDue) return aDue - bDue;
+            const difference = rank(senseA.id) - rank(senseB.id);
+            if (difference !== 0) return difference;
             const aTier = senseA.tier === 'academic' ? 0 : 1;
             const bTier = senseB.tier === 'academic' ? 0 : 1;
             if (aTier !== bTier) return aTier - bTier;

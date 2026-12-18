@@ -69,7 +69,7 @@ export default function VocabHistory({ history, onViewSessionResult, onResumeRun
                         type="primary"
                         loading={resumingRunId === item.run.id}
                         disabled={hasActiveRun}
-                        title={hasActiveRun ? 'Hoàn thành run hiện tại trước' : undefined}
+                        title={hasActiveRun ? 'Hoàn thành lượt đang dở trước' : undefined}
                         onClick={e => { e.stopPropagation(); handleResume(item.run.id); }}
                     >
                         Tiếp tục

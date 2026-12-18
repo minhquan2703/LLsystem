@@ -49,8 +49,8 @@ export default function VocabResult({ result, onNextSession, onFinishRun, nextSe
                     <Alert
                         type="info"
                         icon={<ClockCircleOutlined />}
-                        message="Gemini đang chấm điểm trong nền..."
-                        description="Điểm chính thức và feedback chi tiết sẽ xuất hiện sau vài giây. Tải lại trang để xem."
+                        message="Đang chấm điểm"
+                        description="Tải lại trang sau vài giây."
                         showIcon
                         style={{ marginBottom: 16 }}
                     />
@@ -88,7 +88,7 @@ export default function VocabResult({ result, onNextSession, onFinishRun, nextSe
                                 <Row gutter={8}>
                                     <Col span={12}>
                                         <div className={styles.attemptSection}>
-                                            <Text type="secondary" style={{ fontSize: 12 }}>Synonym bạn viết</Text>
+                                            <Text type="secondary" style={{ fontSize: 12 }}>Từ đồng nghĩa của bạn</Text>
                                             <div className={styles.synonymTags} style={{ marginTop: 4 }}>
                                                 {attempt.synonymsInput.length === 0 ? (
                                                     <Text type="secondary" style={{ fontSize: 12 }}>—</Text>

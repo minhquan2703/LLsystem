@@ -41,6 +41,13 @@ export class UserSenseProgress {
     streak: number;
 
     //new=chưa học, learning=đang học, review=thành thục, suspended=leech bị tạm dừng
+    //FSRS: độ ổn định (ngày) và độ khó (1–10) của nghĩa; null nếu chưa ôn lần nào
+    @Column({ type: 'float', nullable: true })
+    stability: number | null;
+
+    @Column({ type: 'float', nullable: true })
+    difficulty: number | null;
+
     @Column({ type: 'varchar', length: 10, default: 'new' })
     state: SenseProgressState;
 

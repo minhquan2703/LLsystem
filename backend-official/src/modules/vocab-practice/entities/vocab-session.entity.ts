@@ -1,7 +1,9 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Index } from 'typeorm';
 import { VocabPracticeRun } from './vocab-practice-run.entity';
 
 @Entity('vocab_sessions')
+@Index(['runId'])
+@Index(['userId'])
 export class VocabSession {
     @PrimaryGeneratedColumn()
     id: number;

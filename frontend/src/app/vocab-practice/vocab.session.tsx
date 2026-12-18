@@ -158,7 +158,7 @@ export default function VocabSession({ session, senses, onSubmit, isSubmitting, 
                             ))}
                         </div>
                         <Input
-                            placeholder="Nhập synonym..."
+                            placeholder="Nhập từ đồng nghĩa"
                             value={synonymInput}
                             onChange={e => setSynonymInput(e.target.value)}
                             onPressEnter={addSynonym}

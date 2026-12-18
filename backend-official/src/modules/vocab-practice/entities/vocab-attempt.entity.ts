@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Index } from 'typeorm';
 import { VocabSession } from './vocab-session.entity';
 import { EnglishWordSense } from '@/modules/english-words/entities/english-word-sense.entity';
 
@@ -9,6 +9,8 @@ export interface VocabExampleFeedback {
 }
 
 @Entity('vocab_attempts')
+@Index(['sessionId'])
+@Index(['senseId'])
 export class VocabAttempt {
     @PrimaryGeneratedColumn()
     id: number;

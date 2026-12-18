@@ -1,9 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, Index } from 'typeorm';
 import { EnglishWord } from './english-word.entity';
 
 export type SenseTier = 'obvious' | 'academic';
 
 @Entity('english_word_senses')
+@Index(['wordId'])
 export class EnglishWordSense {
     @PrimaryGeneratedColumn()
     id: number;
